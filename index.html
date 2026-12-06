@@ -1165,6 +1165,8 @@ nav.tabs button{position:relative}
 .ph-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
 .ph-tools label.btn{cursor:pointer}
 .me-card .avatar{width:48px;height:48px;font-size:18px}
+.pl-name{min-width:0;flex:0 1 auto;font-weight:700;line-height:1.3;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.me-card .stats{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr)}
 .perso-card{margin-top:12px}
 .perso-l{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#56637D;margin:12px 0 8px}
 .swatches{display:flex;flex-wrap:wrap;gap:8px}
@@ -1264,6 +1266,11 @@ nav.tabs button{position:relative}
 .pk-turn{margin-bottom:6px!important}
 .pk-pres{margin:0 0 6px!important}
 .pk-raise input{margin:2px 0 8px}
+.quota-line{margin:8px 2px 0;font-size:12.5px;color:#5B6478;text-align:center}.quota-line b{color:#127A4B}
+.plus-sheet{text-align:center}.plus-sheet h2{margin:6px 0 4px}.plus-sheet>.muted{font-size:13.5px;margin:0 0 12px}
+.plus-badge{display:inline-block;padding:4px 12px;border-radius:999px;background:linear-gradient(180deg,#FBE7B5,#C99A4B);color:#1B1307;font-weight:900;font-style:italic;letter-spacing:1px;font-size:13px}
+.plus-list{list-style:none;padding:0;margin:0 0 10px;text-align:left;display:flex;flex-direction:column;gap:5px}.plus-list li{padding:7px 12px;border-radius:12px;background:#F4F6FA;color:#14213D;font-size:14px;font-weight:600}.plus-list li::before{content:"✓ ";color:#127A4B;font-weight:900}
+.plus-price{font-size:13px;font-weight:700;color:#14213D;margin:0 0 6px}
 </style>
 
 </head>
@@ -1301,10 +1308,11 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 const meta=()=>{const g=curGroup();return g?{name:g.name||"Mon groupe",currency:g.currency||"$"}:{name:"Kicker",currency:"$"}};
 const cur=()=>meta().currency||"$";
 const n=v=>{const x=parseFloat(String(v).replace(",","."));return isFinite(x)?x:0};
-function money(v,signed){const a=Math.abs(v);const s=a.toLocaleString("fr-FR",{maximumFractionDigits:2});
+function money(v,signed){const a=Math.abs(v);const s=a.toLocaleString("fr-FR",Number.isInteger(Math.round(a*100)/100)?{maximumFractionDigits:0}:{minimumFractionDigits:2,maximumFractionDigits:2});
   const sign=signed?(v>0.004?"+":v<-0.004?"−":""):(v<0?"−":"");return sign+s+" "+cur();}
 function colorFor(id){let h=0;for(const c of id)h=(h*31+c.charCodeAt(0))>>>0;return COLORS[h%COLORS.length]}
-function avatar(pid){const p=S.data.players[pid];const nm=p?p.name:"?";if(p&&p.photo&&/^https:\/\/qswhsawqhesobdyqcnvq\.supabase\.co\/storage\/v1\/object\/public\/avatars\//.test(p.photo))return `<span class="avatar ph" style="background:${colorFor(pid)}"><img src="${esc(p.photo)}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.remove('ph');this.replaceWith(${esc(JSON.stringify(nm.trim().charAt(0).toUpperCase()||"?"))})"></span>`;return `<span class="avatar" style="background:${colorFor(pid)}">${esc(nm.trim().charAt(0).toUpperCase()||"?")}</span>`}
+function initial(t){t=String(t||"").trim();if(!t)return"?";try{const g=new Intl.Segmenter("fr",{granularity:"grapheme"}).segment(t)[Symbol.iterator]().next().value;return g?g.segment.toUpperCase():"?"}catch(e){return Array.from(t)[0].toUpperCase()}}
+function avatar(pid){const p=S.data.players[pid];const nm=p?p.name:"?";const bad=window.__kBadPh||{};if(p&&p.photo&&!bad[p.photo]&&/^https:\/\/qswhsawqhesobdyqcnvq\.supabase\.co\/storage\/v1\/object\/public\/avatars\//.test(p.photo))return `<span class="avatar ph" style="background:${colorFor(pid)}"><img src="${esc(p.photo)}" data-ph="${esc(p.photo)}" alt="" loading="lazy" decoding="async" onerror="(window.__kBadPh=window.__kBadPh||{})[this.dataset.ph]=1;this.parentNode.classList.remove('ph');this.replaceWith(${esc(JSON.stringify(initial(nm)))})"></span>`;return `<span class="avatar" style="background:${colorFor(pid)}">${esc(initial(nm))}</span>`}
 const pname=pid=>S.data.players[pid]?.name||"Joueur supprimé";
 function dateParts(d){if(!d)return{day:"?",mon:""};const dt=new Date(d+"T12:00:00");return{day:dt.getDate(),mon:dt.toLocaleDateString("fr-FR",{month:"short"}).replace(".","")}}
 function longDate(g){if(!g.date)return"Date à fixer";const dt=new Date(g.date+"T12:00:00");
@@ -1358,7 +1366,10 @@ async function flush(path){
         else if(!p.dirty&&S.data[coll][id]){S.data[coll][id]=srv;render()}}}
     else{const full=p.full;p.full=false;const row=sbRow(coll,id,data);const {data:upd,error}=await sb.from(coll).update(row).eq("id",id).select("id");if(error){p.full=full;throw error}
       if(!upd||!upd.length){const {error:e2}=await sb.from(coll).insert(row);if(e2){p.full=full;throw e2}}}
-  }catch(e){console.warn(e);saveState("error");if(data!==null&&!(e&&e.code==="23505")&&(p.retry=(p.retry||0)+1)<=3){p.inflight=false;p.dirty=true;clearTimeout(p.t);p.t=setTimeout(()=>flush(path),2500*p.retry);return}toast(e&&e.code==="23505"?"Ce code existe déjà, réessaie.":"Échec de l’enregistrement. Vérifie ta connexion.")}
+  }catch(e){console.warn(e);const pm=/KICKER_PLUS_(GAMES|GROUPS|MEMBERS)/.exec(String(e&&e.message||""));
+    if(pm){p.inflight=false;delete pending[path];S.plusAsk=pm[1].toLowerCase();if(coll==="games"&&S.gameId===id)S.gameId=null;
+      loadAll().then(()=>{if(S.groupId&&!S.data.groups[S.groupId])S.groupId=null;render(true)}).catch(()=>render(true));if(!Object.keys(pending).length)saveState("saved");return}
+    saveState("error");if(data!==null&&!(e&&e.code==="23505")&&(p.retry=(p.retry||0)+1)<=3){p.inflight=false;p.dirty=true;clearTimeout(p.t);p.t=setTimeout(()=>flush(path),2500*p.retry);return}toast(e&&e.code==="23505"?"Ce code existe déjà, réessaie.":"Échec de l’enregistrement. Vérifie ta connexion.")}
   p.inflight=false;if(p.dirty)flush(path);else{delete pending[path];if(!Object.keys(pending).length)saveState("saved")}
 }
 async function loadAll(){
@@ -1366,8 +1377,28 @@ async function loadAll(){
     const o={};(data||[]).forEach(r=>{o[r.id]=r.data});
     for(const path in pending){const [c,id]=path.split("/");if(c!==t)continue;if(pending[path].data===null)delete o[id];else o[id]=pending[path].data}
     S.data[t]=o}
-  loadPay();
+  loadPay();loadPlan();
 }
+/* ---------- Kicker+ : limites de la version gratuite (les parties en ligne restent illimitées) ---------- */
+const FREE_LIM={groups:2,games:4,members:7};
+function loadPlan(){try{if(!sb.rpc)return;sb.rpc("kicker_plan").then(({data,error})=>{if(!error&&data){S.plan=data;render()}}).catch(()=>{})}catch(e){}}
+function groupPlus(gid){const P=S.plan;if(!P)return false;const g=S.data.groups[gid];return (P.plusGroups||[]).includes(gid)||!!(P.plus&&g&&g.createdBy===S.me.id)}
+function ymOf(x){return String(x&&x.date||"").slice(0,7)||(()=>{const d=new Date(x&&x.createdAt||Date.now());return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")})()}
+function monthCount(gid,ym){return Object.values(S.data.games).filter(x=>x&&x.groupId===gid&&!x.onlineOnly&&ymOf(x)===ym).length}
+function curYm(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")}
+function myCreatedGroups(){return Object.values(S.data.groups).filter(g=>g&&g.createdBy===S.me.id).length}
+function plusErrMsg(e){const m=String(e&&e.message||"");if(/KICKER_PLUS_MEMBERS/.test(m))return"Ce groupe est complet : 7 membres maximum en version gratuite. L’organisateur peut passer à Kicker+ pour l’agrandir.";if(/KICKER_PLUS_GROUPS/.test(m))return"Tu as déjà créé 2 groupes, le maximum en version gratuite.";if(/KICKER_PLUS_GAMES/.test(m))return"Ce groupe a déjà 4 soirées ce mois-ci, le maximum en version gratuite.";return null}
+function quotaLine(){if(!S.groupId||groupPlus(S.groupId)||!S.plan)return"";const n=monthCount(S.groupId,curYm());
+  return `<p class="quota-line">${Math.min(n,FREE_LIM.games)}/${FREE_LIM.games} soirées ce mois-ci · <b>poker en ligne illimité</b></p>`}
+function viewPlus(){const r=S.plusAsk;if(!r)return"";
+  const T={games:["4 soirées ce mois-ci","La version gratuite permet 4 soirées par mois dans un groupe. Les parties de poker en ligne, elles, restent illimitées."],
+    groups:["Déjà 2 groupes","La version gratuite permet de créer 2 groupes. Tu peux toujours rejoindre les groupes de tes amis."],
+    members:["Groupe complet","La version gratuite permet 7 membres par groupe."]}[r]||["Kicker+",""];
+  return `<div class="inv-layer" role="dialog" aria-modal="true" aria-labelledby="plus-t"><div class="inv-sheet plus-sheet"><div class="plus-badge">KICKER+</div><h2 id="plus-t">${T[0]}</h2><p class="muted">${T[1]}</p>
+    <ul class="plus-list"><li>Soirées et groupes illimités</li><li>Membres illimités dans le groupe</li><li>Statistiques avancées par joueur</li><li>Le badge Kicker+ visible par tes amis</li></ul>
+    <p class="plus-price">2,99 € / mois ou 24,99 € / an · l’abonnement de l’organisateur débloque tout le groupe</p>
+    <p class="muted" style="font-size:12px;text-align:center;margin:0 0 12px">Kicker+ arrive bientôt.</p>
+    <div class="col" style="gap:8px">${r==="games"?`<button class="btn primary" data-act="plus-online">Jouer au poker en ligne</button>`:""}<button class="btn" data-act="plus-close">${r==="games"?"Fermer":"OK"}</button></div></div></div>`}
 function loadPay(){try{return _loadPay()}catch(e){console.warn("pay",e);return Promise.resolve()}}
 function _loadPay(){if(!sb.from)return Promise.resolve();return sb.from("pay_methods").select("user_id,paypal,revolut,phone").then(({data,error})=>{if(error){console.warn("pay",error);return}const o={};(data||[]).forEach(r=>{o[r.user_id]=r});S.pay=o;render()}).catch(e=>console.warn(e))}
 let sbChannel=null;
@@ -1817,7 +1848,7 @@ function leaderboard(){
   past.forEach(g=>{const rs=results(g).filter(r=>r.in>0||r.out!=null);if(!rs.length)return;
     const top=rs.reduce((a,b)=>b.net>a.net?b:a);
     rs.forEach(r=>{const e=m[r.pid]||(m[r.pid]={pid:r.pid,net:0,games:0,wins:0,in:0,best:-Infinity});
-      e.net+=r.net;e.games++;e.in+=r.in;if(r.net>e.best)e.best=r.net;if(r===top&&r.net>0)e.wins++;
+      e.net=Math.round((e.net+r.net)*100)/100;e.games++;e.in+=r.in;if(r.net>e.best)e.best=r.net;if(r===top&&r.net>0)e.wins++;
       if(!biggest||r.net>biggest.net)biggest={pid:r.pid,net:r.net,g}});});
   return{rows:Object.values(m).sort((a,b)=>b.net-a.net),biggest,count:past.length}
 }
@@ -1883,7 +1914,7 @@ function viewGames(){
   h+=`<div class="orga-cards">${hostCard()}${libCard()}</div>`;
   if(S.canWrite)h+=`<div class="quick two rise d2">
     <button class="qa p" data-act="new-game" data-kind="cash"><span class="ic" data-s="♠"><i>♠&#xFE0E;</i></span><b>Soirée poker</b><small>Cash game ou tournoi</small></button>
-    <button class="qa j" data-act="new-game" data-kind="board"><span class="ic dice-ic">${miniDice()}</span><b>Soirée jeux</b><small>Catan, Skyjo, Uno…</small></button></div>`;
+    <button class="qa j" data-act="new-game" data-kind="board"><span class="ic dice-ic">${miniDice()}</span><b>Soirée jeux</b><small>Catan, Skyjo, Uno…</small></button></div>${quotaLine()}`;
   if(up.length>1){h+=`<section class="block"><div class="sec-title"><h2>À venir</h2></div><div class="list">${up.slice(1).map(gameRow).join("")}</div></section>`}
   h+=`<section class="block"><div class="sec-title"><h2>Historique</h2></div>${past.length?`<div class="list">${(S.showAllPast?past:past.slice(0,4)).map(gameRow).join("")}</div>${past.length>4&&!S.showAllPast?`<button class="btn small" data-act="all-past" style="align-self:flex-start">Voir les ${past.length} soirées</button>`:""}`:`<div class="card empty">Les soirées terminées apparaîtront ici avec leurs résultats.</div>`}</section>`;
   return h;
@@ -2374,7 +2405,7 @@ function clearJoinCode(){try{sessionStorage.removeItem("kicker-join")}catch(e){}
 async function autoJoin(){const code=pendingJoinCode();if(!code||code.length!==6)return;clearJoinCode();
   const already=myGroups().find(g=>g.code===code);if(already){enterGroup(already.id);return}
   const {data:gid,error}=await sb.rpc("join_group",{p_code:code});
-  if(error||!gid){toast(error?"Impossible de rejoindre le groupe : "+(error.message||""):"Ce lien d’invitation n’est plus valide.");return}
+  if(error||!gid){toast(error?(plusErrMsg(error)||"Impossible de rejoindre le groupe : "+(error.message||"")):"Ce lien d’invitation n’est plus valide.");return}
   await loadAll();const g=S.data.groups[gid];
   Object.entries(S.data.games).filter(([,x])=>x.groupId===gid&&x.status!=="done"&&!(x.seats||{})[S.me.id]).forEach(([xid,x])=>{const cc=clone(x);cc.seats=cc.seats||{};cc.seats[S.me.id]={rsvp:"invited"};write("games",xid,cc,true)});
   enterGroup(gid);toast("Bienvenue dans « "+(g?g.name:"ton groupe")+" » !")}
@@ -2405,7 +2436,7 @@ function viewHub(){
     <button class="hub-card create" data-act="hub-mode" data-v="create"><span class="hub-suit" aria-hidden="true">♠&#xFE0E;</span><span class="ic">♠&#xFE0E;</span><span class="txt"><b>Créer un groupe</b><small>Donne-lui un nom et invite tes amis avec un code à 6 caractères.</small></span><span class="go" aria-hidden="true">›</span></button>
     <button class="hub-card rejoin" data-act="hub-mode" data-v="join"><span class="hub-suit" aria-hidden="true">♥&#xFE0E;</span><span class="ic">♥&#xFE0E;</span><span class="txt"><b>Rejoindre un groupe</b><small>Un ami t’a envoyé un code ? Tape-le pour entrer à sa table.</small></span><span class="go" aria-hidden="true">›</span></button></div>`;
   h+=`<section class="block hub-groups rise d3"><div class="sec-title"><h2>Mes groupes</h2>${mine.length?`<span class="hub-count">${mine.length}</span>`:""}</div>${mine.length?`<div class="list">${mine.map(g=>{const nb=Object.keys(g.members||{}).length;const ng=Object.values(S.data.games).filter(x=>x.groupId===g.id&&x.status!=="done").length;
-    return `<button class="item hub-item" data-act="hub-enter" data-id="${g.id}"><span class="grp-ic">${esc((g.name||"?").trim().charAt(0).toUpperCase())}</span><div class="grow" style="min-width:0"><div class="ellipsis" style="font-weight:700">${esc(g.name)}</div><div class="muted" style="font-size:12.5px">${nb} membre${nb>1?"s":""} · ${ng} soirée${ng>1?"s":""} à venir</div></div><span class="go" aria-hidden="true">›</span></button>`}).join("")}</div>`:`<div class="card hub-empty"><div class="hub-empty-cards" aria-hidden="true"><i>♣&#xFE0E;</i><i>♦&#xFE0E;</i></div><b>Aucun groupe pour l’instant</b><span>Crée le tien ou rejoins celui d’un ami pour commencer.</span></div>`}</section>`;
+    return `<button class="item hub-item" data-act="hub-enter" data-id="${g.id}"><span class="grp-ic">${esc(initial(g.name))}</span><div class="grow" style="min-width:0"><div class="ellipsis" style="font-weight:700">${esc(g.name)}</div><div class="muted" style="font-size:12.5px">${nb} membre${nb>1?"s":""} · ${ng} soirée${ng>1?"s":""} à venir</div></div><span class="go" aria-hidden="true">›</span></button>`}).join("")}</div>`:`<div class="card hub-empty"><div class="hub-empty-cards" aria-hidden="true"><i>♣&#xFE0E;</i><i>♦&#xFE0E;</i></div><b>Aucun groupe pour l’instant</b><span>Crée le tien ou rejoins celui d’un ami pour commencer.</span></div>`}</section>`;
   return h;
 }
 function viewPlayers(){
@@ -2417,7 +2448,7 @@ function viewPlayers(){
   // Mon profil
   if(mine){const r=lb[S.me.id],b=bs[S.me.id];
     h+=`<div class="card me-card rise"><div class="row">${avatar(S.me.id)}<div class="grow" style="min-width:0"><span class="eyebrow">Mon profil</span>
-      <input id="pn-me" data-pname="${S.me.id}" value="${esc(mine.name)}" maxlength="24" ${dis} class="pseudo" aria-label="Mon pseudo"><div class="muted ellipsis" style="font-size:12px">${esc(S.account?.email||"")}</div>${photoTools()}${S.fidAvail?`<button class="fid-toggle ${fidMine()?"on":""}" data-act="${fidMine()?"fid-off":"fid-on"}"><span class="fid-dot"></span>${fidLabel()} ${fidMine()?"activé":"désactivé"}</button>`:""}</div><button class="btn small" data-act="logout">Déconnexion</button></div>
+      <input id="pn-me" data-pname="${S.me.id}" value="${esc(mine.name)}" maxlength="24" ${dis} class="pseudo" aria-label="Mon pseudo"><div class="muted ellipsis" style="font-size:12px" title="${esc(S.account?.email||"")}">${esc(S.account?.email||"")}</div>${photoTools()}${S.fidAvail?`<button class="fid-toggle ${fidMine()?"on":""}" data-act="${fidMine()?"fid-off":"fid-on"}"><span class="fid-dot"></span>${fidLabel()} ${fidMine()?"activé":"désactivé"}</button>`:""}</div><button class="btn small" data-act="logout">Déconnexion</button></div>
       <div class="stats" style="margin-top:12px"><div class="stat"><span class="eyebrow">Poker</span><b class="${r&&r.net>0?"win":r&&r.net<0?"loss":""}">${r?money(r.net,true):"—"}</b></div><div class="stat"><span class="eyebrow">Victoires jeux</span><b>${b?b.wins:0}</b></div><div class="stat"><span class="eyebrow">Soirées</span><b>${(r?r.games:0)+(b?b.games:0)}</b></div></div></div>`;
     h+=notifCard();
     const pm=payOf(S.me.id)||{};
@@ -2431,8 +2462,8 @@ function viewPlayers(){
   // Membres
   h+=`<section class="block"><div class="sec-title"><h2>Membres</h2><span class="muted" style="font-size:13px">${ps.length}</span></div>${ps.length?`<div class="list">${ps.map(([pid,p])=>{const r=lb[pid],b=bs[pid];
     if(S.confirm==="del-"+pid)return `<div class="item"><div class="confirm grow"><span>Retirer ${esc(p.name)} du groupe ? Ses résultats passés restent comptés.</span><button class="btn small danger" data-act="del-player-yes" data-pid="${pid}">Retirer</button><button class="btn small" data-act="cancel">Annuler</button></div></div>`;
-    return `<div class="item">${avatar(pid)}<div class="grow" style="min-width:0"><div class="row" style="gap:6px"><span class="ellipsis" style="font-weight:700">${esc(p.name)}</span>${isMe(pid)?`<span class="pill planned">Toi</span>`:""}${p.userId||S.mode!=="shared"?"":`<span class="pill">Sans compte</span>`}</div>
-      <div class="muted" style="font-size:12px">${b?`${b.wins} victoire${b.wins>1?"s":""} aux jeux · `:""}${r?`${r.games} soirée${r.games>1?"s":""} poker`:"Pas encore de résultats"}</div></div>
+    return `<div class="item">${avatar(pid)}<div class="grow" style="min-width:0"><div class="row" style="gap:6px"><span class="pl-name">${esc(p.name)}</span>${isMe(pid)?`<span class="pill planned" style="flex:none">Toi</span>`:""}${p.userId||S.mode!=="shared"?"":`<span class="pill" style="flex:none">Sans compte</span>`}</div>
+      <div class="muted" style="font-size:12px">${[b&&(b.wins?`${b.wins} victoire${b.wins>1?"s":""} aux jeux`:`${b.games} partie${b.games>1?"s":""} de jeux`),r&&`${r.games} soirée${r.games>1?"s":""} poker`].filter(Boolean).join(" · ")||"Pas encore de résultats"}</div></div>
       <span class="num ${r&&r.net>0?"win":r&&r.net<0?"loss":"muted"}" style="white-space:nowrap;font-size:13px">${r?money(r.net,true):""}</span>${w&&(curGroup()?.createdBy===S.me.id||S.mode!=="shared")&&!isMe(pid)?`<button class="btn icon" data-act="del-player" data-pid="${pid}" aria-label="Retirer ${esc(p.name)}" style="font-size:16px;flex:none;width:32px;height:32px;min-height:32px">×</button>`:""}</div>`}).join("")}</div>`:`<div class="card empty">Personne n’a encore rejoint la table.</div>`}</section>`;
   // Code du groupe
   const G=curGroup();const isCreator=G&&(G.createdBy===S.me.id||S.mode!=="shared");
@@ -2499,9 +2530,9 @@ function render(force){
   document.querySelector("nav.tabs").hidden=needJoin;
   const liveG=S.liveId&&S.data.games[S.liveId];if(S.liveId&&(!liveG||liveG.status!=="live"))S.liveId=null;
   const layer=(S.fidOffer&&S.auth==="ok"?`<div class="inv-layer" role="dialog" aria-modal="true" aria-label="${fidLabel()}"><div class="inv-pop fid-pop"><div class="lock-ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 16V10a4 4 0 0 1 4-4h6M32 6h6a4 4 0 0 1 4 4v6M42 32v6a4 4 0 0 1-4 4h-6M16 42h-6a4 4 0 0 1-4-4v-6"/><path d="M17 18v3M31 18v3M24 19v8h-2M18 33c3.5 3 8.5 3 12 0"/></svg></div><div class="inv-title" style="text-align:center">Ouvrir Kicker avec ${fidLabel()} ?</div><p class="muted" style="text-align:center;font-size:13.5px;margin:6px 0 0">Plus besoin de mot de passe sur cet appareil : un regard suffit.</p><div class="del-actions"><button class="btn" data-act="fid-later">Plus tard</button><button class="btn primary" data-act="fid-yes">Activer</button></div></div></div>`:"")||viewCelebrate()||viewStopLayer()||viewDelLayer()||(S.liveId?"":viewInviteLayer());if(layer||S.liveId)document.querySelector("nav.tabs").hidden=true;
-  const vkey=S.auth!=="ok"?"auth":S.pokerId?"poker:"+S.pokerId:S.liveId?"live:"+S.liveId:noGroup?"hub":S.tab+":"+(S.gameId||"")+(S.lib&&S.tab==="games"&&!S.gameId?":lib":"");const changed=vkey!==S.lastView;S.lastView=vkey;const lsig=(layer?"L":"")+(S.legal||"")+(S.showInstall?"I":"")+(S.paySheet?"P":"")+(S.pkQuick?"Q":"")+(S.showFb?"F":"")+(S.showInbox?"B":"")+(S.confirm||"");const layerSame=lsig===S.lastLayer;S.lastLayer=lsig;
+  const vkey=S.auth!=="ok"?"auth":S.pokerId?"poker:"+S.pokerId:S.liveId?"live:"+S.liveId:noGroup?"hub":S.tab+":"+(S.gameId||"")+(S.lib&&S.tab==="games"&&!S.gameId?":lib":"");const changed=vkey!==S.lastView;S.lastView=vkey;const lsig=(layer?"L":"")+(S.legal||"")+(S.showInstall?"I":"")+(S.paySheet?"P":"")+(S.pkQuick?"Q":"")+(S.plusAsk?"K":"")+(S.showFb?"F":"")+(S.showInbox?"B":"")+(S.confirm||"");const layerSame=lsig===S.lastLayer;S.lastLayer=lsig;
   if(!changed){app.classList.remove("view-in","view-up","view-left","view-right");app.classList.add("still")}else app.classList.remove("still");app.classList.toggle("layer-still",layerSame&&!changed);
-  const tmp=document.createElement("div");tmp.innerHTML=(S.auth!=="ok"?viewAuth():(S.pokerId&&!noGroup)?viewPoker():(S.liveId&&!noGroup)?viewLive():noGroup?viewHub()+legalLinks():S.tab==="games"?(S.gameId?viewGame():viewGames()):S.tab==="board"?viewBoard():viewPlayers()+tourReplayHtml()+legalLinks())+layer+(S.legal?viewLegal():"")+(S.showInstall?viewInstall():"")+(S.paySheet&&S.auth==="ok"?viewPaySheet():"")+(S.pkQuick&&S.auth==="ok"?viewPkQuick():"");
+  const tmp=document.createElement("div");tmp.innerHTML=(S.auth!=="ok"?viewAuth():(S.pokerId&&!noGroup)?viewPoker():(S.liveId&&!noGroup)?viewLive():noGroup?viewHub()+legalLinks():S.tab==="games"?(S.gameId?viewGame():viewGames()):S.tab==="board"?viewBoard():viewPlayers()+tourReplayHtml()+legalLinks())+layer+(S.legal?viewLegal():"")+(S.showInstall?viewInstall():"")+(S.paySheet&&S.auth==="ok"?viewPaySheet():"")+(S.pkQuick&&S.auth==="ok"?viewPkQuick():"")+(S.plusAsk&&S.auth==="ok"?viewPlus():"");
   if(!S.liveId&&!S.showInstall){const ib=installBar();if(ib){const anchor=tmp.querySelector(".join-card")||tmp.querySelector(".hub-hero")||tmp.querySelector(".brand");if(anchor)anchor.insertAdjacentHTML(anchor.classList.contains("join-card")?"beforebegin":"afterend",ib);else tmp.insertAdjacentHTML("afterbegin",ib)}}
   if(!TR&&!S.tourTimer)setTimeout(tourMaybeAuto,60);schedDebtSync();applyTheme();
   if(changed||!window.morphdom||!app.firstChild){app.replaceChildren(...tmp.childNodes)}
@@ -2509,7 +2540,7 @@ function render(force){
       onBeforeElUpdated:(a,b)=>{if(a===document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return false;return !a.isEqualNode(b)},
       onBeforeNodeDiscarded:n=>!(n.classList&&(n.classList.contains("rip-wrap")||n.classList.contains("ripple")))})}
     catch(e){console.warn("morph",e);app.replaceChildren(...tmp.childNodes)}}
-  if(S.legal||S.showInstall||S.paySheet)document.querySelector("nav.tabs").hidden=true;
+  if(S.legal||S.showInstall||S.paySheet||S.plusAsk)document.querySelector("nav.tabs").hidden=true;
 
   document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===S.tab));
   window.scrollTo(0,y);
@@ -2573,14 +2604,16 @@ app.addEventListener("click",e=>{const tb=e.target.closest("[data-act]");if(tb&&
   if(act==="install-later"){try{localStorage.setItem("kicker-install-later",String(Date.now()))}catch(e){}render(true);return}
   if(act==="tour-start"){tourStart();return}
   if(act==="push-on"){pushEnable();return}
+  if(act==="plus-close"){S.plusAsk=null;render(true);return}
+  if(act==="plus-online"){S.plusAsk=null;S.pkQuick=true;render(true);return}
   if(act==="pk-quick"){S.pkQuick=true;render(true);return}
   if(act==="pk-quick-close"){S.pkQuick=false;render(true);return}
   if(act==="pk-quick-go"){if(PK.busy)return;const mode=b.dataset.mode;PK.busy=true;render();(async()=>{
     const today=new Date();const ymd=today.getFullYear()+"-"+String(today.getMonth()+1).padStart(2,"0")+"-"+String(today.getDate()).padStart(2,"0");const hm=String(today.getHours()).padStart(2,"0")+":"+String(today.getMinutes()).padStart(2,"0");
-    let gid=Object.entries(S.data.games).filter(([,g])=>g.groupId===S.groupId&&g.type!=="board"&&g.status!=="done"&&g.date===ymd).map(([k])=>k)[0];
+    let gid=Object.entries(S.data.games).filter(([,g])=>g.groupId===S.groupId&&g.type!=="board"&&g.status!=="done"&&g.date===ymd).sort((a,b)=>(b[1].onlineOnly?1:0)-(a[1].onlineOnly?1:0)).map(([k])=>k)[0];
     if(!gid){gid=uid();const seats={};groupPlayers().forEach(([p])=>seats[p]={rsvp:p===S.me.id?"yes":"invited"});
-      const data={title:"Poker en ligne",date:ymd,time:hm,location:"En ligne",type:mode==="tourney"?"tournoi":"cash",buyIn:0,gameName:"",lowWins:false,rebuys:true,status:"planned",notes:"",seats,createdAt:Date.now(),groupId:S.groupId,createdBy:S.me.id,tz:(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){return "Europe/Paris"}})()};
-      const {error}=await sb.from("games").insert(sbRow("games",gid,data));if(error){PK.busy=false;toast("Impossible de créer la partie, réessaie");render();return}S.data.games[gid]=data}
+      const data={onlineOnly:true,title:"Poker en ligne",date:ymd,time:hm,location:"En ligne",type:mode==="tourney"?"tournoi":"cash",buyIn:0,gameName:"",lowWins:false,rebuys:true,status:"planned",notes:"",seats,createdAt:Date.now(),groupId:S.groupId,createdBy:S.me.id,tz:(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){return "Europe/Paris"}})()};
+      const {error}=await sb.from("games").insert(sbRow("games",gid,data));if(error){PK.busy=false;toast(plusErrMsg(error)||"Impossible de créer la partie, réessaie");render();return}S.data.games[gid]=data}
     const d=await pkCall("create",{gameId:gid,mode});PK.busy=false;S.pkQuick=false;if(d&&d.tableId){S.pokerId=d.tableId;pkLoadTable(d.tableId);window.scrollTo(0,0)}render(true)})();return}
   if(act==="pk-mode"){S.pkMode=b.dataset.mode;render();return}
   if(act==="pk-create"){if(PK.busy)return;PK.busy=true;render();pkCall("create",{gameId:b.dataset.gid,mode:S.pkMode||"cash"}).then(d=>{PK.busy=false;if(d&&d.tableId){S.pokerId=d.tableId;pkLoadTable(d.tableId);window.scrollTo(0,0)}render(true)});return}
@@ -2700,7 +2733,7 @@ app.addEventListener("click",e=>{const tb=e.target.closest("[data-act]");if(tb&&
   if(act==="new-game"&&b.dataset.kind==="board"&&!b.dataset.rolled){rollIcon(b.querySelector(".dice-ic"));b.dataset.rolled="1";setTimeout(()=>{b.click();delete b.dataset.rolled},720);return}
   if(act==="new-game"){const id=uid();const kind=b.dataset.kind||"cash";const d=new Date();d.setDate(d.getDate()+((6-d.getDay()+7)%7||7));
     const seats={};groupPlayers().forEach(([p])=>seats[p]={rsvp:p===S.me.id?"yes":"invited"});
-    const sd=smartDefaults(kind);const G0=curGroup();const nh=G0&&G0.nextHost&&S.data.players[G0.nextHost.pid]?G0.nextHost.pid:null;
+    const sd=smartDefaults(kind);if(!groupPlus(S.groupId)&&monthCount(S.groupId,String(sd.date||"").slice(0,7)||curYm())>=FREE_LIM.games){S.plusAsk="games";render(true);return}const G0=curGroup();const nh=G0&&G0.nextHost&&S.data.players[G0.nextHost.pid]?G0.nextHost.pid:null;
     if(nh){sd.location="Chez "+pname(nh);updGroup(G=>{G.lastHost=nh;delete G.nextHost})}
     write("games",id,{title:sd.title,date:sd.date,time:sd.time,location:sd.location,type:sd.type,buyIn:sd.buyIn,gameName:sd.gameName,lowWins:sd.lowWins,rebuys:sd.rebuys,status:"planned",notes:"",seats,createdAt:Date.now(),groupId:S.groupId,createdBy:S.me.id,tz:(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||"Europe/Paris"}catch(e){return "Europe/Paris"}})()});
     S.tab="games";S.gameId=id;S.viewAnim="up";render(true);window.scrollTo(0,0);buzz(15);toast(sd.copied?"Partie préparée avec les réglages de la dernière fois ✓":"Partie créée : copie l’invitation pour prévenir le groupe");return}
@@ -2755,6 +2788,7 @@ app.addEventListener("click",e=>{const tb=e.target.closest("[data-act]");if(tb&&
   if(act==="hub-enter"){enterGroup(b.dataset.id);return}
   if(act==="hub-create"){const nm=(document.getElementById("hub-name").value||"").trim();const e=document.getElementById("hub-err");
     if(!nm){e.textContent="Donne un nom à ton groupe.";return}if(!S.me.id){e.textContent="Impossible de t’identifier. Recharge la page.";return}
+    if(S.plan&&!S.plan.plus&&myCreatedGroups()>=FREE_LIM.groups){S.plusAsk="groups";render(true);return}
     ensurePlayer(S.me.name||"Joueur");const id=uid();
     write("groups",id,{name:nm.slice(0,40),code:newCode(),currency:document.getElementById("hub-cur").value,createdBy:S.me.id,createdAt:Date.now(),members:{[S.me.id]:{joinedAt:Date.now()}}},true);
     enterGroup(id);S.tab="players";render(true);toast("Groupe créé ! Envoie le code à tes amis.");return}
@@ -2762,7 +2796,7 @@ app.addEventListener("click",e=>{const tb=e.target.closest("[data-act]");if(tb&&
     if(code.length!==6){e.textContent="Le code fait 6 caractères.";return}
     e.textContent="";b.disabled=true;b.textContent="Recherche…";
     sb.rpc("join_group",{p_code:code}).then(async({data:gid,error})=>{b.disabled=false;b.textContent="Rejoindre le groupe";
-      if(error){console.warn("join_group error:",error);e.textContent="Impossible de rejoindre le groupe : "+(error.message||error.code||"erreur inconnue");return}
+      if(error){console.warn("join_group error:",error);e.textContent=plusErrMsg(error)||"Impossible de rejoindre le groupe : "+(error.message||error.code||"erreur inconnue");return}
       if(!gid){e.textContent="Aucun groupe avec ce code. Vérifie auprès de l’organisateur.";return}
       await loadAll();const g=S.data.groups[gid];
       Object.entries(S.data.games).filter(([,x])=>x.groupId===gid&&x.status!=="done"&&!(x.seats||{})[S.me.id]).forEach(([xid,x])=>{const cc=clone(x);cc.seats=cc.seats||{};cc.seats[S.me.id]={rsvp:"invited"};write("games",xid,cc,true)});
@@ -2808,7 +2842,7 @@ app.addEventListener("change",e=>{const el=e.target;if(el.id==="ph-file"){const 
     const g=clone(S.data.games[S.gameId]);g.rebuys=on;write("games",S.gameId,g,true);clearTimeout(S.rbT);S.rbT=setTimeout(()=>render(true),260);return}
   if(el.dataset.g){const k=el.dataset.g;const v=k==="buyIn"?n(el.value):(k==="lowWins"||k==="rebuys")?el.checked:el.value;updGame(g=>{g[k]=v});return}
   if(el.dataset.out){const pid=el.dataset.out;updGame(g=>{g.seats[pid]=Object.assign({},g.seats[pid],{out:el.value===""?null:n(el.value)})});return}
-  if(el.dataset.pname){const nm=el.value.trim();if(!nm){render(true);return}write("players",el.dataset.pname,Object.assign({},S.data.players[el.dataset.pname],{name:nm}));return}
+  if(el.dataset.pname){const nm=el.value.trim().slice(0,24);if(!nm){render(true);return}write("players",el.dataset.pname,Object.assign({},S.data.players[el.dataset.pname],{name:nm}));return}
   if(el.dataset.meta){const G=curGroup();if(!G)return;write("groups",S.groupId,Object.assign({},G,{[el.dataset.meta]:el.value.trim()||G[el.dataset.meta]}));return}
   if(el.dataset.lv!=null){const i=+el.dataset.lv,k=+el.dataset.k;const v=Math.max(k===2?1:0,Math.round(n(el.value)));S.timer.levels[i][k]=v;
     if(i===S.timer.idx&&k===2&&!S.timer.running)S.timer.remaining=v*60;saveTimer();render(true);return}
