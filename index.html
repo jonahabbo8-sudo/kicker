@@ -1257,6 +1257,20 @@ nav.tabs button{position:relative}
 .em .i{width:22px;height:22px}.em.on{color:#1652D9}.grp-em .i{width:1em;height:1em;vertical-align:-.12em}
 .fb-ic .i{width:18px;height:18px}.po-ic .i{width:20px;height:20px}.pm-in i .i{width:16px;height:16px;vertical-align:-.25em}
 .lib-picked .i{color:#C99A4B}.lib-it .avatar .i{width:18px;height:18px}
+/* ---------- Formes : moins de rectangles arrondis ----------
+   Cartes : angles nets, coins coupés pour les cartes d'action.
+   Icônes : rondes comme des jetons. Étiquettes : parallélogrammes. Boutons : coins coupés comme le bouton doré. */
+.card,.list,.stat,.notes,.champ,.jackpot,.mini-clock,.live-btn,.hub-card,.ticket,.toast,.tour-card,.inv-pop,.inv-sheet,.inv-sheet .inv,.lib-picked,.check{border-radius:2px!important}
+.pr-item,.host-card,.pk-home,.pkq-opt,.pay-opt,.banner,.install-bar{border-radius:0!important;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+.pr-ic,.hc-ic,.grp-ic,.hub-item .grp-ic,.po-ic,.ins-ic,.bell,.lock-ic{border-radius:50%!important}
+.emblems{grid-template-columns:repeat(auto-fill,44px)!important;justify-content:start}.em{width:44px;border-radius:50%!important}
+.pill,.pst,.chip,.count span,.savebadge,.inv-badge,.plus-badge,.pk-bet,.hub-count,.stack-tag,.pk-tag,.hub-hello{border-radius:0!important;clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%);padding-left:12px!important;padding-right:12px!important}
+.btn:not(.primary),.chip-sug button,.seg button,.sw,.fid-toggle,.grp-switch,.rb-opt,.fb-kind,.auth-tabs button,.lg-tabs button,.pk-home-go,.install-bar .ib-go{border-radius:2px!important;clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px)}
+.seg,.auth-tabs,.rb-switch{border-radius:2px!important}
+input,select,textarea,.tf,.fb-text,.pm-in{border-radius:3px!important}
+nav.tabs{border-radius:4px!important}nav.tabs button{border-radius:2px!important}
+.plus-list li{background:none!important;border-radius:0!important;border-bottom:1px solid #E3E9F3;padding:8px 2px!important}
+.btn:focus-visible,.chip-sug button:focus-visible,.seg button:focus-visible,.sw:focus-visible,.em:focus-visible{outline:2px solid #1652D9!important;outline-offset:-4px!important}
 </style>
 
 </head>
