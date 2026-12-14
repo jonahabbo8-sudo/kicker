@@ -6,7 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0A2A78">
 <link rel="preload" href="/montserrat.woff2" as="font" type="font/woff2" crossorigin>
-<style>@font-face{font-family:"Montserrat";font-style:normal;font-weight:100 900;font-display:swap;src:url(/montserrat.woff2) format("woff2")}@font-face{font-family:"Montserrat";font-style:italic;font-weight:100 900;font-display:swap;src:url(/montserrat-italic.woff2) format("woff2")}</style>
+<style>@font-face{font-family:"Montserrat";font-style:normal;font-weight:100 900;font-display:swap;src:url(/montserrat.woff2) format("woff2")}@font-face{font-family:"Montserrat";font-style:italic;font-weight:100 900;font-display:swap;src:url(/montserrat-italic.woff2) format("woff2")}#app:is(.view-left,.view-right) :is(.sec-title h2,section.block>h2,section.block>.row>h2),#app:is(.view-left,.view-right) .table-wrap::after{animation:none!important}
+</style>
 <style>:root{padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
 /* ===== Finition « premium » ===== */
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(120% 90% at 50% 30%,transparent 55%,rgba(0,0,0,.55) 100%)}
@@ -22,7 +23,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;back
 /* En-tête */
 .brand{padding:4px 2px 0}
 .brand .name{font-size:32px}
-.grp-switch{margin-top:6px;padding:4px 10px!important;border-radius:999px;background:rgba(210,172,103,.08);border:1px solid rgba(210,172,103,.22);color:var(--gold-2)!important;font-weight:700}
+.grp-switch{margin-top:6px;padding:4px 10px!important;border-radius:8px;background:rgba(210,172,103,.08);border:1px solid rgba(210,172,103,.22);color:var(--gold-2)!important;font-weight:700}
 .bell{border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.01));border-color:rgba(237,229,211,.12)}
 /* Titres de section */
 .sec-title h2,section.block>h2,section.block>.row>h2{display:flex;align-items:center;gap:8px}
@@ -50,7 +51,7 @@ label.field{letter-spacing:.12em}
 /* Listes */
 .item{padding:14px 16px}
 .date-tile{border-radius:13px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(0,0,0,.2));border:1px solid rgba(237,229,211,.1)}
-.pill{border-radius:999px;padding:4px 10px}
+.pill{border-radius:8px;padding:4px 10px}
 .seg{border-radius:14px;padding:4px;background:rgba(0,0,0,.3);border-color:rgba(237,229,211,.1)}
 .seg button{border-radius:10px;padding:7px 11px}
 /* Barre de navigation flottante */
@@ -83,7 +84,7 @@ nav.tabs button.on::before{display:none}
 .bring-it small{display:block;font-size:12px}
 .bring-it .row-del{width:40px;align-self:stretch;font-size:20px}
 .chip-sug{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.chip-sug button{padding:7px 11px;border-radius:999px;font-size:13px;font-weight:700;background:var(--blue-soft,#EEF3FF);color:var(--blue-3,#0A2A78);border:1px solid transparent}
+.chip-sug button{padding:7px 11px;border-radius:8px;font-size:13px;font-weight:700;background:var(--blue-soft,#EEF3FF);color:var(--blue-3,#0A2A78);border:1px solid transparent}
 .chip-sug button.on{background:var(--blue,#1E50D2);color:#fff}
 .orga-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 4px}
 @media (max-width:360px){.orga-cards{grid-template-columns:1fr}}
@@ -140,7 +141,7 @@ nav.tabs button.on::before{display:none}
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kicker">
-<meta property="og:title" content="Kicker — Poker & jeux de société entre amis">
+<meta property="og:title" content="Kicker · Poker et jeux de société entre amis">
 <meta property="og:description" content="Invitations, qui vient, recaves, scores… et à la fin, qui paie qui. Gratuit.">
 <meta property="og:url" content="https://www.kicker-game.com/">
 <meta property="og:image" content="https://www.kicker-game.com/icon-512.png">
@@ -228,7 +229,7 @@ label.field{display:flex;flex-direction:column;gap:5px;font-size:11px;font-weigh
 .marquee{position:absolute;left:12px;right:12px;top:10px;display:flex;justify-content:space-between;pointer-events:none}
 .marquee.bot{top:auto;bottom:10px}
 .marquee b{width:5px;height:5px;border-radius:50%;background:var(--gold-2);box-shadow:0 0 6px 1px rgba(240,214,156,.7);opacity:.35}
-@media (prefers-reduced-motion:no-preference){.marquee b{animation:bulb 2.4s infinite}.marquee b:nth-child(odd){animation-delay:1.2s}}
+.marquee b:nth-child(odd){opacity:.45}
 @keyframes bulb{0%,100%{opacity:.25}50%{opacity:1}}
 .oval{position:relative;aspect-ratio:1.55/1;max-width:100%;border-radius:50%/50%;
   background:radial-gradient(ellipse at 50% 40%,var(--felt-hi,#17684D) 0%,var(--felt) 45%,var(--felt-2) 100%);
@@ -265,7 +266,7 @@ label.field{display:flex;flex-direction:column;gap:5px;font-size:11px;font-weigh
 .table-meta{display:flex;justify-content:space-between;gap:10px;margin-top:22px;position:relative;flex-wrap:wrap}
 .table-meta .chip{background:rgba(0,0,0,.3);border:1px solid rgba(240,214,156,.2);color:var(--ink)}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
-.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.08)}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:5px 10px;border-radius:8px;background:rgba(255,255,255,.08)}
 .chip i{width:8px;height:8px;border-radius:50%;display:inline-block}
 .my-rsvp{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px;flex-wrap:wrap}
 .empty-table{position:relative;text-align:center;padding:10px 0 4px}
@@ -317,7 +318,7 @@ button.item:hover{background:rgba(210,172,103,.05)}
 .date-tile.k-poker{border-color:rgba(192,65,58,.45)}
 .grow{flex:1;min-width:0}
 .ellipsis{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pill{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:var(--surface-3);color:var(--muted);white-space:nowrap;border:1px solid var(--line)}
+.pill{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:8px;background:var(--surface-3);color:var(--muted);white-space:nowrap;border:1px solid var(--line)}
 .pill.live{background:var(--chip);color:#fff;border-color:transparent;box-shadow:0 0 12px rgba(192,65,58,.6)}
 .pill.planned{background:rgba(95,197,147,.1);color:var(--win);border-color:rgba(95,197,147,.3)}
 .avatar{width:32px;height:32px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;color:#fff;font-family:var(--f-display);box-shadow:inset 0 -3px 0 rgba(0,0,0,.25),inset 0 0 0 2px rgba(255,255,255,.12)}
@@ -429,7 +430,7 @@ button.item:hover{background:rgba(210,172,103,.05)}
 .hub-name{position:relative;font-family:var(--f-display);font-weight:900;font-stretch:68%;font-size:clamp(42px,13vw,60px);line-height:.95;letter-spacing:.01em;color:var(--title);text-shadow:0 3px 0 rgba(0,0,0,.5)}
 .hub-tag{position:relative;margin-top:8px;font-size:13.5px;color:var(--muted)}
 .hub-suits{position:relative;margin-top:12px;font-size:15px;letter-spacing:.6em;color:var(--gold)}
-.hub-hello{position:relative;margin-top:16px;font-size:14px;color:var(--ink);padding:6px 14px;border-radius:999px;background:rgba(210,172,103,.08);border:1px solid rgba(210,172,103,.22)}
+.hub-hello{position:relative;margin-top:16px;font-size:14px;color:var(--ink);padding:6px 14px;border-radius:8px;background:rgba(210,172,103,.08);border:1px solid rgba(210,172,103,.22)}
 .hub-hello b{color:var(--gold-2)}
 .hub-actions{display:flex;flex-direction:column;gap:14px;margin-top:22px}
 .hub-card{position:relative;overflow:hidden;display:flex;align-items:center;gap:16px;width:100%;min-height:118px;padding:22px 20px;border-radius:22px;text-align:left;border:1px solid var(--line);box-shadow:var(--shadow)}
@@ -445,7 +446,7 @@ button.item:hover{background:rgba(210,172,103,.05)}
 .hub-card:hover{border-color:var(--gold);box-shadow:var(--glow-gold)}
 @media (prefers-reduced-motion:no-preference){.hub-card{transition:transform .12s,box-shadow .15s,border-color .15s}.hub-card:active{transform:scale(.985)}}
 .hub-groups{margin-top:30px}
-.hub-count{font-family:var(--f-mono);font-size:12px;color:var(--gold-2);padding:2px 8px;border-radius:999px;border:1px solid rgba(210,172,103,.3)}
+.hub-count{font-family:var(--f-mono);font-size:12px;color:var(--gold-2);padding:2px 8px;border-radius:8px;border:1px solid rgba(210,172,103,.3)}
 .hub-item{padding:16px}
 .hub-item .grp-ic{width:48px;height:48px;border-radius:14px;font-size:22px}
 .hub-item .ellipsis{font-size:16px}
@@ -460,9 +461,6 @@ button.item:hover{background:rgba(210,172,103,.05)}
 .kinds.two{grid-template-columns:1fr 1fr}
 /* Boutons & finitions */
 button,.btn,a,input,select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.rip-wrap{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:0}
-.ripple{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.35),rgba(255,255,255,0) 70%);transform:scale(0);pointer-events:none;animation:ripple .6s ease-out forwards}
-@keyframes ripple{to{transform:scale(1);opacity:0}}
 @media (prefers-reduced-motion:no-preference){
   .btn,.qa,.kind,.pchip,.hub-card,.live-btn,.wz-bl,.seg button,nav.tabs button,.bell,.row-del,.item{transition:transform .14s cubic-bezier(.3,1.4,.5,1),box-shadow .2s,background .2s,border-color .2s,filter .2s}
   .btn:active,.qa:active,.kind:active,.hub-card:active,.live-btn:active,.wz-bl:active,.seg button:active,.bell:active,.row-del:active{transform:scale(.95)}
@@ -470,17 +468,13 @@ button,.btn,a,input,select{touch-action:manipulation;-webkit-tap-highlight-color
   .pchip.on{animation:chipPick .35s cubic-bezier(.3,1.6,.5,1)}
   .kind.on{animation:kindPick .35s cubic-bezier(.3,1.6,.5,1)}
   .seg button.on{animation:segPick .25s ease}
-  nav.tabs button.on svg{animation:navPop .35s cubic-bezier(.3,1.6,.5,1)}
   .btn.primary{background-size:200% 100%;position:relative;overflow:hidden}
-  .btn.primary::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);transform:translateX(-120%);animation:shine 4.5s ease-in-out infinite}
   @media (hover:hover){.btn:hover,.qa:hover,.kind:hover,.hub-card:hover,.live-btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px -12px rgba(0,0,0,.7)}.btn.primary:hover{filter:brightness(1.06)}}
 }
 @keyframes chipPick{0%{transform:translateY(0) scale(.85)}60%{transform:translateY(-6px) scale(1.08)}100%{transform:translateY(-3px) scale(1)}}
 @keyframes kindPick{0%{transform:scale(.94)}60%{transform:scale(1.03)}100%{transform:scale(1)}}
 @keyframes segPick{from{transform:scale(.85);opacity:.6}}
-@keyframes navPop{0%{transform:scale(.7)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
-@keyframes shine{0%,70%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
-.savebadge{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:40;font-size:12px;font-weight:700;padding:6px 12px 6px 26px;border-radius:999px;background:rgba(20,26,31,.92);border:1px solid var(--line);color:var(--muted);box-shadow:0 8px 20px -8px rgba(0,0,0,.7)}
+.savebadge{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:40;font-size:12px;font-weight:700;padding:6px 12px 6px 26px;border-radius:8px;background:rgba(20,26,31,.92);border:1px solid var(--line);color:var(--muted);box-shadow:0 8px 20px -8px rgba(0,0,0,.7)}
 .savebadge::before{content:"";position:absolute;left:10px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:var(--muted)}
 .savebadge.saving::before{background:var(--gold);animation:blinkP 1s steps(2) infinite}
 .savebadge.saved{color:var(--win)}.savebadge.saved::before{background:var(--win)}
@@ -499,14 +493,12 @@ button,.btn,a,input,select{touch-action:manipulation;-webkit-tap-highlight-color
   .inv-pop,.inv-sheet{animation:invIn .45s cubic-bezier(.2,1.25,.4,1) both}
   .seat.pulse .avatar{animation:seatPulse .6s ease}
   .oval{position:relative}
-  .oval::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.07) 45%,transparent 60%);background-size:250% 100%;animation:feltSheen 7s ease-in-out infinite;pointer-events:none}
-  .bell b{animation:bellBadge 2.4s ease-in-out infinite}
+  .oval::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.07) 45%,transparent 60%);background-size:250% 100%;pointer-events:none}
+  .bell b{animation:bellBadge 2.4s ease-in-out 2}
   .pill.live{animation:livePulse 1.8s ease-in-out infinite}
   .count b{display:inline-block}
   .hub-card .ic,.qa .ic{transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
   .hub-card:active .ic,.qa:active .ic{transform:rotate(-12deg) scale(1.12)}
-  .avatar{transition:transform .2s}
-  .item:active .avatar{transform:scale(.9)}
 }
 @keyframes viewLeft{from{opacity:0}to{opacity:1}}
 @keyframes viewRight{from{opacity:0}to{opacity:1}}
@@ -518,9 +510,8 @@ button,.btn,a,input,select{touch-action:manipulation;-webkit-tap-highlight-color
 @keyframes toastOut{to{opacity:0;transform:translate(-50%,12px) scale(.96)}}
 @keyframes fadeIn{from{opacity:0}}
 @keyframes seatPulse{0%{transform:scale(1)}40%{transform:scale(1.3)}100%{transform:scale(1)}}
-@keyframes feltSheen{0%,100%{background-position:120% 0}50%{background-position:-20% 0}}
 @keyframes bellBadge{0%,80%,100%{transform:scale(1)}88%{transform:scale(1.25)}}
-@keyframes livePulse{0%,100%{box-shadow:0 0 0 0 rgba(192,65,58,.6)}50%{box-shadow:0 0 0 6px rgba(192,65,58,0)}}
+@keyframes livePulse{0%,100%{opacity:1}50%{opacity:.6}}
 /* Effets */
 @media (prefers-reduced-motion:no-preference){
   #app.view-in>*:not(.inv-layer){animation:viewIn .32s ease both}
@@ -569,7 +560,7 @@ button,.btn,a,input,select{touch-action:manipulation;-webkit-tap-highlight-color
 @media (prefers-reduced-motion:no-preference){.lock-ic svg{animation:faceScan 2.2s ease-in-out infinite}}
 @keyframes faceScan{0%,100%{transform:scale(1);filter:drop-shadow(0 0 0 rgba(22,82,217,0))}50%{transform:scale(1.06);filter:drop-shadow(0 0 10px rgba(22,82,217,.55))}}
 .fid-pop .lock-ic{color:#1652D9}
-.fid-toggle{display:inline-flex;align-items:center;gap:7px;margin-top:6px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3)}
+.fid-toggle{display:inline-flex;align-items:center;gap:7px;margin-top:6px;padding:4px 10px;border-radius:8px;font-size:12px;font-weight:800;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3)}
 .fid-dot{width:9px;height:9px;border-radius:50%;background:#9AA6BD}
 .fid-toggle.on .fid-dot{background:#2DBA55;box-shadow:0 0 8px #2DBA55}
 /* Partie en cours */
@@ -618,7 +609,7 @@ button,.btn,a,input,select{touch-action:manipulation;-webkit-tap-highlight-color
 .tr-foot{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
 .tr-acts{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
 .tr-acts .btn.small{min-height:32px;padding:5px 10px;font-size:12.5px}
-.pst{font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:999px}
+.pst{font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:8px}
 .pst.none{background:#EEF2F9;color:#5B6B86}.pst.sent{background:#FFF1D6;color:#9A5B00}.pst.ok{background:#DDF5E6;color:#137A3D}
 .pay-row.ok{opacity:.75}
 .ghost-link{background:transparent!important;border-color:transparent!important;color:#5B6B86!important;font-size:12px!important}
@@ -682,7 +673,7 @@ button,.btn,a,input,select{touch-action:manipulation;-webkit-tap-highlight-color
 .inv-sheet{max-height:80vh;overflow:auto;background:var(--surface)}
 @media (prefers-reduced-motion:no-preference){.inv-pop{animation:invIn .45s cubic-bezier(.2,1.2,.4,1)}}
 @keyframes invIn{from{transform:translateY(40px) scale(.96);opacity:0}to{transform:none;opacity:1}}
-.inv-badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#1E1608;background:linear-gradient(180deg,#E7C888,var(--gold));padding:4px 10px;border-radius:999px;margin-bottom:12px}
+.inv-badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#1E1608;background:linear-gradient(180deg,#E7C888,var(--gold));padding:4px 10px;border-radius:8px;margin-bottom:12px}
 .inv{display:flex;flex-direction:column;gap:8px}
 .inv-sheet .inv{padding:14px;border-radius:16px;background:var(--surface-2);border:1px solid var(--line)}
 .inv .eyebrow{color:var(--gold-2)}
@@ -716,7 +707,7 @@ button,.btn,a,input,select{touch-action:manipulation;-webkit-tap-highlight-color
 .die i{width:11px;height:11px;border-radius:50%;background:#16181C;place-self:center;box-shadow:inset 0 1px 2px rgba(0,0,0,.6)}
 .die.red{background:linear-gradient(145deg,#D2463D,#8C2027);box-shadow:inset 0 -4px 0 rgba(0,0,0,.2),inset 0 2px 0 rgba(255,255,255,.25),0 14px 26px -8px rgba(0,0,0,.75)}
 .die.red i{background:#FFF7E6;box-shadow:none}
-.dice-sum{position:absolute;left:50%;top:calc(42% + 52px);transform:translateX(-50%);font-family:var(--f-mono);font-weight:700;font-size:20px;color:var(--gold-2);background:rgba(10,13,15,.85);border:1px solid rgba(210,172,103,.4);padding:4px 14px;border-radius:999px;animation:sumIn .3s ease both}
+.dice-sum{position:absolute;left:50%;top:calc(42% + 52px);transform:translateX(-50%);font-family:var(--f-mono);font-weight:700;font-size:20px;color:var(--gold-2);background:rgba(10,13,15,.85);border:1px solid rgba(210,172,103,.4);padding:4px 14px;border-radius:8px;animation:sumIn .3s ease both}
 @keyframes sumIn{from{opacity:0;transform:translate(-50%,6px)}to{opacity:1;transform:translate(-50%,0)}}
 /* Profil / rejoindre */
 .join{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:6vh}
@@ -823,7 +814,6 @@ button.item:hover{background:#F5F8FE}
 .btn{background:var(--blue-soft)!important;color:var(--blue-3)!important;border:1px solid transparent!important;border-radius:10px!important;box-shadow:none!important;font-weight:800}
 .btn:hover{background:#CFDDF8!important}
 .btn.primary{background:linear-gradient(180deg,#2DBA55,#1E9A43)!important;color:#fff!important;border:0!important;box-shadow:0 4px 12px -4px rgba(30,154,67,.6)!important}
-.btn.primary::after{background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%)}
 .btn.danger{background:#fff!important;color:var(--red)!important;border:1.5px solid #F5B5C2!important}
 .btn.danger-solid{background:var(--red)!important;color:#fff!important}
 .btn[disabled]{opacity:.45}
@@ -967,8 +957,6 @@ nav.tabs button.on svg{color:#fff}
 .toast{background:var(--ink)!important;color:#fff!important}
 .savebadge{background:#fff!important;color:#46536C;border-color:var(--line)!important}
 .savebadge.saved{color:#16733A!important}.savebadge.error{color:#B8102F!important}
-.ripple{background:radial-gradient(circle,rgba(22,82,217,.22),rgba(22,82,217,0) 70%)}
-.btn.primary .ripple,nav.tabs button.on .ripple{background:radial-gradient(circle,rgba(255,255,255,.4),rgba(255,255,255,0) 70%)}
 @media (max-width:420px){.seg button{padding:8px 8px!important;font-size:12px}}
 
 /* ===== 75 % sport / 25 % casino ===== */
@@ -1059,22 +1047,20 @@ html{background:#0A2A78!important;overscroll-behavior-y:none}
 body{min-height:100vh;min-height:100dvh;overscroll-behavior-y:none}
 #app>.brand,#app>.top,#app>.hub-hero{margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important;padding-left:max(calc(50vw - 50%),env(safe-area-inset-left,0px))!important;padding-right:max(calc(50vw - 50%),env(safe-area-inset-right,0px))!important}
 
-.suit-sky span{position:absolute;bottom:-60px;font-size:var(--s,28px);color:var(--c,#1652D9);opacity:.07;animation:floatUp var(--d,22s) linear infinite;animation-delay:var(--dl,0s)}
+.suit-sky span{position:absolute;font-size:var(--s,28px);color:var(--c,#1652D9);opacity:.07;transform:rotate(var(--r,0deg))}.suit-sky span:nth-child(1){top:8%}.suit-sky span:nth-child(2){top:62%}.suit-sky span:nth-child(3){top:30%}.suit-sky span:nth-child(4){top:80%}.suit-sky span:nth-child(5){top:18%}.suit-sky span:nth-child(6){top:48%}.suit-sky span:nth-child(7){top:72%}.suit-sky span:nth-child(8){top:38%}
 @keyframes floatUp{from{transform:translateY(0) rotate(0deg)}to{transform:translateY(-120vh) rotate(var(--r,180deg))}}
 #app{position:relative;z-index:1}
 
 /* bandeau bleu : bord inférieur en biais + reflet qui passe */
 .brand,.top{clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),0 100%);padding-bottom:26px!important;position:relative;overflow:hidden}
-.brand::after,.top::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.18) 45%,transparent 60%);background-size:250% 100%;animation:bandShine 6s ease-in-out infinite;pointer-events:none}
 .brand::before,.top::before{content:"♠ ♥ ♦ ♣ ♠ ♥ ♦ ♣ ♠ ♥ ♦ ♣ ♠ ♥ ♦ ♣ ♠ ♥ ♦ ♣";position:absolute;right:-20px;top:50%;transform:translateY(-50%) rotate(-8deg);font-size:46px;letter-spacing:10px;white-space:nowrap;color:#fff;opacity:.06;pointer-events:none}
-@keyframes bandShine{0%,100%{background-position:130% 0}50%{background-position:-30% 0}}
 .hub-hero{clip-path:polygon(0 0,100% 0,100% calc(100% - 22px),50% 100%,0 calc(100% - 22px));border-radius:0!important;padding-bottom:44px!important}
 
 /* titres de section : étiquette inclinée */
 .sec-title h2,section.block>h2,section.block>.row>h2{position:relative;padding:6px 16px 6px 12px;margin-left:4px!important;color:#fff!important;background:linear-gradient(100deg,#0A2A78,#1652D9);transform:skewX(-12deg);border-radius:4px;box-shadow:3px 3px 0 #D2AC67;font-size:13px!important}
 .sec-title h2>*,section.block>h2>*{transform:skewX(12deg)}
 .sec-title h2::before,section.block>h2::before,section.block>.row>h2::before{display:none!important}
-@media (prefers-reduced-motion:no-preference){.sec-title h2,section.block>h2,section.block>.row>h2{animation:tagIn .5s cubic-bezier(.2,1.3,.4,1) both}}
+@media (prefers-reduced-motion:no-preference){.sec-title h2,section.block>h2,section.block>.row>h2{animation:tagIn .25s ease-out both}}
 @keyframes tagIn{from{transform:skewX(-12deg) translateX(-30px);opacity:0}to{transform:skewX(-12deg);opacity:1}}
 .sec-title::after{height:2px!important;background:repeating-linear-gradient(90deg,#C9D6EE 0 8px,transparent 8px 14px)!important;transform:none!important;animation:none!important}
 
@@ -1090,8 +1076,6 @@ body{min-height:100vh;min-height:100dvh;overscroll-behavior-y:none}
 .qa .ic:not(.dice-ic),.kind .ic:not(.dice-ic){font-size:0}
 .qa .ic:not(.dice-ic)::before,.kind .ic:not(.dice-ic)::before{content:attr(data-s);font-size:22px;transform:rotate(-45deg);display:block}
 .dice-ic .mdie{transform:rotate(-45deg)!important}
-@media (prefers-reduced-motion:no-preference){.qa .ic,.kind .ic{animation:bob 3.2s ease-in-out infinite}.qa:nth-child(2) .ic{animation-delay:-1.6s}}
-@keyframes bob{0%,100%{transform:rotate(45deg) translateY(0)}50%{transform:rotate(45deg) translate(-3px,-3px)}}
 
 /* listes : bord de ticket perforé à gauche */
 .list{position:relative;border-left:0!important}
@@ -1103,7 +1087,6 @@ body{min-height:100vh;min-height:100dvh;overscroll-behavior-y:none}
 .date-tile::after{content:"♠";position:absolute;top:1px;left:4px;font-size:9px;color:#0B1D45}
 .date-tile.k-board::after{content:"♦";color:#1652D9}
 .date-tile.k-poker::after{content:"♥";color:#E3173E}
-@media (prefers-reduced-motion:no-preference){.item:hover .date-tile,.item:active .date-tile{transform:rotate(3deg) scale(1.06);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}}
 
 /* pastilles inclinées */
 .pill,.chip{border-radius:4px!important;transform:skewX(-10deg)}
@@ -1113,11 +1096,9 @@ body{min-height:100vh;min-height:100dvh;overscroll-behavior-y:none}
 @property --ang{syntax:"<angle>";initial-value:0deg;inherits:false}
 .table-wrap{position:relative;isolation:isolate}
 .table-wrap::before{content:""!important;position:absolute;inset:-3px!important;height:auto!important;border-radius:inherit;padding:3px!important;background:conic-gradient(from var(--ang),#D2AC67,#1652D9,#E3173E,#D2AC67)!important;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;z-index:-1;pointer-events:none;display:block!important}
-@media (prefers-reduced-motion:no-preference){.table-wrap::before{animation:spinBorder 6s linear infinite}}
-@keyframes spinBorder{to{--ang:360deg}}
 .table-wrap::after{content:"●  PROCHAINE PARTIE";position:absolute;left:0;top:0;right:40%;height:28px;display:flex;align-items:center;padding:0 13px;background:linear-gradient(90deg,#E3173E,#F0365A);color:#fff;font-family:var(--f-display);font-weight:900;font-size:10.5px;letter-spacing:.07em;z-index:3;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%);border-top-left-radius:inherit}
 .live-table::after{content:"●  EN DIRECT"}
-@media (prefers-reduced-motion:no-preference){.table-wrap::after{animation:bannerIn .6s cubic-bezier(.2,1.2,.4,1) both}}
+@media (prefers-reduced-motion:no-preference){.table-wrap::after{animation:bannerIn .3s ease-out both}}
 @keyframes bannerIn{from{transform:translateX(-40px);opacity:0}}
 /* boutons principaux : forme biseautée */
 .btn.primary{clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);border-radius:3px!important}
@@ -1126,8 +1107,6 @@ body{min-height:100vh;min-height:100dvh;overscroll-behavior-y:none}
 nav.tabs button.on::after{content:"";position:absolute;bottom:-3px;left:50%;width:8px;height:8px;background:#D2AC67;transform:translateX(-50%) rotate(45deg);border-radius:2px}
 nav.tabs button{position:relative}
 
-/* avatars de la liste : cadre doré qui tourne au toucher */
-@media (prefers-reduced-motion:no-preference){.item:active .avatar{transform:rotate(-10deg) scale(.92)}}
 .sec-title h2,section.block>h2,section.block>.row>h2{width:fit-content;max-width:100%;align-self:flex-start;flex:none}
 
 /* conformité : consentement + pages légales */
@@ -1159,16 +1138,17 @@ nav.tabs button{position:relative}
 :root[data-felt="blue"]{--felt:#1F4FA8;--felt-2:#123477;--felt-hi:#3168CC}
 :root[data-felt="red"]{--felt:#8E1F33;--felt-2:#5E1222;--felt-hi:#AE3550}
 :root[data-felt="black"]{--felt:#2A2D34;--felt-2:#15171C;--felt-hi:#43474F}
-:root[data-felt="purple"]{--felt:#5B2D8E;--felt-2:#3B1C60;--felt-hi:#7744AE}
 .avatar.ph{overflow:hidden;padding:0}
 .avatar.ph img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
 .ph-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
 .ph-tools label.btn{cursor:pointer}
 .me-card .avatar{width:48px;height:48px;font-size:18px}
+.pl-name{min-width:0;flex:0 1 auto;font-weight:700;line-height:1.3;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.me-card .stats{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr)}
 .perso-card{margin-top:12px}
 .perso-l{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#56637D;margin:12px 0 8px}
 .swatches{display:flex;flex-wrap:wrap;gap:8px}
-.sw{display:flex;align-items:center;gap:7px;padding:7px 11px 7px 7px;border-radius:999px;border:1.5px solid #D5DDEA;background:#fff;font:inherit;font-size:13px;font-weight:700;color:#14213D;cursor:pointer}
+.sw{display:flex;align-items:center;gap:7px;padding:7px 11px 7px 7px;border-radius:8px;border:1.5px solid #D5DDEA;background:#fff;font:inherit;font-size:13px;font-weight:700;color:#14213D;cursor:pointer}
 .sw i{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--c) 70%,#fff),var(--c));box-shadow:inset 0 0 0 2px rgba(0,0,0,.12)}
 .sw.on{border-color:#1652D9;box-shadow:0 0 0 2px rgba(22,82,217,.18)}
 .emblems{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}
@@ -1204,7 +1184,7 @@ nav.tabs button{position:relative}
 .pk-stack{font-size:11px;font-weight:800;color:#F3DDA6}
 .pk-tag{font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#fff;background:#56637D;border-radius:5px;padding:1px 5px}
 .pk-cards{display:flex;gap:2px;margin-top:2px}
-.pk-bet{position:absolute;top:-14px;right:-6px;font-size:10.5px;font-weight:800;background:#F3DDA6;color:#1B1307;border-radius:999px;padding:1px 6px}
+.pk-bet{position:absolute;top:-14px;right:-6px;font-size:10.5px;font-weight:800;background:#F3DDA6;color:#1B1307;border-radius:8px;padding:1px 6px}
 .pk-bet.win{background:#1A7F37;color:#fff}
 .pk-seat.fold{opacity:.5}.pk-seat.win .avatar{box-shadow:0 0 0 3px #F3DDA6,0 0 16px rgba(243,221,166,.9)}
 .pk-seat.act .avatar{box-shadow:0 0 0 3px #F3DDA6}
@@ -1264,6 +1244,29 @@ nav.tabs button{position:relative}
 .pk-turn{margin-bottom:6px!important}
 .pk-pres{margin:0 0 6px!important}
 .pk-raise input{margin:2px 0 8px}
+.quota-line{margin:8px 2px 0;font-size:12.5px;color:#5B6478;text-align:center}.quota-line b{color:#127A4B}
+.i{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:inline-block}
+.i .f,.i path.f{fill:currentColor;stroke:none}.i.gold{color:#C99A4B}.i.ok{color:#127A4B}.i.off{color:#9AA4B8}
+.pr-ic,.hc-ic{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#EEF3FF;color:#1652D9;font-size:20px!important}
+.pr-item.owe .pr-ic{background:#FDECEF;color:#C8102E}.pr-item.eve .pr-ic{background:#FFF4DF;color:#9A6B12}
+.bring-ic{display:inline-grid;place-items:center;font-size:22px!important}
+.em .i{width:22px;height:22px}.em.on{color:#1652D9}.grp-em .i{width:1em;height:1em;vertical-align:-.12em}
+.fb-ic .i{width:18px;height:18px}.po-ic .i{width:20px;height:20px}.pm-in i .i{width:16px;height:16px;vertical-align:-.25em}
+.lib-picked .i{color:#C99A4B}.lib-it .avatar .i{width:18px;height:18px}
+/* ---------- Formes : moins de rectangles arrondis ----------
+   Cartes : angles nets, coins coupés pour les cartes d'action.
+   Icônes : rondes comme des jetons. Étiquettes : parallélogrammes. Boutons : coins coupés comme le bouton doré. */
+.card,.list,.stat,.notes,.champ,.jackpot,.mini-clock,.live-btn,.hub-card,.ticket,.toast,.tour-card,.inv-pop,.inv-sheet,.inv-sheet .inv,.lib-picked,.check{border-radius:2px!important}
+.pr-item,.host-card,.pk-home,.pkq-opt,.pay-opt,.banner,.install-bar{border-radius:0!important;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+.pr-ic,.hc-ic,.grp-ic,.hub-item .grp-ic,.po-ic,.ins-ic,.bell,.lock-ic{border-radius:50%!important}
+.emblems{grid-template-columns:repeat(auto-fill,44px)!important;justify-content:start}.em{width:44px;border-radius:50%!important}
+.pill,.pst,.chip,.count span,.savebadge,.inv-badge,.pk-bet,.hub-count,.stack-tag,.pk-tag,.hub-hello{border-radius:0!important;clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%);padding-left:12px!important;padding-right:12px!important}
+.btn:not(.primary),.chip-sug button,.seg button,.sw,.fid-toggle,.grp-switch,.rb-opt,.fb-kind,.auth-tabs button,.lg-tabs button,.pk-home-go,.install-bar .ib-go{border-radius:2px!important;clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px)}
+.seg,.auth-tabs,.rb-switch{border-radius:2px!important}
+input,select,textarea,.tf,.fb-text,.pm-in{border-radius:3px!important}
+nav.tabs{border-radius:4px!important}nav.tabs button{border-radius:2px!important}
+.plus-list li{background:none!important;border-radius:0!important;border-bottom:1px solid #E3E9F3;padding:8px 2px!important}
+.btn:focus-visible,.chip-sug button:focus-visible,.seg button:focus-visible,.sw:focus-visible,.em:focus-visible{outline:2px solid #1652D9!important;outline-offset:-4px!important}
 </style>
 
 <style id="kplus-css">
@@ -1472,7 +1475,7 @@ html.kplus nav.tabs{background:linear-gradient(180deg,rgba(40,12,19,.94),rgba(17
 </script>
 <script>
 (function(){
-const COLORS=["#8C2F39","#1F6B52","#2E5B8A","#9A6B2F","#5E3A8C","#1C6F73","#8A3A6A","#56662A"];
+const COLORS=["#8C2F39","#1F6B52","#2E5B8A","#9A6B2F","#3E5A70","#1C6F73","#8A3A6A","#56662A"];
 const S={data:{players:{},games:{},meta:{},groups:{}},groupId:(()=>{try{return localStorage.getItem("tapisvert-group")}catch(e){return null}})(),hub:null,mode:"loading",canWrite:true,me:{id:null,name:"",avatarUrl:""},isOwner:false,auth:"checking",account:null,tab:"games",gameId:null,confirm:null,
   timer:loadTimer()};
 const pending={};
@@ -1486,10 +1489,11 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 const meta=()=>{const g=curGroup();return g?{name:g.name||"Mon groupe",currency:g.currency||"$"}:{name:"Kicker",currency:"$"}};
 const cur=()=>meta().currency||"$";
 const n=v=>{const x=parseFloat(String(v).replace(",","."));return isFinite(x)?x:0};
-function money(v,signed){const a=Math.abs(v);const s=a.toLocaleString("fr-FR",{maximumFractionDigits:2});
+function money(v,signed){const a=Math.abs(v);const s=a.toLocaleString("fr-FR",Number.isInteger(Math.round(a*100)/100)?{maximumFractionDigits:0}:{minimumFractionDigits:2,maximumFractionDigits:2});
   const sign=signed?(v>0.004?"+":v<-0.004?"−":""):(v<0?"−":"");return sign+s+" "+cur();}
 function colorFor(id){let h=0;for(const c of id)h=(h*31+c.charCodeAt(0))>>>0;return COLORS[h%COLORS.length]}
-function avatar(pid){const p=S.data.players[pid];const nm=p?p.name:"?";if(p&&p.photo&&/^https:\/\/qswhsawqhesobdyqcnvq\.supabase\.co\/storage\/v1\/object\/public\/avatars\//.test(p.photo))return `<span class="avatar ph${userPlus(pid)?" kp":""}" style="background:${colorFor(pid)}"><img src="${esc(p.photo)}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.remove('ph');this.replaceWith(${esc(JSON.stringify(nm.trim().charAt(0).toUpperCase()||"?"))})"></span>`;return `<span class="avatar${userPlus(pid)?" kp":""}" style="background:${colorFor(pid)}">${esc(nm.trim().charAt(0).toUpperCase()||"?")}</span>`}
+function initial(t){t=String(t||"").trim();if(!t)return"?";try{const g=new Intl.Segmenter("fr",{granularity:"grapheme"}).segment(t)[Symbol.iterator]().next().value;return g?g.segment.toUpperCase():"?"}catch(e){return Array.from(t)[0].toUpperCase()}}
+function avatar(pid){const p=S.data.players[pid];const nm=p?p.name:"?";const bad=window.__kBadPh||{};if(p&&p.photo&&!bad[p.photo]&&/^https:\/\/qswhsawqhesobdyqcnvq\.supabase\.co\/storage\/v1\/object\/public\/avatars\//.test(p.photo))return `<span class="avatar ph${userPlus(pid)?" kp":""}" style="background:${colorFor(pid)}"><img src="${esc(p.photo)}" data-ph="${esc(p.photo)}" alt="" loading="lazy" decoding="async" onerror="(window.__kBadPh=window.__kBadPh||{})[this.dataset.ph]=1;this.parentNode.classList.remove('ph');this.replaceWith(${esc(JSON.stringify(initial(nm)))})"></span>`;return `<span class="avatar${userPlus(pid)?" kp":""}" style="background:${colorFor(pid)}">${esc(initial(nm))}</span>`}
 const pname=pid=>S.data.players[pid]?.name||"Joueur supprimé";
 function dateParts(d){if(!d)return{day:"?",mon:""};const dt=new Date(d+"T12:00:00");return{day:dt.getDate(),mon:dt.toLocaleDateString("fr-FR",{month:"short"}).replace(".","")}}
 function longDate(g){if(!g.date)return"Date à fixer";const dt=new Date(g.date+"T12:00:00");
@@ -1497,7 +1501,7 @@ function longDate(g){if(!g.date)return"Date à fixer";const dt=new Date(g.date+"
   return g.time?s+" · "+g.time.replace(":","h"):s}
 const today=()=>new Date().toISOString().slice(0,10);
 function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.hidden=false;t.classList.remove("out","in");void t.offsetWidth;t.classList.add("in");clearTimeout(toast._t);clearTimeout(toast._h);toast._t=setTimeout(()=>{t.classList.add("out");toast._h=setTimeout(()=>t.hidden=true,260)},2400)}
-async function copy(text){try{await navigator.clipboard.writeText(text);toast("Copié — colle-le dans ton groupe")}catch(e){
+async function copy(text){try{await navigator.clipboard.writeText(text);toast("Copié. Colle-le dans ton groupe.")}catch(e){
   S.copyFallback=text;render(true);}}
 
 /* ---------- stockage : Supabase ---------- */
@@ -1551,8 +1555,16 @@ async function loadAll(){
     const o={};(data||[]).forEach(r=>{o[r.id]=r.data});
     for(const path in pending){const [c,id]=path.split("/");if(c!==t)continue;if(pending[path].data===null)delete o[id];else o[id]=pending[path].data}
     S.data[t]=o}
-  loadPay();
+  loadPay();loadPlan();
 }
+/* ---------- Kicker+ : décompte des soirées (les parties de poker en ligne restent illimitées) ---------- */
+function ymOf(x){return String(x&&x.date||"").slice(0,7)||(()=>{const d=new Date(x&&x.createdAt||Date.now());return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")})()}
+function monthCount(gid,ym){return Object.values(S.data.games).filter(x=>x&&x.groupId===gid&&!x.onlineOnly&&ymOf(x)===ym).length}
+function curYm(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")}
+function myCreatedGroups(){return Object.values(S.data.groups).filter(g=>g&&g.createdBy===S.me.id).length}
+function plusErrMsg(e){const m=String(e&&e.message||"");if(/KICKER_PLUS_MEMBERS/.test(m))return`Ce groupe est complet : ${KP_LIM.members} membres maximum en version gratuite. Son organisateur peut passer à Kicker+ pour l’agrandir.`;if(/KICKER_PLUS_GROUPS/.test(m))return`Tu as déjà créé ${KP_LIM.groups} groupes, le maximum en version gratuite.`;if(/KICKER_PLUS_GAMES/.test(m))return`Ce groupe a déjà ${KP_LIM.gamesPerMonth} soirées ce mois-ci, le maximum en version gratuite.`;return null}
+function quotaLine(){if(!S.groupId||groupPlus(S.groupId)||!S.plan||S.mode!=="shared")return"";const n=monthCount(S.groupId,curYm());
+  return `<p class="quota-line">${Math.min(n,KP_LIM.gamesPerMonth)}/${KP_LIM.gamesPerMonth} soirées ce mois-ci · <b>poker en ligne illimité</b></p>`}
 function loadPay(){try{return _loadPay()}catch(e){console.warn("pay",e);return Promise.resolve()}}
 function _loadPay(){if(!sb.from)return Promise.resolve();return sb.from("pay_methods").select("user_id,paypal,revolut,phone").then(({data,error})=>{if(error){console.warn("pay",error);return}const o={};(data||[]).forEach(r=>{o[r.user_id]=r});S.pay=o;render()}).catch(e=>console.warn(e))}
 let sbChannel=null;
@@ -1590,7 +1602,7 @@ function tourMarkDone(){S.firstLogin=false;try{localStorage.setItem(TOUR_KEY+":"
 function tourSec(...words){return ()=>[...app.querySelectorAll("section,.card")].find(s=>{const t=(s.querySelector("h2,.eyebrow,.inv-title")||{}).textContent||"";return words.some(w=>t.toLowerCase().includes(w))})}
 function tourNextGame(){try{const {up,past}=gamesSorted();return (up[0]||past[0]||{}).id||null}catch(e){return null}}
 const TOUR=[
-  {t:"Bienvenue sur Kicker 👋",d:"En une minute, on fait le tour : comment s’organise une soirée, de l’invitation jusqu’au remboursement. Tu peux passer à tout moment."},
+  {t:"Bienvenue sur Kicker",d:"En une minute, on fait le tour : comment s’organise une soirée, de l’invitation jusqu’au remboursement. Tu peux passer à tout moment."},
   {tab:"games",el:".grp-switch",t:"Ton groupe",d:"Tu es dans ce groupe d’amis. Touche son nom pour changer de groupe ou en rejoindre un autre."},
   {tab:"games",el:".quick",t:"Créer une soirée",d:"Soirée poker ou soirée jeux : un tap et tout le groupe est ajouté à la liste des invités. Kicker reprend les réglages de la dernière fois."},
   {tab:"games",el:".table-wrap,.oval",t:"La prochaine soirée",d:"Elle s’affiche ici avec le compte à rebours et qui vient. Touche-la pour ouvrir tous les détails."},
@@ -1605,7 +1617,7 @@ const TOUR=[
   {tab:"games",el:'nav.tabs button[data-tab="board"]',t:"Le classement",d:"Gains, victoires, séries : le classement du groupe se met à jour après chaque soirée."},
   {tab:"games",el:'nav.tabs button[data-tab="players"]',t:"Ton profil",d:"Dans Joueurs : ton pseudo, Face ID et tes moyens de remboursement (PayPal, Revolut, Lydia) pour être payé en un clic."},
   {tab:"games",el:".brand .row",t:"Besoin d’aide ?",d:"La cloche montre tes invitations. La bulle à côté sert à signaler un bug ou proposer une idée : ton message arrive directement à l’éditeur."},
-  {t:"C’est parti ! 🎉",d:"Tu peux revoir ce guide à tout moment depuis l’onglet Joueurs.",end:true}
+  {t:"C’est parti !",d:"Tu peux revoir ce guide à tout moment depuis l’onglet Joueurs.",end:true}
 ];
 let TR=null;
 function tourStart(){if(TR)return;TR={i:0,prevTab:S.tab,prevGame:S.gameId};S.lib=false;S.paySheet=null;S.showFb=false;S.showInbox=false;
@@ -1648,7 +1660,7 @@ function tourMaybeAuto(){if(TR||S.auth!=="ok"||!S.me.id||!curGroup()||S.liveId||
   if(document.body.classList.contains("splashing")||document.querySelector(".inv-layer,.legal-layer"))return;
   if(!S.firstLogin)return;let seen=false;try{seen=!!localStorage.getItem(TOUR_KEY+":"+S.me.id)}catch(e){seen=true}if(seen)return;
   if(S.tourTimer)return;S.tourTimer=setTimeout(()=>{S.tourTimer=null;if(!TR&&S.firstLogin&&S.tab==="games"&&!S.gameId&&!S.liveId&&!document.querySelector(".inv-layer")&&!document.body.classList.contains("splashing")){tourMarkDone();tourStart()}},700)}
-function tourReplayHtml(){return `<div class="tour-replay"><button class="btn small" data-act="tour-start">🧭 Revoir le guide de Kicker</button></div>`}
+function tourReplayHtml(){return `<div class="tour-replay"><button class="btn small" data-act="tour-start">${ic("compass")} Revoir le guide de Kicker</button></div>`}
 /* ---------- Poker en ligne entre amis (jetons fictifs) ---------- */
 const PK={tables:{},byGame:{},holes:{},loading:{},chan:null,tickAt:0,busy:false,raise:null};
 const SUIT={s:"♠",h:"♥",d:"♦",c:"♣"};
@@ -1683,12 +1695,12 @@ function pkPot(st){const h=st.hand;if(!h)return 0;return st.seats.reduce((a,s)=>
 /* Section dans la page d'une soirée poker */
 function onlineSection(g,gid){if(g.type==="board")return"";if(!PK.byGame[gid])pkLoadGame(gid);
   const tabs=pkActive(gid);const open=tabs.find(([,st])=>st.status!=="done");const done=tabs.filter(([,st])=>st.status==="done").sort((a,b)=>(b[1].endedAt||0)-(a[1].endedAt||0));
-  let h=`<section class="block"><div class="sec-title"><h2>🃏 Jouer en ligne</h2></div><div class="card pk-card">`;
+  let h=`<section class="block"><div class="sec-title"><h2>${ic("cards")} Jouer en ligne</h2></div><div class="card pk-card">`;
   if(open){const [id,st]=open;const n=st.seats.filter(Boolean).length;const seated=pkMe(st)>=0;
     h+=`<div class="row between" style="gap:10px;flex-wrap:wrap"><div style="min-width:0"><b>${st.mode==="tourney"?"Tournoi":"Cash game"} · ${n} joueur${n>1?"s":""}</b><div class="muted" style="font-size:13px">${st.status==="waiting"?"En attente des joueurs":"Partie en cours · main n°"+st.handNo}</div></div>
       <button class="btn primary small" data-act="pk-open" data-id="${id}">${seated?"Ouvrir la table":st.status==="waiting"||st.mode==="cash"?"Rejoindre la table":"Regarder"}</button></div>`}
   else{const m=S.pkMode||"cash";
-    h+=`<p class="muted" style="margin:0 0 10px;font-size:13px">Jouez au Texas Hold’em directement dans l’app, chacun sur son téléphone. Jetons fictifs uniquement.</p>
+    h+=`<p class="muted" style="margin:0 0 10px;font-size:13px">Texas Hold’em, chacun sur son téléphone. Jetons fictifs.</p>
       <div class="seg pk-mode" role="group" aria-label="Type de partie"><button class="${m==="cash"?"on":""}" data-act="pk-mode" data-mode="cash" data-v="yes" aria-pressed="${m==="cash"}">Cash game</button><button class="${m==="tourney"?"on":""}" data-act="pk-mode" data-mode="tourney" data-v="yes" aria-pressed="${m==="tourney"}">Tournoi</button></div>
       <p class="muted" style="font-size:12.5px;margin:8px 0 10px">${m==="cash"?"1 000 jetons par cave, blindes 5/10, recaves libres.":"1 500 jetons chacun, blindes qui montent toutes les 8 min, le dernier en jeu gagne."}</p>
       <button class="btn primary" data-act="pk-create" data-gid="${gid}" style="width:100%" ${PK.busy?"disabled":""}>${PK.busy?"Ouverture…":"Ouvrir une table en ligne"}</button>`}
@@ -1696,7 +1708,7 @@ function onlineSection(g,gid){if(g.type==="board")return"";if(!PK.byGame[gid])pk
   return h+`</div></section>`}
 function pkResultHtml(st){
   if(st.mode==="tourney"){const s=(st.standings||[]).slice().sort((a,b)=>a.place-b.place);
-    return `<div class="pk-res"><span class="eyebrow">Tournoi en ligne</span>${s.length?`<ol>${s.slice(0,5).map(x=>`<li>${x.place===1?"🏆 ":""}<b>${esc(x.name)}</b></li>`).join("")}</ol>`:`<p class="muted">Arrêté avant la fin</p>`}</div>`}
+    return `<div class="pk-res"><span class="eyebrow">Tournoi en ligne</span>${s.length?`<ol>${s.slice(0,5).map(x=>`<li>${x.place===1?ic("trophy","gold")+" ":""}<b>${esc(x.name)}</b></li>`).join("")}</ol>`:`<p class="muted">Arrêté avant la fin</p>`}</div>`}
   const r=Object.values(st.results||{}).sort((a,b)=>b.net-a.net);
   return `<div class="pk-res"><span class="eyebrow">Cash game en ligne · jetons</span>${r.length?`<ul>${r.map(x=>`<li><b>${esc(x.name)}</b><span class="num ${x.net>0?"win":x.net<0?"loss":""}">${x.net>0?"+":""}${pkChips(x.net)}</span></li>`).join("")}</ul>`:`<p class="muted">Aucun résultat</p>`}</div>`}
 /* La table */
@@ -1727,7 +1739,7 @@ function viewPoker(){const id=S.pokerId;const st=PK.tables[id];
   const pot=h?(h.street==="done"?(h.winners||[]).reduce((a,w)=>a+w.amount,0):pkPot(st)):0;
   const winTxt=h&&h.street==="done"&&h.winners&&h.winners.length?h.winners.map(w=>`${esc((st.seats[w.i]||{}).name||"?")} gagne ${pkChips(w.amount)}${w.hand?" · "+esc(w.hand):""}`).join("<br>"):"";
   let center=st.status==="waiting"?`<div class="pk-center"><span class="eyebrow">Table ouverte</span><div class="t">${occ.length} joueur${occ.length>1?"s":""} assis</div><div class="d">${creator?"Lance la partie quand tout le monde est là":"En attente de l’organisateur"}</div></div>`
-    :st.status==="done"?`<div class="pk-center"><span class="eyebrow">Partie terminée</span><div class="t">${st.mode==="tourney"&&st.standings&&st.standings[0]?"🏆 "+esc(st.standings[0].name):"Merci d’avoir joué"}</div></div>`
+    :st.status==="done"?`<div class="pk-center"><span class="eyebrow">Partie terminée</span><div class="t">${st.mode==="tourney"&&st.standings&&st.standings[0]?ic("trophy","gold")+" "+esc(st.standings[0].name):"Merci d’avoir joué"}</div></div>`
     :`<div class="pk-center"><div class="pk-board">${board}</div><div class="pk-pot">${winTxt?`<span class="pk-wintxt">${winTxt}</span>`:pot?`Pot <b class="num">${pkChips(pot)}</b>`:""}</div></div>`;
   let html=head+`<div class="table-wrap pk-table"><div class="oval">${center}${seatHtml}</div></div>`;
   // ma main
@@ -1770,9 +1782,9 @@ function onlineBoard(h){const W={},C={};let nT=0,nC=0;
     if(t.mode==="tourney"){if(t.standings&&t.standings.length){nT++;const w=t.standings.find(x=>x.place===1);if(w){W[w.uid]=W[w.uid]||{name:w.name,wins:0,played:0};W[w.uid].wins++}
       t.standings.forEach(x=>{W[x.uid]=W[x.uid]||{name:x.name,wins:0,played:0};W[x.uid].played++})}}
     else{nC++;Object.entries(t.results||{}).forEach(([u,r])=>{C[u]=C[u]||{name:r.name,net:0,n:0};C[u].net+=r.net;C[u].n++})}}));
-  if(!nT&&!nC)return h+`<div class="card empty">Les parties jouées en ligne apparaîtront ici. Lance une table depuis la page d’une soirée poker.</div>`;
+  if(!nT&&!nC)return h+`<div class="card empty">Tes parties en ligne apparaîtront ici.</div>`;
   const nmOf=(u,d)=>esc(S.data.players[u]?pname(u):d);
-  if(nT)h+=`<section class="block"><div class="sec-title"><h2>Tournois en ligne</h2><span class="muted" style="font-size:13px">${nT}</span></div><div class="list">${Object.entries(W).sort((a,b)=>b[1].wins-a[1].wins||a[1].played-b[1].played).map(([u,x],i)=>`<div class="item"><span class="rank ${i===0?"r1":""}">${i+1}</span>${avatar(u)}<div class="grow ellipsis" style="font-weight:600">${nmOf(u,x.name)}</div><span class="num" style="font-weight:700">${x.wins} 🏆</span><span class="muted" style="font-size:12px;margin-left:6px">/ ${x.played}</span></div>`).join("")}</div></section>`;
+  if(nT)h+=`<section class="block"><div class="sec-title"><h2>Tournois en ligne</h2><span class="muted" style="font-size:13px">${nT}</span></div><div class="list">${Object.entries(W).sort((a,b)=>b[1].wins-a[1].wins||a[1].played-b[1].played).map(([u,x],i)=>`<div class="item"><span class="rank ${i===0?"r1":""}">${i+1}</span>${avatar(u)}<div class="grow ellipsis" style="font-weight:600">${nmOf(u,x.name)}</div><span class="num" style="font-weight:700">${x.wins} ${ic("trophy","gold")}</span><span class="muted" style="font-size:12px;margin-left:6px">/ ${x.played}</span></div>`).join("")}</div></section>`;
   if(nC)h+=`<section class="block"><div class="sec-title"><h2>Cash game en ligne</h2><span class="muted" style="font-size:13px">jetons</span></div><div class="list">${Object.entries(C).sort((a,b)=>b[1].net-a[1].net).map(([u,x],i)=>`<div class="item"><span class="rank ${i===0?"r1":""}">${i+1}</span>${avatar(u)}<div class="grow ellipsis" style="font-weight:600">${nmOf(u,x.name)}</div><span class="num ${x.net>0?"win":x.net<0?"loss":"muted"}" style="font-weight:700">${x.net>0?"+":""}${pkChips(x.net)}</span></div>`).join("")}</div></section>`;
   return h+`<p class="muted" style="font-size:12px;text-align:center">Jetons fictifs : ces résultats ne comptent pas dans « qui paie qui ».</p>`}
 function pkRaiseLabel(){const st=PK.tables[S.pokerId];const me=pkMe(st);const L=st&&pkLegal(st,me);const el=document.getElementById("pk-amt");const lab=app.querySelector(".pk-rz");if(!L||!el||!lab)return;const v=+el.value;
@@ -1794,7 +1806,42 @@ function viewPkQuick(){if(!S.pkQuick)return"";const busy=PK.busy;
     <button class="pkq-opt" data-act="pk-quick-go" data-mode="tourney" ${busy?"disabled":""}><b>Tournoi</b><small>1 500 jetons, blindes qui montent toutes les 8 min. Le dernier en jeu gagne.</small></button></div>
     <p class="muted" style="font-size:12px;margin:12px 0 0;text-align:center">${busy?"Ouverture de la table…":"Jetons fictifs uniquement · 60 secondes par coup"}</p></div></div>`}
 /* ---------- Personnalisation : photo de profil, couleur de table, emblème du groupe ---------- */
-const TABLE_THEMES=[["","Vert classique","#127A4B"],["blue","Bleu nuit","#1F4FA8"],["red","Bordeaux","#8E1F33"],["black","Noir","#2A2D34"],["purple","Violet","#5B2D8E"]];
+const TABLE_THEMES=[["","Vert classique","#127A4B"],["blue","Bleu nuit","#1F4FA8"],["red","Bordeaux","#8E1F33"],["black","Noir","#2A2D34"]];
+/* ---------- Icônes (SVG maison, trait 2px, couleur du texte) ---------- */
+const ICONS={
+bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',
+calendar:'<rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/>',
+calendarPlus:'<rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M16 2.5v4M8 2.5v4M3 10h18M12 13v6M9 16h6"/>',
+compass:'<circle cx="12" cy="12" r="9.5"/><path d="m15.8 8.2-2 5.6-5.6 2 2-5.6z"/>',
+cards:'<path d="M9 3.5h9a2 2 0 0 1 2 2V17"/><rect x="4" y="6.5" width="12" height="15" rx="2"/><path d="M10 10.5l2.2 3.5-2.2 3.5-2.2-3.5z"/>',
+trophy:'<path d="M8 21h8M12 16.5V21M7 3.5h10V9a5 5 0 0 1-10 0z"/><path d="M17 5h3v1.5A3.5 3.5 0 0 1 17 10M7 5H4v1.5A3.5 3.5 0 0 0 7 10"/>',
+dice:'<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1.4" class="f"/><circle cx="16" cy="8" r="1.4" class="f"/><circle cx="12" cy="12" r="1.4" class="f"/><circle cx="8" cy="16" r="1.4" class="f"/><circle cx="16" cy="16" r="1.4" class="f"/>',
+crown:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/><path d="M5 19h14"/>',
+shark:'<path d="M2 13c4-5 12-5.5 16-1-4 5-12 5-16 1z"/><path d="M18 12l4-3.5v8z"/><path d="M9 8.5 11.5 3l2.5 5.8"/><circle cx="6.5" cy="12.3" r="1" class="f"/>',
+flame:'<path d="M12 2.5c.8 3.8 6 5.8 6 11.5a6 6 0 0 1-12 0c0-3 1.8-5 3-6 0 2 .9 3.2 2 3.2 0-3.6-.8-5.8 1-8.7z"/>',
+pizza:'<path d="M12 2.5 2.5 19.5c6 2.7 13 2.7 19 0z"/><path d="M5 15.4c4.4 1.6 9.6 1.6 14 0"/><circle cx="12" cy="10" r="1.2" class="f"/><circle cx="9.3" cy="14.3" r="1" class="f"/><circle cx="14.6" cy="13.8" r="1" class="f"/>',
+beer:'<path d="M5 8.5h10V20a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M15 11h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-2"/><path d="M5 8.5a3 3 0 0 1 3.5-4 3 3 0 0 1 4.8.2A2.6 2.6 0 0 1 15 8.5M9 12.5v6M11.5 12.5v6"/>',
+star:'<path d="M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.3l-5.7 3 1.1-6.3-4.6-4.5 6.4-.9z"/>',
+paw:'<circle cx="6.5" cy="10" r="1.9"/><circle cx="10" cy="5.8" r="1.9"/><circle cx="14.5" cy="5.8" r="1.9"/><circle cx="18" cy="10" r="1.9"/><path d="M7.5 17.2c0-3 2.4-5.4 4.7-5.4s4.6 2.4 4.6 5.4c0 2.1-2 3-4.6 2.3-2.7.7-4.7-.2-4.7-2.3z"/>',
+target:'<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="1.6" class="f"/>',
+spade:'<path class="f" d="M12 2.8c3 4 7.5 6.2 7.5 10.2a4.2 4.2 0 0 1-6.3 3.6l1 4.6H9.8l1-4.6A4.2 4.2 0 0 1 4.5 13c0-4 4.5-6.2 7.5-10.2z"/>',
+basket:'<path d="M2.5 10h19l-2.2 10.2a1 1 0 0 1-1 .8H5.7a1 1 0 0 1-1-.8z"/><path d="M7 10l3.2-6M17 10l-3.2-6M9 13.5v4M12 13.5v4M15 13.5v4"/>',
+checkSq:'<rect x="3" y="3" width="18" height="18" rx="5"/><path d="m8 12.2 2.8 2.8L16.5 9"/>',
+square:'<rect x="3" y="3" width="18" height="18" rx="5"/>',
+alarm:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4.2l2.5 2M5 3 2.5 5.5M19 3l2.5 2.5"/>',
+home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6.5H9V21H4a1 1 0 0 1-1-1z"/>',
+arrowRight:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+wallet:'<path d="M4 7V6a2 2 0 0 1 2-2h11v3"/><rect x="3" y="7" width="18" height="13.5" rx="2.5"/><path d="M16 13.8h2"/>',
+mail:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/>',
+hourglass:'<path d="M6 2.5h12M6 21.5h12M7.5 2.5V6c0 2.2 4.5 4.5 4.5 6 0-1.5 4.5-3.8 4.5-6V2.5M7.5 21.5V18c0-2.2 4.5-4.5 4.5-6 0 1.5 4.5 3.8 4.5 6v3.5"/>',
+phone:'<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18h2"/>',
+bug:'<rect x="8" y="7.5" width="8" height="12.5" rx="4"/><path d="M9.2 8a2.8 2.8 0 0 1 5.6 0M12 11.5V20M4 13.5h4M16 13.5h4M5 8.5l3 2M19 8.5l-3 2M5 19.5l3-2M19 19.5l-3-2"/>',
+hand:'<path d="M8 13V6a1.5 1.5 0 0 1 3 0v5.5M11 11V4.5a1.5 1.5 0 0 1 3 0V11M14 11V6a1.5 1.5 0 0 1 3 0v8a7 7 0 0 1-7 7h-.4a6 6 0 0 1-4.9-2.5L3.3 15.6a1.6 1.6 0 0 1 2.5-2L8 15.5"/>',
+bulb:'<path d="M9 18h6M10 21.5h4M12 2.5a6.8 6.8 0 0 0-4 12.3c.6.5 1 1.3 1 2.1v.1h6v-.1c0-.8.4-1.6 1-2.1A6.8 6.8 0 0 0 12 2.5z"/>'};
+function ic(n,cls=""){const d=ICONS[n];return d?`<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${d}</svg>`:""}
+const EMBLEM_IC={"♠️":"spade","🃏":"cards","🎲":"dice","👑":"crown","🦈":"shark","🔥":"flame","🍕":"pizza","🍻":"beer","⭐":"star","🐺":"paw","🎯":"target","🏆":"trophy"};
+const EMBLEM_LBL={"♠️":"pique","🃏":"cartes","🎲":"dé","👑":"couronne","🦈":"requin","🔥":"flamme","🍕":"pizza","🍻":"bières","⭐":"étoile","🐺":"patte","🎯":"cible","🏆":"trophée"};
+function emIc(e){return ic(EMBLEM_IC[e]||"star")}
 const EMBLEMS=["♠️","🃏","🎲","👑","🦈","🔥","🍕","🍻","⭐","🐺","🎯","🏆"];
 function groupEmblem(G){return G&&G.emblem&&EMBLEMS.includes(G.emblem)?G.emblem:""}
 function applyTheme(){plusTheme();const G=curGroup();const t=G&&TABLE_THEMES.some(x=>x[0]===G.theme)?G.theme:"";if((document.documentElement.dataset.felt||"")!==t){if(t)document.documentElement.dataset.felt=t;else delete document.documentElement.dataset.felt}}
@@ -1804,7 +1851,7 @@ function persoCard(isCreator){const G=curGroup();if(!G)return"";const th=G.theme
     <div class="perso-l" id="lbl-felt">Couleur de la table</div>
     <div class="swatches" role="radiogroup" aria-labelledby="lbl-felt">${TABLE_THEMES.map(([k,l,c])=>`<button class="sw ${th===k?"on":""}" role="radio" aria-checked="${th===k}" data-act="set-theme" data-v="${k}" style="--c:${c}"><i aria-hidden="true"></i><span>${l}</span></button>`).join("")}</div>
     <div class="perso-l" id="lbl-em">Emblème du groupe</div>
-    <div class="emblems" role="radiogroup" aria-labelledby="lbl-em"><button class="em ${!em?"on":""}" role="radio" aria-checked="${!em}" data-act="set-emblem" data-v="" aria-label="Aucun emblème">∅</button>${EMBLEMS.map(e=>`<button class="em ${em===e?"on":""}" role="radio" aria-checked="${em===e}" data-act="set-emblem" data-v="${e}" aria-label="Emblème ${e}">${e}</button>`).join("")}</div>
+    <div class="emblems" role="radiogroup" aria-labelledby="lbl-em"><button class="em ${!em?"on":""}" role="radio" aria-checked="${!em}" data-act="set-emblem" data-v="" aria-label="Aucun emblème">∅</button>${EMBLEMS.map(e=>`<button class="em ${em===e?"on":""}" role="radio" aria-checked="${em===e}" data-act="set-emblem" data-v="${e}" aria-label="Emblème ${EMBLEM_LBL[e]||""}">${emIc(e)}</button>`).join("")}</div>
     <p class="muted" style="font-size:12px;margin:8px 0 0">Visible par tous les membres du groupe.</p></div>`}
 function photoTools(){const p=S.data.players[S.me.id]||{};
   return `<div class="ph-tools"><label class="btn small" for="ph-file">${p.photo?"Changer la photo":"Ajouter une photo"}</label><input id="ph-file" type="file" accept="image/*" class="sr-only">${p.photo?`<button class="btn small ghost-link" data-act="photo-del">Retirer</button>`:""}${S.photoBusy?`<span class="muted" style="font-size:12px">Envoi…</span>`:""}</div>`}
@@ -1859,11 +1906,11 @@ function notifCard(){const st=pushState();const p=notifPrefs();
   else if(st==="denied")body=`<p class="muted nt-p">Tu as bloqué les notifications pour Kicker. Pour les réactiver : Réglages du téléphone → Notifications → Kicker.</p>`;
   else if(st==="on")body=`<p class="muted nt-p">Activées sur cet appareil. Choisis ce que tu veux recevoir :</p><div class="nt-list">${NOTIF_TYPES.map(([k,l,s])=>`<label class="switch nt-row"><input type="checkbox" data-notif="${k}" ${p[k]?"checked":""}><i aria-hidden="true"></i><span><b>${l}</b><small class="muted">${s}</small></span></label>`).join("")}</div>
     <div class="row wrap" style="margin-top:10px"><button class="btn small" data-act="push-test">Envoyer un test</button><button class="btn small ghost-link" data-act="push-off">Désactiver sur cet appareil</button></div>`;
-  else body=`<p class="muted nt-p">Reçois un rappel la veille de chaque soirée, quand on t’invite et quand il reste un remboursement.</p><button class="btn small primary" data-act="push-on" ${PUSH.busy?"disabled":""}>${PUSH.busy?"Activation…":"🔔 Activer les notifications"}</button>`;
+  else body=`<p class="muted nt-p">Rappels de soirée, invitations et remboursements.</p><button class="btn small primary" data-act="push-on" ${PUSH.busy?"disabled":""}>${PUSH.busy?"Activation…":ic("bell")+" Activer les notifications"}</button>`;
   return `<div class="card notif-card rise">${head}${body}</div>`}
 function pushNudgeHtml(){const st=pushState();if(st!=="off")return"";let later=null;try{later=localStorage.getItem("kicker-push-later")}catch(e){}if(later&&(later==="x"||Date.now()-(+later)<14*864e5))return"";
   if(groupPlayers().length<2)return"";
-  return `<div class="pr-item nudge"><span class="pr-ic" aria-hidden="true">🔔</span><div class="grow"><b>Ne rate plus aucune soirée</b><small>Rappel la veille, invitations et remboursements.</small></div><div class="nudge-acts"><button class="btn small primary" data-act="push-on" ${PUSH.busy?"disabled":""}>Activer</button><button class="btn small ghost-link" data-act="push-later" aria-label="Plus tard">Plus tard</button></div></div>`}
+  return `<div class="pr-item nudge"><span class="pr-ic" aria-hidden="true">${ic("bell")}</span><div class="grow"><b>Ne rate plus aucune soirée</b><small>Rappel la veille, invitations et remboursements.</small></div><div class="nudge-acts"><button class="btn small primary" data-act="push-on" ${PUSH.busy?"disabled":""}>Activer</button><button class="btn small ghost-link" data-act="push-later" aria-label="Plus tard">Plus tard</button></div></div>`}
 function remindBtn(gid,from,v){const k=gid+"|"+from;return S.remindShare&&S.remindShare[k]?`<button class="btn small" data-act="pay-remind-share" data-gid="${gid}" data-from="${from}" data-v="${v}">Envoyer par message</button>`:`<button class="btn small" data-act="pay-remind" data-gid="${gid}" data-from="${from}" data-v="${v}" ${S.reminding===k?"disabled":""}>${S.reminding===k?"Envoi…":"Relancer"}</button>`}
 function openGameId(gid){const g=S.data.games[gid];if(!g)return false;S.groupId=g.groupId;try{localStorage.setItem("tapisvert-group",g.groupId)}catch(e){}S.tab="games";S.gameId=gid;S.liveId=null;S.lib=false;S.paySheet=null;render(true);window.scrollTo(0,0);return true}
 /* Les montants « qui paie qui » sont recopiés dans la soirée pour que le serveur puisse envoyer les rappels de remboursement. */
@@ -1884,11 +1931,11 @@ function updGroup(fn){const G0=curGroup();if(!G0)return;const G=clone(G0);fn(G);
 function shortDate(d,t){if(!d)return"";const dt=new Date(d+"T12:00:00");return dt.toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"short"})+(t?" · "+t.replace(":","h"):"")}
 /* 1. Sondage de date */
 function pollSection(g,gid){const P=g.poll;const me=S.me.id;const ppl=groupPlayers();
-  if(!P||!P.open){if(g.status==="planned"&&isCreator(g))return `<div class="org-hint"><button class="btn small" data-act="poll-start" data-gid="${gid}">📅 Proposer plusieurs dates</button><span class="muted">Chacun vote, tu gardes la meilleure.</span></div>`;return""}
+  if(!P||!P.open){if(g.status==="planned"&&isCreator(g))return `<div class="org-hint"><button class="btn small" data-act="poll-start" data-gid="${gid}">${ic("calendar")} Proposer plusieurs dates</button><span class="muted">Chacun vote, tu gardes la meilleure.</span></div>`;return""}
   const opts=Object.entries(P.opts||{}).map(([id,o])=>Object.assign({id},o)).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
   const votes=P.votes||{};const score=o=>{let y=0,m=0;Object.values(votes).forEach(v=>{if(v[o.id]==="yes")y++;else if(v[o.id]==="maybe")m++});return {y,m}};
   const best=opts.reduce((b,o)=>{const s=score(o);const k=s.y*2+s.m;return k>(b?b.k:-1)?{id:o.id,k}:b},null);
-  let h=`<section class="block org"><div class="row between"><h2 style="margin:0">📅 Quand ?</h2><span class="muted" style="font-size:13px">${Object.keys(votes).length}/${ppl.length} ont voté</span></div><div class="list">`;
+  let h=`<section class="block org"><div class="row between"><h2 style="margin:0">${ic("calendar")} Quand ?</h2><span class="muted" style="font-size:13px">${Object.keys(votes).length}/${ppl.length} ont voté</span></div><div class="list">`;
   h+=opts.map(o=>{const s=score(o);const mine=(votes[me]||{})[o.id];const who=Object.entries(votes).filter(([,v])=>v[o.id]==="yes").map(([p])=>p);
     return `<div class="item poll-opt ${best&&best.id===o.id&&best.k>0?"best":""}"><div class="grow" style="min-width:0"><b>${esc(shortDate(o.date,o.time))}</b><div class="poll-who">${who.slice(0,6).map(p=>avatar(p)).join("")}<span class="muted">${s.y} oui${s.m?` · ${s.m} peut-être`:""}</span></div></div>
       <div class="seg">${[["yes","Oui"],["maybe","Bof"],["no","Non"]].map(([v,l])=>`<button data-act="poll-vote" data-gid="${gid}" data-o="${o.id}" data-v="${v}" class="${mine===v?"on":""}">${l}</button>`).join("")}</div>
@@ -1898,9 +1945,9 @@ function pollSection(g,gid){const P=g.poll;const me=S.me.id;const ppl=groupPlaye
   return h+`</section>`}
 /* 2. Qui apporte quoi */
 function bringSection(g,gid){const B=g.bring||{};const items=Object.entries(B).sort((a,b)=>(a[1].at||0)-(b[1].at||0));const used=new Set(items.map(([,x])=>x.label.toLowerCase()));
-  let h=`<section class="block org"><div class="row between"><h2 style="margin:0">🧺 Qui apporte quoi ?</h2><span class="muted" style="font-size:13px">${items.filter(([,x])=>x.by).length}/${items.length} pris</span></div>`;
+  let h=`<section class="block org"><div class="row between"><h2 style="margin:0">${ic("basket")} Qui apporte quoi ?</h2><span class="muted" style="font-size:13px">${items.filter(([,x])=>x.by).length}/${items.length} pris</span></div>`;
   if(items.length)h+=`<div class="list">${items.map(([id,x])=>{const mine=x.by===S.me.id;
-    return `<div class="item bring-it ${x.by?"taken":""}"><span class="bring-ic" aria-hidden="true">${x.by?"✅":"⬜"}</span><div class="grow" style="min-width:0"><b class="ellipsis">${esc(x.label)}</b><small class="muted">${x.by?(mine?"Toi":esc(pname(x.by))):"Personne pour l’instant"}</small></div>
+    return `<div class="item bring-it ${x.by?"taken":""}"><span class="bring-ic" aria-hidden="true">${x.by?ic("checkSq","ok"):ic("square","off")}</span><div class="grow" style="min-width:0"><b class="ellipsis">${esc(x.label)}</b><small class="muted">${x.by?(mine?"Toi":esc(pname(x.by))):"Personne pour l’instant"}</small></div>
       ${x.by?(mine?`<button class="btn small" data-act="bring-unclaim" data-gid="${gid}" data-id="${id}">Annuler</button>`:""):`<button class="btn small primary" data-act="bring-claim" data-gid="${gid}" data-id="${id}">Je m’en occupe</button>`}
       ${(x.addedBy===S.me.id||isCreator(g))?`<button class="row-del" data-act="bring-del" data-gid="${gid}" data-id="${id}" aria-label="Retirer ${esc(x.label)}">×</button>`:""}</div>`}).join("")}</div>`;
   h+=`<div class="bring-add"><input id="bring-in" maxlength="40" placeholder="Ajouter (ex. bières, chips…)" enterkeyhint="done"><button class="btn small" data-act="bring-add" data-gid="${gid}">Ajouter</button></div>`;
@@ -1912,20 +1959,20 @@ function icsFor(g,gid){const pad=n=>String(n).padStart(2,"0");const d=new Date((
   const f=x=>x.getUTCFullYear()+pad(x.getUTCMonth()+1)+pad(x.getUTCDate())+"T"+pad(x.getUTCHours())+pad(x.getUTCMinutes())+"00Z";const end=new Date(d.getTime()+4*3600e3);
   const esc2=t=>String(t||"").replace(/[\\,;]/g,m=>"\\"+m).replace(/\n/g,"\\n");
   return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Kicker//FR","CALSCALE:GREGORIAN","BEGIN:VEVENT","UID:"+gid+"@kicker","DTSTAMP:"+f(new Date()),"DTSTART:"+f(d),"DTEND:"+f(end),
-    "SUMMARY:"+esc2((g.title||"Soirée")+" — Kicker"),"LOCATION:"+esc2(g.location||""),"DESCRIPTION:"+esc2("Organisé avec Kicker : "+APP_URL),
+    "SUMMARY:"+esc2((g.title||"Soirée")+" · Kicker"),"LOCATION:"+esc2(g.location||""),"DESCRIPTION:"+esc2("Organisé avec Kicker : "+APP_URL),
     "BEGIN:VALARM","TRIGGER:-P1D","ACTION:DISPLAY","DESCRIPTION:"+esc2("Demain : "+(g.title||"Soirée")),"END:VALARM",
     "BEGIN:VALARM","TRIGGER:-PT2H","ACTION:DISPLAY","DESCRIPTION:"+esc2("Dans 2 h : "+(g.title||"Soirée")),"END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n")}
 function eveReminderHtml(){if(!S.me.id)return"";const now=new Date();const tom=new Date(now.getTime()+86400e3);const ymd=x=>x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");
   const list=Object.entries(S.data.games).filter(([,g])=>g.groupId===S.groupId&&g.status==="planned"&&(g.date===ymd(now)||g.date===ymd(tom))).slice(0,2);
   return list.map(([id,g])=>{const r=((g.seats||{})[S.me.id]||{}).rsvp;if(r==="no")return"";const when=g.date===ymd(now)?"Ce soir":"Demain";
     const todo=Object.values(g.bring||{}).filter(x=>x.by===S.me.id).map(x=>x.label);
-    return `<div class="pr-item eve"><span class="pr-ic" aria-hidden="true">⏰</span><div class="grow"><b>${when}${g.time?" "+g.time.replace(":","h"):""} : ${esc(g.title||"Soirée")}</b><small>${g.location?esc(g.location)+" · ":""}${r==="yes"?(todo.length?"Tu apportes : "+esc(todo.join(", ")):"Tu as dit oui ✓"):"Tu viens ?"}</small></div>${r==="yes"?`<button class="btn small" data-act="open-game" data-id="${id}">Voir</button>`:`<button class="btn small primary" data-act="rsvp-home" data-id="${id}" data-v="yes">Je viens</button>`}</div>`}).join("")}
+    return `<div class="pr-item eve"><span class="pr-ic" aria-hidden="true">${ic("alarm")}</span><div class="grow"><b>${when}${g.time?" "+g.time.replace(":","h"):""} : ${esc(g.title||"Soirée")}</b><small>${g.location?esc(g.location)+" · ":""}${r==="yes"?(todo.length?"Tu apportes : "+esc(todo.join(", ")):"Tu as dit oui ✓"):"Tu viens ?"}</small></div>${r==="yes"?`<button class="btn small" data-act="open-game" data-id="${id}">Voir</button>`:`<button class="btn small primary" data-act="rsvp-home" data-id="${id}" data-v="yes">Je viens</button>`}</div>`}).join("")}
 /* 4. Tirage au sort de l'hôte */
 function hostCard(){const G=curGroup();if(!G)return"";const nh=G.nextHost&&S.data.players[G.nextHost.pid]?G.nextHost:null;
-  return `<div class="host-card rise d2"><span class="hc-ic" aria-hidden="true">🏠</span><div class="grow" style="min-width:0"><span class="eyebrow">Prochain hôte</span><b id="host-name" class="ellipsis">${nh?esc(pname(nh.pid)):"Pas encore tiré"}</b></div><button class="btn small ${nh?"":"primary"}" data-act="host-draw">${nh?"Relancer 🎲":"Tirer au sort 🎲"}</button></div>`}
+  return `<div class="host-card rise d2"><span class="hc-ic" aria-hidden="true">${ic("home")}</span><div class="grow" style="min-width:0"><span class="eyebrow">Prochain hôte</span><b id="host-name" class="ellipsis">${nh?esc(pname(nh.pid)):"Pas encore tiré"}</b></div><button class="btn small ${nh?"":"primary"}" data-act="host-draw">${nh?"Relancer ":"Tirer au sort "}${ic("dice")}</button></div>`}
 /* 5. Ludothèque */
 function libGames(){const G=curGroup();return Object.entries((G&&G.library)||{}).map(([id,x])=>Object.assign({id},x)).sort((a,b)=>a.name.localeCompare(b.name))}
-function libCard(){const n=libGames().length;return `<button class="host-card lib-card rise d2" data-act="lib-open"><span class="hc-ic" aria-hidden="true">🎲</span><div class="grow" style="min-width:0"><span class="eyebrow">Ludothèque du groupe</span><b>${n?n+" jeu"+(n>1?"x":""):"Ajoute vos jeux"}</b></div><span aria-hidden="true" class="muted">›</span></button>`}
+function libCard(){const n=libGames().length;return `<button class="host-card lib-card rise d2" data-act="lib-open"><span class="hc-ic" aria-hidden="true">${ic("dice")}</span><div class="grow" style="min-width:0"><span class="eyebrow">Ludothèque du groupe</span><b>${n?n+" jeu"+(n>1?"x":""):"Ajoute vos jeux"}</b></div><span aria-hidden="true" class="muted">›</span></button>`}
 function libMatches(n,t){return libGames().filter(x=>(!n||(n>=(+x.min||1)&&n<=(+x.max||99)))&&(!t||(+x.dur||0)<=t))}
 function viewLibrary(){const m=meta();const ps=groupPlayers();const all=libGames();
   const n=S.libN||Math.max(2,ps.length||2);const ok=libMatches(n,0);
@@ -1935,10 +1982,10 @@ function viewLibrary(){const m=meta();const ps=groupPlayers();const all=libGames
     <div class="lib-q"><span>On est</span><div class="stepper"><button class="btn icon" data-act="lib-n" data-d="-1" aria-label="Moins">−</button><span class="val num">${n}</span><button class="btn icon" data-act="lib-n" data-d="1" aria-label="Plus">+</button></div></div>
     
     ${all.length?`<p class="muted" style="margin:8px 0;font-size:13px">${ok.length} jeu${ok.length>1?"x":""} possible${ok.length>1?"s":""}</p>`:""}
-    ${ok.length?`<button class="btn primary" data-act="lib-pick" style="width:100%">🎲 Choisir pour nous</button>`:""}
-    ${S.libPick&&ok.some(x=>x.id===S.libPick)?`<div class="lib-picked">👉 <b>${esc(ok.find(x=>x.id===S.libPick).name)}</b></div>`:""}</section>`;
+    ${ok.length?`<button class="btn primary" data-act="lib-pick" style="width:100%">${ic("dice")} Choisir pour nous</button>`:""}
+    ${S.libPick&&ok.some(x=>x.id===S.libPick)?`<div class="lib-picked">${ic("arrowRight")} <b>${esc(ok.find(x=>x.id===S.libPick).name)}</b></div>`:""}</section>`;
   h+=`<section class="block"><h2 style="margin:0">Nos jeux</h2>${all.length?`<div class="list">${all.map(x=>{const fit=ok.some(y=>y.id===x.id);
-    return `<div class="item lib-it ${fit?"":"dim"}">${x.owner?avatar(x.owner):`<span class="avatar">🎲</span>`}<div class="grow" style="min-width:0"><b class="ellipsis">${esc(x.name)}</b><small class="muted">${[x.min&&x.max?`${x.min}–${x.max} joueurs`:"",x.owner?"chez "+esc(pname(x.owner)):""].filter(Boolean).join(" · ")||"&nbsp;"}</small></div>${(x.addedBy===S.me.id||x.owner===S.me.id||(curGroup()||{}).createdBy===S.me.id)?`<button class="row-del" data-act="lib-del" data-id="${x.id}" aria-label="Retirer ${esc(x.name)}">×</button>`:""}</div>`}).join("")}</div>`:`<div class="card empty">Aucun jeu pour l’instant. Ajoute les jeux que chacun possède !</div>`}</section>`;
+    return `<div class="item lib-it ${fit?"":"dim"}">${x.owner?avatar(x.owner):`<span class="avatar">${ic("dice")}</span>`}<div class="grow" style="min-width:0"><b class="ellipsis">${esc(x.name)}</b><small class="muted">${[x.min&&x.max?`${x.min} à ${x.max} joueurs`:"",x.owner?"chez "+esc(pname(x.owner)):""].filter(Boolean).join(" · ")||"&nbsp;"}</small></div>${(x.addedBy===S.me.id||x.owner===S.me.id||(curGroup()||{}).createdBy===S.me.id)?`<button class="row-del" data-act="lib-del" data-id="${x.id}" aria-label="Retirer ${esc(x.name)}">×</button>`:""}</div>`}).join("")}</div>`:`<div class="card empty">Aucun jeu pour l’instant. Ajoute les jeux que chacun possède !</div>`}</section>`;
   h+=`<section class="card lib-add"><span class="eyebrow">Ajouter un jeu</span>
     <label class="field">Nom<input id="lib-name" maxlength="40" placeholder="Catan, Skyjo…" list="lib-cat" autocomplete="off"></label><datalist id="lib-cat">${GAME_CAT.map(c=>`<option value="${esc(c[0])}">`).join("")}</datalist>
     <label class="field">Il est chez<select id="lib-owner"><option value="">Personne en particulier</option>${ps.map(([pid,p])=>`<option value="${pid}" ${isMe(pid)?"selected":""}>${esc(p.name)}</option>`).join("")}</select></label>
@@ -1980,11 +2027,11 @@ function payReminders(){if(!S.me.id)return[];const out=[];const now=Date.now();
   const pr={owe:0,confirm:1,owed:2};out.sort((a,b)=>pr[a.type]-pr[b.type]);return out.slice(0,4)}
 function payRemindersHtml(){const r=payReminders();if(!r.length)return"";
   return `<section class="pay-rem rise">${r.map(({type,g,x})=>{const t=esc(g.title||"Soirée");
-    if(type==="owe")return `<div class="pr-item owe"><span class="pr-ic" aria-hidden="true">💸</span><div class="grow"><b>Tu dois ${money(x.v)} à ${esc(pname(x.to))}</b><small>${t}</small></div><button class="btn small primary" data-act="pay-open" data-gid="${g.id}" data-from="${x.from}" data-to="${x.to}" data-v="${x.v}">Payer</button></div>`;
-    if(type==="confirm")return `<div class="pr-item"><span class="pr-ic" aria-hidden="true">📩</span><div class="grow"><b>${esc(pname(x.from))} dit t’avoir payé ${money(x.v)}</b><small>${t} · confirme quand tu l’as reçu</small></div><button class="btn small primary" data-act="pay-mark" data-s="ok" data-gid="${g.id}" data-k="${esc(payKey(x))}">Reçu ✓</button></div>`;
-    return `<div class="pr-item"><span class="pr-ic" aria-hidden="true">⏳</span><div class="grow"><b>${esc(pname(x.from))} te doit ${money(x.v)}</b><small>${t}</small></div>${remindBtn(g.id,x.from,x.v)}</div>`}).join("")}</section>`}
+    if(type==="owe")return `<div class="pr-item owe"><span class="pr-ic" aria-hidden="true">${ic("wallet")}</span><div class="grow"><b>Tu dois ${money(x.v)} à ${esc(pname(x.to))}</b><small>${t}</small></div><button class="btn small primary" data-act="pay-open" data-gid="${g.id}" data-from="${x.from}" data-to="${x.to}" data-v="${x.v}">Payer</button></div>`;
+    if(type==="confirm")return `<div class="pr-item"><span class="pr-ic" aria-hidden="true">${ic("mail")}</span><div class="grow"><b>${esc(pname(x.from))} dit t’avoir payé ${money(x.v)}</b><small>${t} · confirme quand tu l’as reçu</small></div><button class="btn small primary" data-act="pay-mark" data-s="ok" data-gid="${g.id}" data-k="${esc(payKey(x))}">Reçu ✓</button></div>`;
+    return `<div class="pr-item"><span class="pr-ic" aria-hidden="true">${ic("hourglass")}</span><div class="grow"><b>${esc(pname(x.from))} te doit ${money(x.v)}</b><small>${t}</small></div>${remindBtn(g.id,x.from,x.v)}</div>`}).join("")}</section>`}
 function viewPaySheet(){const ps=S.paySheet;if(!ps)return"";const links=payLinks(ps.to,ps.v);const nm=esc(pname(ps.to));
-  const opts=links.map(l=>l.phone?`<div class="pay-opt"><span class="po-ic ${l.k}" aria-hidden="true">📱</span><div class="grow"><b>${l.label}</b><small>${esc(l.sub)}</small></div><button class="btn small" data-act="pay-copy" data-copy="${esc(l.phone)}" data-what="Numéro">Copier</button></div>`
+  const opts=links.map(l=>l.phone?`<div class="pay-opt"><span class="po-ic ${l.k}" aria-hidden="true">${ic("phone")}</span><div class="grow"><b>${l.label}</b><small>${esc(l.sub)}</small></div><button class="btn small" data-act="pay-copy" data-copy="${esc(l.phone)}" data-what="Numéro">Copier</button></div>`
     :`<button class="pay-opt" data-act="pay-go" data-url="${esc(l.url)}" ${l.copy?`data-copy="${esc(l.copy)}"`:""}><span class="po-ic ${l.k}" aria-hidden="true">${l.k==="paypal"?"P":"R"}</span><div class="grow"><b>${l.label}</b><small>${esc(l.sub)}</small></div><span aria-hidden="true">›</span></button>`).join("");
   return `<div class="inv-layer" role="dialog" aria-modal="true" aria-label="Payer ${nm}"><div class="inv-sheet pay-sheet"><div class="row between" style="margin-bottom:6px"><h2 style="margin:0">Payer ${nm}</h2><button class="btn small" data-act="pay-close">Fermer</button></div>
     <div class="pay-amt num">${money(ps.v)}</div>
@@ -2002,7 +2049,7 @@ function leaderboard(){
   past.forEach(g=>{const rs=results(g).filter(r=>r.in>0||r.out!=null);if(!rs.length)return;
     const top=rs.reduce((a,b)=>b.net>a.net?b:a);
     rs.forEach(r=>{const e=m[r.pid]||(m[r.pid]={pid:r.pid,net:0,games:0,wins:0,in:0,best:-Infinity});
-      e.net+=r.net;e.games++;e.in+=r.in;if(r.net>e.best)e.best=r.net;if(r===top&&r.net>0)e.wins++;
+      e.net=Math.round((e.net+r.net)*100)/100;e.games++;e.in+=r.in;if(r.net>e.best)e.best=r.net;if(r===top&&r.net>0)e.wins++;
       if(!biggest||r.net>biggest.net)biggest={pid:r.pid,net:r.net,g}});});
   return{rows:Object.values(m).sort((a,b)=>b.net-a.net),biggest,count:past.length}
 }
@@ -2059,7 +2106,7 @@ function tableHero(next){S.seatSel=null;
 function viewGames(){
   if(S.lib&&S.mode!=="loading"&&S.mode!=="loading-shared")return viewLibrary();
   const m=meta();const {up,past}=gamesSorted();const next=up[0];
-  let h=`<div class="brand rise"><div class="mark">${logo("")}<div style="min-width:0"><div class="name" role="heading" aria-level="1">KICKER</div><button class="grp grp-switch ellipsis" data-act="switch-group" aria-label="Changer de groupe">${groupEmblem(curGroup())?`<span aria-hidden="true">${groupEmblem(curGroup())}</span> `:""}${esc(m.name)} <span aria-hidden="true">▾</span></button></div></div><div class="row" style="gap:10px">${fbBtn()}${bell()}</div></div>${banner()}`;
+  let h=`<div class="brand rise"><div class="mark">${logo("")}<div style="min-width:0"><div class="name" role="heading" aria-level="1">KICKER</div><button class="grp grp-switch ellipsis" data-act="switch-group" aria-label="Changer de groupe">${groupEmblem(curGroup())?`<span class="grp-em" aria-hidden="true">${emIc(groupEmblem(curGroup()))}</span> `:""}${esc(m.name)} <span aria-hidden="true">▾</span></button></div></div><div class="row" style="gap:10px">${fbBtn()}${bell()}</div></div>${banner()}`;
   if(S.mode==="loading"||S.mode==="loading-shared")return h+`<div class="empty">Ouverture du salon…</div>`;
   const eve=eveReminderHtml()+pushNudgeHtml();if(eve)h+=`<div class="pay-rem rise">${eve}</div>`;
   h+=payRemindersHtml();
@@ -2068,7 +2115,7 @@ function viewGames(){
   h+=`<div class="orga-cards">${hostCard()}${libCard()}</div>`;
   if(S.canWrite)h+=`<div class="quick two rise d2">
     <button class="qa p" data-act="new-game" data-kind="cash"><span class="ic" data-s="♠"><i>♠&#xFE0E;</i></span><b>Soirée poker</b><small>Cash game ou tournoi</small></button>
-    <button class="qa j" data-act="new-game" data-kind="board"><span class="ic dice-ic">${miniDice()}</span><b>Soirée jeux</b><small>Catan, Skyjo, Uno…</small></button></div>`;
+    <button class="qa j" data-act="new-game" data-kind="board"><span class="ic dice-ic">${miniDice()}</span><b>Soirée jeux</b><small>Catan, Skyjo, Uno…</small></button></div>${quotaLine()}`;
   if(up.length>1){h+=`<section class="block"><div class="sec-title"><h2>À venir</h2></div><div class="list">${up.slice(1).map(gameRow).join("")}</div></section>`}
   h+=`<section class="block"><div class="sec-title"><h2>Historique</h2></div>${past.length?`<div class="list">${(S.showAllPast?past:past.slice(0,4)).map(gameRow).join("")}</div>${past.length>4&&!S.showAllPast?`<button class="btn small" data-act="all-past" style="align-self:flex-start">Voir les ${past.length} soirées</button>`:""}`:`<div class="card empty">Les soirées terminées apparaîtront ici avec leurs résultats.</div>`}</section>`;
   return h;
@@ -2085,7 +2132,7 @@ function viewGame(){
   const id=S.gameId,w=S.canWrite,dis=w?"":"disabled";const seats=seatsOf(g);const players=groupPlayers().sort((a,b)=>a[1].name.localeCompare(b[1].name));
   const bulbs='<b></b>'.repeat(12);const isB=g.type==="board";const bi=n(g.buyIn);
   const presets=isB?[0,2,5,10,20]:[5,10,20,50,100];
-  const pc=v=>v===0?"#56605A":v<=5?"#2E5B8A":v<=10?"#1F6B52":v<=20?"#8C2F39":v<=50?"#5E3A8C":"#16181C";
+  const pc=v=>v===0?"#56605A":v<=5?"#2E5B8A":v<=10?"#1F6B52":v<=20?"#8C2F39":v<=50?"#3E5A70":"#16181C";
   let h=`<div class="row between" style="margin-bottom:14px"><button class="btn small" data-act="back">← Soirées</button>${statusPill(g)}</div>${banner()}${g.status==="live"&&!g.stoppedAt?`<button class="btn primary back-live" data-act="open-live" data-id="${id}">♠&#xFE0E; Retour à la table</button>`:""}`;
   h+=`<div class="ticket rise"><h1 class="sr-only">${esc(g.title||"Soirée")}</h1><div class="marquee">${bulbs}</div>
     <span class="eyebrow ticket-kind">${esc(kindLabel(g))}</span>
@@ -2112,7 +2159,7 @@ function viewGame(){
   else h+=`<div class="list">${players.map(([pid,p])=>{const r=seats[pid]?.rsvp;
     const ok=canAnswer(pid);return `<div class="item">${avatar(pid)}<div class="grow row" style="gap:6px;min-width:0"><span class="ellipsis" style="font-weight:600">${esc(p.name)}</span>${isMe(pid)?`<span class="pill planned" style="flex:none">Toi</span>`:""}</div>
     <div class="seg" role="group" aria-label="Réponse de ${esc(p.name)}">${[["yes","Oui"],["maybe","Peut-être"],["no","Non"]].map(([v,l])=>`<button data-act="rsvp" data-pid="${pid}" data-v="${v}" class="${r===v?"on":""}" ${ok?"":"disabled"} aria-pressed="${r===v}">${l}</button>`).join("")}</div></div>`}).join("")}</div>`;
-  h+=`<div class="row wrap"><button class="btn small" data-act="copy-invite">Copier l’invitation</button>${g.date&&g.status!=="done"?`<button class="btn small" data-act="ics" data-gid="${id}">📆 Ajouter à mon agenda</button>`:""}</div></section>`;
+  h+=`<div class="row wrap"><button class="btn small" data-act="copy-invite">Copier l’invitation</button>${g.date&&g.status!=="done"?`<button class="btn small" data-act="ics" data-gid="${id}">${ic("calendarPlus")} Ajouter à mon agenda</button>`:""}</div></section>`;
   h+=onlineSection(g,id);
   if(g.status!=="done"){h+=pollSection(g,id)+bringSection(g,id)}
   if(g.type==="board"){h+=scoresSection(g,w,dis)}else{
@@ -2123,7 +2170,7 @@ function viewGame(){
     h+=`<div class="card"><div class="cash"><span class="hd h-who">Joueur</span><span class="hd h-mis" style="text-align:center">Mis</span><span class="hd" style="text-align:right">Jetons fin</span>
     ${rs.map(r=>`<div class="row who" style="min-width:0">${avatar(r.pid)}<div style="min-width:0"><div class="ellipsis" style="font-weight:600">${esc(pname(r.pid))}</div>${r.out!=null?`<div class="net num ${r.net>0?"win":r.net<0?"loss":"muted"}">${money(r.net,true)}</div>`:`<div class="net muted">${Math.round(r.in/step*10)/10} buy-in</div>`}</div></div>
       <div class="stepper"><button class="btn icon" data-act="buy" data-pid="${r.pid}" data-d="-1" ${dis} aria-label="Retirer une recave">−</button><span class="val num">${money(r.in)}</span><button class="btn icon" data-act="buy" data-pid="${r.pid}" data-d="1" ${dis} ${!rebuyOn(g)&&n(r.in)>=n(g.buyIn)?"disabled":""} aria-label="Ajouter une recave">+</button></div>
-      <input id="out-${r.pid}" type="number" inputmode="decimal" step="any" min="0" data-out="${r.pid}" value="${r.out==null?"":r.out}" placeholder="—" ${dis} aria-label="Jetons de fin de ${esc(pname(r.pid))}">`).join("")}</div></div>`;
+      <input id="out-${r.pid}" type="number" inputmode="decimal" step="any" min="0" data-out="${r.pid}" value="${r.out==null?"":r.out}" placeholder="0" ${dis} aria-label="Jetons de fin de ${esc(pname(r.pid))}">`).join("")}</div></div>`;
     const tin=rs.reduce((a,r)=>a+r.in,0),tout=rs.reduce((a,r)=>a+(r.out||0),0),filled=rs.filter(r=>r.out!=null).length,diff=Math.round((tout-tin)*100)/100;
     h+=`<div class="row wrap" style="gap:8px"><div class="stat grow"><span class="eyebrow">Pot total</span><b>${money(tin)}</b></div><div class="stat grow"><span class="eyebrow">Recaves</span><b>${Math.max(0,Math.round((tin/step-rs.length)*10)/10)}</b></div></div>`;
     if(filled)h+=`<div class="check ${Math.abs(diff)<0.01&&filled===rs.length?"ok":"bad"}"><span>${filled===rs.length?(Math.abs(diff)<0.01?"La caisse tombe juste":"Écart de caisse"):`Jetons saisis : ${filled}/${rs.length}`}</span><span class="num">${money(tout)} / ${money(tin)}${Math.abs(diff)>=0.01&&filled===rs.length?` (${money(diff,true)})`:""}</span></div>`;
@@ -2160,7 +2207,7 @@ function viewBoardGames(h){
   const {rows,count,fav,nGames}=boardStats();
   if(!rows.length)return h+`<div class="card empty">Termine une partie de jeu de société pour voir qui gagne le plus.</div>`;
   const max=Math.max(1,...rows.map(r=>r.wins));
-  h+=`<div class="stats"><div class="stat"><span class="eyebrow">Parties</span><b>${count}</b></div><div class="stat"><span class="eyebrow">Jeux</span><b>${nGames}</b></div><div class="stat"><span class="eyebrow">Le plus joué</span><b style="font-family:var(--f-body);font-weight:700" class="ellipsis">${fav?esc(fav[0]):"—"}</b></div></div>`;
+  h+=`<div class="stats"><div class="stat"><span class="eyebrow">Parties</span><b>${count}</b></div><div class="stat"><span class="eyebrow">Jeux</span><b>${nGames}</b></div><div class="stat"><span class="eyebrow">Le plus joué</span><b style="font-family:var(--f-body);font-weight:700" class="ellipsis">${fav?esc(fav[0]):"Aucun"}</b></div></div>`;
   h+=`<section class="block"><div class="list">${rows.map((r,i)=>{const top=Object.entries(r.byGame).sort((a,b)=>b[1]-a[1])[0];
     return `<div class="item"><span class="rank ${i===0?"r1":""}">${i+1}</span>${avatar(r.pid)}<div class="grow" style="min-width:0">
       <div class="row between"><span class="row" style="gap:6px;min-width:0;flex-wrap:nowrap"><span class="ellipsis" style="font-weight:600">${esc(pname(r.pid))}</span>${plusPill(r.pid)}</span><span class="num" style="font-weight:700">${r.wins} victoire${r.wins>1?"s":""}</span></div>
@@ -2178,7 +2225,7 @@ function viewBoard(){
   if(mode==="plus")return viewPlusStats(h);
   if(!rows.length)return h+`<div class="card empty">Le classement poker se remplit dès qu’une soirée poker est terminée.</div>`;
   const vol=rows.reduce((a,r)=>a+r.in,0);
-  h+=`<div class="stats"><div class="stat"><span class="eyebrow">Soirées</span><b>${count}</b></div><div class="stat"><span class="eyebrow">Argent joué</span><b>${money(vol)}</b></div><div class="stat"><span class="eyebrow">Record</span><b class="win">${biggest?money(biggest.net,true):"—"}</b><span class="muted" style="font-size:12px">${biggest?esc(pname(biggest.pid)):""}</span></div></div>`;
+  h+=`<div class="stats"><div class="stat"><span class="eyebrow">Soirées</span><b>${count}</b></div><div class="stat"><span class="eyebrow">Argent joué</span><b>${money(vol)}</b></div><div class="stat"><span class="eyebrow">Record</span><b class="win">${biggest?money(biggest.net,true):"Aucun"}</b><span class="muted" style="font-size:12px">${biggest?esc(pname(biggest.pid)):""}</span></div></div>`;
   h+=`<section class="block"><div class="list">${rows.map((r,i)=>{const pct=Math.abs(r.net)/max*50;
     return `<div class="item"><span class="rank ${i===0?"r1":""}">${i+1}</span>${avatar(r.pid)}<div class="grow" style="min-width:0">
       <div class="row between"><span class="row" style="gap:6px;min-width:0;flex-wrap:nowrap"><span class="ellipsis" style="font-weight:600">${esc(pname(r.pid))}</span>${plusPill(r.pid)}</span><span class="num ${r.net>0?"win":r.net<0?"loss":"muted"}" style="font-weight:700">${money(r.net,true)}</span></div>
@@ -2340,7 +2387,7 @@ function frErr(e){console.warn("Supabase auth error:",e);const m=(e&&e.message||
   if(m.includes("invalid api key")||m.includes("apikey"))return "Clé Supabase refusée. Vérifie la clé publishable.";
   if(m.includes("failed to fetch")||m.includes("network"))return "Impossible de joindre Supabase. Vérifie ta connexion.";
   if(m.includes("email address")&&m.includes("invalid"))return "Supabase refuse cette adresse mail. Essaie une vraie adresse.";
-  return "Erreur : "+((e&&e.message)||"inconnue")+" (envoie cette phrase à Claude)";}
+  return "Erreur : "+((e&&e.message)||"inconnue")+"";}
 async function doSignup(){
   const nm=(document.getElementById("a-name").value||"").trim().slice(0,24);const email=(document.getElementById("a-email").value||"").trim().toLowerCase();
   const pw=document.getElementById("a-pw").value,pw2=document.getElementById("a-pw2").value;
@@ -2410,10 +2457,7 @@ function throwDice(src){
   setTimeout(()=>{layer.classList.add("out");setTimeout(()=>{layer.remove();throwDice.busy=false},400)},reduce?900:1900);
 }
 /* ---------- effets & automatisations ---------- */
-document.addEventListener("pointerdown",e=>{const btn=e.target.closest("button,.btn,.qa,.kind,.pchip,.hub-card,.item,.live-btn,.wz-bl,.seat");if(!btn||btn.disabled||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))return;
-  const r=btn.getBoundingClientRect();const d=Math.max(r.width,r.height)*2;const sp=document.createElement("span");sp.className="ripple";sp.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;
-  if(btn.classList.contains("seat"))return;if(getComputedStyle(btn).position==="static")btn.style.position="relative";
-  const w=document.createElement("span");w.className="rip-wrap";w.appendChild(sp);btn.appendChild(w);setTimeout(()=>w.remove(),650)},{passive:true});
+
 function buzz(ms){try{if(navigator.vibrate)navigator.vibrate(ms||12)}catch(e){}}
 const REDUCE=()=>window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 function chipFly(fromEl,toEl,color){if(REDUCE()||!fromEl||!toEl)return;const a=fromEl.getBoundingClientRect(),b=toEl.getBoundingClientRect();
@@ -2485,7 +2529,7 @@ function viewDelLayer(){const g=S.delGame&&S.data.games[S.delGame];if(!g)return"
   return `<div class="inv-layer" role="dialog" aria-modal="true" aria-label="Supprimer la soirée"><div class="inv-pop del-pop">
     <span class="inv-badge del-badge">Supprimer</span><div class="inv-title">${esc(g.title||"Soirée")}</div>
     <div class="inv-meta">${esc(longDate(g))}${g.location?" · "+esc(g.location):""}</div>
-    <p class="muted" style="font-size:13.5px;margin:10px 0 0">La soirée, les réponses des joueurs et ses résultats seront supprimés pour tout le groupe. Cette action est définitive.</p>
+    <p class="muted" style="font-size:13.5px;margin:10px 0 0">La soirée et ses résultats seront supprimés pour tout le groupe. C’est définitif.</p>
     <div class="del-actions"><button class="btn" data-act="del-cancel">Annuler</button><button class="btn danger-solid" data-act="del-confirm">Supprimer</button></div></div></div>`}
 /* ---------- invitations / notifications ---------- */
 function myGroupIds(){return new Set(myGroups().map(g=>g.id))}
@@ -2507,7 +2551,7 @@ function inviteCard(g,big){const host=pname(g.createdBy);
     <div class="inv-actions"><button class="btn primary" data-act="inv-answer" data-gid="${g.id}" data-v="yes">Je viens</button><button class="btn" data-act="inv-answer" data-gid="${g.id}" data-v="maybe">Peut-être</button><button class="btn" data-act="inv-answer" data-gid="${g.id}" data-v="no">Non</button></div></div>`}
 try{const gq=new URLSearchParams(location.search).get("game");if(gq){S.pendingGame=gq;history.replaceState(null,"",location.pathname+location.hash)}}catch(e){}
 {const LH={"#mentions-legales":"mentions","#confidentialite":"privacy","#cgu":"cgu","#cookies":"cookies","#remboursement":"refund","#cgv":"cgv"};if(LH[location.hash])S.legal=LH[location.hash]}
-const LEGAL={"mentions": "<h3>Éditeur</h3>\n<p>Kicker et Kicker+ sont édités et vendus par <b>LIONEL ABBO PRODUCTIONS</b>, société par actions simplifiée au capital de 1 000 €, immatriculée au RCS de Nanterre sous le numéro 852 352 558.<br>Siège social : 52 rue des Peupliers, 92100 Boulogne-Billancourt.<br>N° de TVA intracommunautaire : FR43852352558.<br>E-mail : <a href=\"mailto:contact@kicker-game.com\">contact@kicker-game.com</a><br>Directeur de la publication : Lionel Abbo, président.</p>\n<p>Application conçue et développée par Jonah Abbo.</p>\n<h3>Hébergement</h3>\n<p><b>Site :</b> Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis — vercel.com</p>\n<p><b>Base de données et comptes :</b> Supabase Pte. Ltd., 65 Chulia Street #38-02/03, OCBC Centre, Singapour 049513 — supabase.com. Les données sont stockées dans l’Union européenne (Irlande).</p>\n<p><b>Paiements Kicker+ :</b> Stripe Payments Europe, Ltd., 1 Grand Canal Street Lower, Dublin 2, Irlande — stripe.com</p>\n<p><b>Envoi des e-mails :</b> Sendinblue SAS (Brevo), 9-17 rue Salneuve, 75017 Paris, France — brevo.com</p>\n<h3>Nature du service</h3>\n<p>Kicker est un outil pour organiser des soirées poker et jeux de société entre amis : invitations, réponses, minuteur, scores et suivi des comptes. Il est gratuit, avec une offre payante facultative, Kicker+, régie par les <button class=\"lg-link\" data-act=\"legal\" data-p=\"cgv\">conditions générales de vente</button>.</p>\n<p><b>Kicker ne propose aucun jeu d’argent et ne gère aucun argent entre joueurs.</b> L’application ne reçoit, ne conserve et ne transfère aucune somme échangée entre joueurs. Les montants affichés (buy-in, recaves, « qui paie qui ») sont de simples notes saisies par les joueurs. Les boutons de paiement ouvrent simplement des services tiers (PayPal, Revolut, Lydia, Wero), sur lesquels Kicker n’a aucun contrôle. Chaque utilisateur reste responsable des jeux qu’il organise et du respect de la réglementation qui s’y applique.</p>\n<h3>Âge minimum</h3>\n<p>Kicker est réservé aux personnes âgées d’au moins 15 ans.</p>\n<h3>Responsabilité</h3>\n<p>L’éditeur fait de son mieux pour que le service fonctionne et que les calculs soient justes, mais ne peut garantir l’absence d’erreur ou d’interruption. Pense à vérifier les comptes avant de régler entre vous.</p>\n<h3>Propriété intellectuelle</h3>\n<p>Le nom Kicker, son logo, son design et son code sont protégés par le droit de la propriété intellectuelle. Toute reproduction sans autorisation est interdite. Les contenus que tu saisis (noms de groupes, notes…) restent les tiens.</p>\n<h3>Crédits et licences</h3>\n<ul>\n<li>Logo, icônes et illustrations : créés pour Kicker. Aucune photo ni image de banque d’images n’est utilisée.</li>\n<li>Emojis : affichés par le système de ton téléphone (Apple, Google…), selon leurs propres licences.</li>\n<li>Police Montserrat : © The Montserrat Project Authors, licence SIL Open Font License 1.1, hébergée avec l’app.</li>\n<li>Bibliothèque supabase-js : © Supabase, licence MIT. Bibliothèque morphdom : © Patrick Steele-Idem, licence MIT.</li>\n<li>Noms de jeux cités (Catan, Skyjo, Dixit…) : marques de leurs éditeurs respectifs, cités uniquement pour aider à organiser vos parties. Kicker n’est affilié à aucun d’eux, ni à PayPal, Revolut, Lydia ou Wero.</li>\n</ul>\n<h3>Droit applicable</h3>\n<p>Les présentes mentions sont soumises au droit français.</p>\n", "privacy": "<p>Cette page explique, simplement, quelles données Kicker utilise, pourquoi, et comment tu gardes la main dessus.</p>\n<h3>1. Qui est responsable ?</h3>\n<p>LIONEL ABBO PRODUCTIONS (SAS, RCS Nanterre 852 352 558, 52 rue des Peupliers, 92100 Boulogne-Billancourt), éditeur de Kicker. Pour toute question ou demande : <a href=\"mailto:contact@kicker-game.com\">contact@kicker-game.com</a>.</p>\n<h3>2. Quelles données ?</h3>\n<ul>\n<li><b>Ton compte :</b> adresse e-mail, pseudo et mot de passe. Le mot de passe est enregistré sous une forme protégée (hachée) par notre prestataire : l’éditeur ne peut pas le lire. Lors de l’inscription, Kicker enregistre aussi la date à laquelle tu as accepté les CGU, pour pouvoir le prouver.</li>\n<li><b>Ce que tu crées :</b> groupes et leurs membres, soirées (titre, date, heure, lieu, type de jeu), réponses aux invitations, buy-in, recaves, jetons de fin, scores et notes.</li>\n<li><b>Poker en ligne :</b> si tu joues sur une table en ligne, Kicker enregistre tes actions, tes cartes de la main en cours (visibles par toi seul jusqu’à l’abattage) et tes résultats en jetons fictifs. Les cartes sont effacées à chaque nouvelle main ; les résultats restent dans l’historique de la soirée.</li>\n<li><b>Joueurs ajoutés à la main :</b> si tu ajoutes le pseudo d’un ami qui n’a pas de compte, assure-toi qu’il est d’accord.</li>\n<li><b>Moyens de paiement (facultatif) :</b> ton identifiant PayPal.me, ton Revtag Revolut et/ou ton numéro pour Lydia/Wero, seulement si tu choisis de les renseigner, pour que tes amis puissent te rembourser. Tu peux les modifier ou les effacer à tout moment dans l’onglet Joueurs. Kicker ne reçoit, ne conserve et ne transfère <b>aucun argent</b> : le paiement se fait entièrement dans l’application choisie, selon ses propres conditions. Kicker garde seulement le statut « à payer / envoyé / payé ».</li>\n<li><b>Photo de profil (facultative) :</b> si tu en ajoutes une, elle est réduite sur ton téléphone puis stockée chez Supabase. Elle est visible par les membres de tes groupes, à une adresse non devinable. Tu peux la retirer à tout moment dans l’onglet Joueurs.</li>\n<li><b>Notifications (facultatives) :</b> si tu les actives, Kicker enregistre l’adresse technique d’envoi fournie par ton navigateur (Apple, Google ou Mozilla selon ton appareil) et tes choix de rappels. Le contenu des notifications est chiffré de bout en bout jusqu’à ton téléphone. Tu peux les désactiver à tout moment dans l’onglet Joueurs ; elles sont aussi supprimées à la déconnexion.</li>\n<li><b>Tes messages « Un souci ? » :</b> le texte, ton e-mail (pour te répondre) et quelques infos techniques pour reproduire un bug (écran de l’app ouvert, navigateur, taille d’écran). Rien d’autre n’est joint..</li>\n<li><b>Abonnement Kicker+ (si tu t’abonnes) :</b> ta formule, son statut, ses dates et l’identifiant client attribué par Stripe. Ta carte bancaire est saisie et conservée uniquement par Stripe : Kicker ne voit jamais ton numéro de carte.</li>\n<li><b>Données techniques :</b> adresse IP et journaux de connexion, conservés par nos hébergeurs pour la sécurité du service.</li>\n<li><b>Face ID / Touch ID :</b> ton visage ou ton empreinte <b>ne quittent jamais ton téléphone</b>. Kicker ne garde qu’un identifiant technique de la clé de déverrouillage.</li>\n</ul>\n<h3>3. Pourquoi ?</h3>\n<ul>\n<li>Faire fonctionner Kicker : ton compte, tes groupes, tes soirées, les e-mails de confirmation et de mot de passe oublié (exécution du service que tu demandes).</li>\n<li>Gérer ton abonnement Kicker+ : paiement, factures, résiliation (exécution du contrat), et conserver les factures (obligation légale comptable).</li>\n<li>Sécuriser le service et éviter les abus, répondre à tes messages et corriger les bugs (intérêt légitime de l’éditeur).</li>\n</ul>\n<p><b>Pas de publicité, pas de revente, pas de pistage, pas d’outil de mesure d’audience.</b></p>\n<h3>4. Qui voit tes données ?</h3>\n<ul>\n<li><b>Les membres de tes groupes :</b> ton pseudo, tes réponses, tes comptes et scores dans ce groupe, et tes moyens de paiement si tu en as renseigné. Ton e-mail ne leur est pas montré.</li>\n<li><b>L’éditeur</b>, pour faire fonctionner et améliorer le service.</li>\n<li><b>Nos prestataires techniques</b>, uniquement pour ce service : Supabase (base de données, comptes et photos, stockés en Irlande), Vercel (hébergement du site), Brevo (envoi des e-mails, en France), Stripe (paiement de Kicker+, en Irlande) et, si tu actives les notifications, le service de notification de ton appareil (Apple, Google ou Mozilla), qui ne reçoit que des messages chiffrés. La police d’écriture et les bibliothèques techniques sont hébergées avec l’app : aucune donnée n’est envoyée à Google ou à un autre service pour les charger.</li>\n</ul>\n<h3>5. Transferts hors de l’Union européenne</h3>\n<p>Tes données sont stockées en Irlande. Certains prestataires (Vercel, Supabase) peuvent y accéder depuis l’étranger, notamment les États-Unis. Ces transferts sont encadrés par des garanties prévues par le RGPD (cadre de protection des données UE–États-Unis ou clauses contractuelles types de la Commission européenne).</p>\n<h3>6. Combien de temps ?</h3>\n<ul>\n<li>Compte et contenus : tant que ton compte existe. Après une demande de suppression, ils sont effacés sous 30 jours.</li>\n<li>Messages « Un souci ? » : 24 mois maximum.</li>\n<li>Factures et données de facturation Kicker+ : 10 ans, comme l’exige la loi.</li>\n<li>Journaux techniques : durée limitée fixée par nos hébergeurs.</li>\n</ul>\n<h3>7. Cookies et stockage sur ton appareil</h3>\n<p>Kicker n’utilise <b>aucun cookie publicitaire ni de mesure d’audience</b>. Il enregistre seulement sur ton appareil ce qui est indispensable au service, ce qui ne nécessite pas ton consentement. Le détail est dans la <button class=\"lg-link\" data-act=\"legal\" data-p=\"cookies\">politique de cookies</button>.</p>\n<h3>8. Tes droits</h3>\n<p>Tu peux à tout moment demander à <b>accéder</b> à tes données, les <b>corriger</b>, les <b>supprimer</b> (y compris ton compte), les <b>récupérer</b> dans un format lisible, <b>limiter</b> leur utilisation ou t’y <b>opposer</b>. Écris à <a href=\"mailto:contact@kicker-game.com\">contact@kicker-game.com</a> depuis l’adresse de ton compte : réponse sous un mois maximum. Ton pseudo se modifie aussi directement dans l’app.</p>\n<p>Si tu estimes que tes droits ne sont pas respectés, tu peux saisir la CNIL (cnil.fr).</p>\n<h3>9. Âge minimum</h3>\n<p>Kicker est réservé aux personnes d’au moins 15 ans.</p>\n<h3>10. Sécurité</h3>\n<p>Connexions chiffrées (HTTPS), mots de passe protégés (hachés), et règles d’accès qui empêchent quiconque de voir les groupes dont il n’est pas membre.</p>\n<h3>11. Modifications</h3>\n<p>Cette politique peut évoluer avec l’app. La date de mise à jour figure en haut de la page ; en cas de changement important, tu seras prévenu dans l’app.</p>\n", "date": "15 novembre 2026", "cgu": "<p>Ces conditions générales d’utilisation (CGU) fixent les règles d’utilisation de Kicker. En créant un compte, tu les acceptes.</p>\n<h3>1. Le service</h3>\n<p>Kicker est une application web pour organiser des soirées poker et jeux de société entre amis : groupes, invitations, sondage de date, liste « qui apporte quoi », minuteur, scores, caisse, classement et suivi des remboursements entre joueurs. Il est gratuit, avec une offre payante facultative, Kicker+. Il est édité par LIONEL ABBO PRODUCTIONS (voir les <button class=\"lg-link\" data-act=\"legal\" data-p=\"mentions\">mentions légales</button>).</p>\n<h3>1 bis. Version gratuite et Kicker+</h3>\n<p>La version gratuite permet de créer jusqu’à 2 groupes, d’organiser jusqu’à 4 soirées par mois dans chaque groupe et d’accueillir jusqu’à 7 membres par groupe. Kicker+ lève ces limites dans les groupes que tu organises et ajoute des statistiques avancées, un thème et un badge. Ses prix et conditions figurent dans les <button class=\"lg-link\" data-act=\"legal\" data-p=\"cgv\">conditions générales de vente</button>.</p>\n<h3>2. Ton compte</h3>\n<ul>\n<li>Il faut avoir <b>au moins 15 ans</b> pour créer un compte.</li>\n<li>Tu donnes une adresse e-mail valide et tu gardes ton mot de passe pour toi. Tu es responsable de ce qui est fait depuis ton compte.</li>\n<li>Un compte est personnel : un compte par personne.</li>\n</ul>\n<h3>3. Les groupes</h3>\n<p>Le créateur d’un groupe en est l’organisateur : il partage le code d’invitation et peut modifier ou supprimer les soirées du groupe. Les membres d’un groupe voient les pseudos, les réponses, les comptes, les scores et, s’ils sont renseignés, les moyens de remboursement des autres membres.</p>\n<h3>4. Ce que tu t’engages à faire</h3>\n<ul>\n<li>Utiliser Kicker pour organiser des soirées entre personnes qui se connaissent, dans le respect de la loi.</li>\n<li>Ne pas publier de contenu illégal, insultant, discriminatoire ou portant atteinte aux droits d’autrui (dans les noms de groupe, de soirée, les notes, les messages…).</li>\n<li>N’ajouter le pseudo d’un ami qui n’a pas de compte qu’avec son accord.</li>\n<li>Ne pas tenter d’accéder aux données d’autres groupes, de perturber le service ou de l’utiliser de façon automatisée.</li>\n</ul>\n<h3>5. Argent et jeux</h3>\n<p><b>Kicker n’organise aucun jeu d’argent et ne manipule aucune somme.</b> Les montants (buy-in, recaves, « qui paie qui ») sont de simples notes saisies par les joueurs. Les boutons « Payer » ouvrent PayPal, Revolut, Lydia ou Wero : le paiement a lieu entièrement chez ces services, selon leurs conditions, et Kicker n’y est pas partie. Chaque organisateur est seul responsable de ses soirées et du respect de la réglementation sur les jeux qui s’applique à lui. En cas de désaccord sur un montant, c’est aux joueurs de s’entendre entre eux.</p>\n<h3>5 bis. Poker en ligne</h3>\n<p>Les parties jouées sur une table en ligne se jouent <b>uniquement avec des jetons fictifs</b>, sans mise d’argent ni lot à gagner. Leurs résultats n’entrent pas dans « qui paie qui » et ne doivent pas servir de base à des paiements entre joueurs. Les cartes sont distribuées au hasard par le serveur de Kicker.</p>\n<h3>6. Disponibilité et responsabilité</h3>\n<p>Kicker est fourni « en l’état ». L’éditeur fait de son mieux pour que le service fonctionne et que les calculs soient justes, mais ne peut pas garantir qu’il sera toujours disponible ni exempt d’erreur. Vérifie les comptes avant de régler entre vous. Dans les limites prévues par la loi, l’éditeur n’est pas responsable des pertes de données, des erreurs de calcul ou des différends entre joueurs.</p>\n<h3>7. Tes contenus</h3>\n<p>Ce que tu saisis reste à toi. Tu autorises seulement Kicker à l’enregistrer et à l’afficher aux membres de tes groupes, pour faire fonctionner le service.</p>\n<h3>8. Suspension et suppression</h3>\n<p>Tu peux demander la suppression de ton compte à tout moment en écrivant à <a href=\"mailto:contact@kicker-game.com\">contact@kicker-game.com</a>. L’éditeur peut suspendre ou supprimer un compte qui ne respecte pas ces CGU, après t’avoir prévenu sauf en cas d’abus grave.</p>\n<h3>9. Données personnelles et cookies</h3>\n<p>Voir la <button class=\"lg-link\" data-act=\"legal\" data-p=\"privacy\">politique de confidentialité</button> et la <button class=\"lg-link\" data-act=\"legal\" data-p=\"cookies\">politique de cookies</button>.</p>\n<h3>10. Modifications</h3>\n<p>Ces CGU peuvent évoluer avec l’app. En cas de changement important, tu seras prévenu dans l’app ; si tu n’es pas d’accord, tu peux supprimer ton compte.</p>\n<h3>11. Droit applicable et litiges</h3>\n<p>Ces CGU sont soumises au droit français. En cas de problème, écris d’abord à <a href=\"mailto:contact@kicker-game.com\">contact@kicker-game.com</a> pour trouver une solution à l’amiable. À défaut, les tribunaux français sont compétents, sans que cela te prive des protections dont tu bénéficies dans ton pays de résidence.</p>", "cookies": "<p>Kicker n’utilise <b>aucun cookie publicitaire, aucun outil de mesure d’audience et aucun traceur de réseau social</b>. Les polices et bibliothèques sont hébergées avec l’app : aucun service tiers n’est contacté pour les charger.</p>\n<h3>Ce qui est enregistré sur ton appareil</h3>\n<p>Kicker utilise le stockage local de ton navigateur (et non des cookies au sens strict) uniquement pour ce qui est indispensable au fonctionnement de l’app :</p>\n<div class=\"lg-table\"><table><thead><tr><th>Élément</th><th>À quoi il sert</th><th>Durée</th></tr></thead><tbody><tr><td><code>sb-…-auth-token</code></td><td>Garder ta session de connexion ouverte</td><td>Jusqu’à la déconnexion</td></tr><tr><td><code>tapisvert-group</code></td><td>Rouvrir le dernier groupe consulté</td><td>Jusqu’à ce que tu changes de groupe</td></tr><tr><td><code>tapisvert-timer</code></td><td>Réglages du minuteur de blindes</td><td>Jusqu’à suppression</td></tr><tr><td><code>kicker-faceid-v3, kicker-pk-hint, kicker-fid-…</code></td><td>Savoir si Face ID / Touch ID est activé sur cet appareil (aucune donnée biométrique)</td><td>Jusqu’à désactivation</td></tr><tr><td><code>kicker-installed, kicker-install-later</code></td><td>Ne pas reproposer l’installation de l’app</td><td>Jusqu’à suppression</td></tr><tr><td><code>kicker-plus-theme</code></td><td>Retenir si tu as activé le thème Kicker+</td><td>Jusqu’à suppression</td></tr><tr><td><code>kicker-tour-v1</code></td><td>Ne pas relancer le guide de démarrage</td><td>Jusqu’à suppression</td></tr><tr><td><code>Abonnement aux notifications</code></td><td>Recevoir les rappels, uniquement si tu les as activés</td><td>Jusqu’à désactivation ou déconnexion</td></tr><tr><td><code>kicker-push-later</code></td><td>Ne pas reproposer les notifications trop souvent</td><td>14 jours</td></tr><tr><td><code>Cache de l’app (service worker)</code></td><td>Ouvrir l’app plus vite et avec un réseau faible</td><td>Remplacé à chaque mise à jour</td></tr></tbody></table></div>\n<h3>Pourquoi il n’y a pas de bandeau cookies</h3>\n<p>Selon les règles de la CNIL, les traceurs strictement nécessaires au service que tu demandes (connexion, préférences d’affichage, sécurité) sont dispensés de consentement. Kicker n’utilisant que ce type de traceurs, aucun bandeau n’est nécessaire. Si un outil soumis à consentement était ajouté un jour, un bandeau te demanderait ton accord avant tout dépôt.</p>\n<h3>Comment les supprimer</h3>\n<p>Te déconnecter supprime ta session. Tu peux tout effacer depuis les réglages de ton navigateur (sur iPhone : Réglages → Apps → Safari → Avancé → Données de sites web), ou en supprimant l’app de ton écran d’accueil. Tu devras alors te reconnecter.</p>", "refund": "<h3>Kicker+ : ton droit de rétractation</h3>\n<p>Tu disposes de 14 jours après ta souscription à Kicker+ pour changer d’avis, sans avoir à te justifier. Écris-nous à <a href=\"mailto:contact@kicker-game.com\">contact@kicker-game.com</a> depuis l’adresse de ton compte. Comme tu as demandé que l’accès commence immédiatement, la part correspondant aux jours déjà utilisés reste due ; le reste t’est remboursé sous 14 jours, sur le moyen de paiement utilisé.</p>\n<h3>Résiliation</h3>\n<p>Tu peux résilier à tout moment dans l’onglet Joueurs, « Gérer mon abonnement ». L’accès reste actif jusqu’à la fin de la période déjà payée ; aucun montant n’est remboursé pour une période entamée, en dehors du droit de rétractation.</p>\n<h3>Problème de paiement</h3>\n<p>Si tu as été débité par erreur ou deux fois, écris-nous : nous te remboursons la somme concernée.</p>\n<h3>Les remboursements entre joueurs</h3>\n<p>« Qui paie qui » et les boutons « Payer » servent uniquement à vous aider à vous rembourser entre amis. L’argent passe directement par PayPal, Revolut, Lydia ou Wero, sans jamais transiter par Kicker. Pour annuler ou contester un paiement, adresse-toi à la personne concernée ou au service de paiement utilisé, selon ses conditions. Le statut « payé » dans Kicker n’est qu’une indication saisie par les joueurs.</p>\n<h3>Une question ?</h3>\n<p>Écris à <a href=\"mailto:contact@kicker-game.com\">contact@kicker-game.com</a>.</p>"};
+const LEGAL={"mentions": "<h3>Éditeur</h3>\n<p>Kicker et Kicker+ sont édités et vendus par <b>LIONEL ABBO PRODUCTIONS</b>, société par actions simplifiée au capital de 1 000 €, immatriculée au RCS de Nanterre sous le numéro 852 352 558.<br>Siège social : 52 rue des Peupliers, 92100 Boulogne-Billancourt.<br>N° de TVA intracommunautaire : FR43852352558.<br>E-mail : <a href=\"mailto:contact@kicker-game.com\">contact@kicker-game.com</a><br>Directeur de la publication : Lionel Abbo, président.</p>\n<p>Application conçue et développée par Jonah Abbo.</p>\n<h3>Hébergement</h3>\n<p><b>Site :</b> Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis, vercel.com</p>\n<p><b>Base de données et comptes :</b> Supabase Pte. Ltd., 65 Chulia Street #38-02/03, OCBC Centre, Singapour 049513, supabase.com. Les données sont stockées dans l’Union européenne (Irlande).</p>\n<p><b>Paiements Kicker+ :</b> Stripe Payments Europe, Ltd., 1 Grand Canal Street Lower, Dublin 2, Irlande, stripe.com</p>\n<p><b>Envoi des e-mails :</b> Sendinblue SAS (Brevo), 9-17 rue Salneuve, 75017 Paris, France, brevo.com</p>\n<h3>Nature du service</h3>\n<p>Kicker est un outil pour organiser des soirées poker et jeux de société entre amis : invitations, réponses, minuteur, scores et suivi des comptes. Il est gratuit, avec une offre payante facultative, Kicker+, régie par les <button class=\"lg-link\" data-act=\"legal\" data-p=\"cgv\">conditions générales de vente</button>.</p>\n<p><b>Kicker ne propose aucun jeu d’argent et ne gère aucun argent entre joueurs.</b> L’application ne reçoit, ne conserve et ne transfère aucune somme échangée entre joueurs. Les montants affichés (buy-in, recaves, « qui paie qui ») sont de simples notes saisies par les joueurs. Les boutons de paiement ouvrent simplement des services tiers (PayPal, Revolut, Lydia, Wero), sur lesquels Kicker n’a aucun contrôle. Chaque utilisateur reste responsable des jeux qu’il organise et du respect de la réglementation qui s’y applique.</p>\n<h3>Âge minimum</h3>\n<p>Kicker est réservé aux personnes âgées d’au moins 15 ans.</p>\n<h3>Responsabilité</h3>\n<p>L’éditeur fait de son mieux pour que le service fonctionne et que les calculs soient justes, mais ne peut garantir l’absence d’erreur ou d’interruption. Pense à vérifier les comptes avant de régler entre vous.</p>\n<h3>Propriété intellectuelle</h3>\n<p>Le nom Kicker, son logo, son design et son code sont protégés par le droit de la propriété intellectuelle. Toute reproduction sans autorisation est interdite. Les contenus que tu saisis (noms de groupes, notes…) restent les tiens.</p>\n<h3>Crédits et licences</h3>\n<ul>\n<li>Logo, icônes et illustrations : créés pour Kicker. Aucune photo ni image de banque d’images n’est utilisée.</li>\n<li>Police Montserrat : © The Montserrat Project Authors, licence SIL Open Font License 1.1, hébergée avec l’app.</li>\n<li>Bibliothèque supabase-js : © Supabase, licence MIT. Bibliothèque morphdom : © Patrick Steele-Idem, licence MIT.</li>\n<li>Noms de jeux cités (Catan, Skyjo, Dixit…) : marques de leurs éditeurs respectifs, cités uniquement pour aider à organiser vos parties. Kicker n’est affilié à aucun d’eux, ni à PayPal, Revolut, Lydia ou Wero.</li>\n</ul>\n<h3>Droit applicable</h3>\n<p>Les présentes mentions sont soumises au droit français.</p>\n", "privacy": "<p>Cette page explique, simplement, quelles données Kicker utilise, pourquoi, et comment tu gardes la main dessus.</p>\n<h3>1. Qui est responsable ?</h3>\n<p>LIONEL ABBO PRODUCTIONS (SAS, RCS Nanterre 852 352 558, 52 rue des Peupliers, 92100 Boulogne-Billancourt), éditeur de Kicker. Pour toute question ou demande : <a href=\"mailto:contact@kicker-game.com\">contact@kicker-game.com</a>.</p>\n<h3>2. Quelles données ?</h3>\n<ul>\n<li><b>Ton compte :</b> adresse e-mail, pseudo et mot de passe. Le mot de passe est enregistré sous une forme protégée (hachée) par notre prestataire : l’éditeur ne peut pas le lire. Lors de l’inscription, Kicker enregistre aussi la date à laquelle tu as accepté les CGU, pour pouvoir le prouver.</li>\n<li><b>Ce que tu crées :</b> groupes et leurs membres, soirées (titre, date, heure, lieu, type de jeu), réponses aux invitations, buy-in, recaves, jetons de fin, scores et notes.</li>\n<li><b>Poker en ligne :</b> si tu joues sur une table en ligne, Kicker enregistre tes actions, tes cartes de la main en cours (visibles par toi seul jusqu’à l’abattage) et tes résultats en jetons fictifs. Les cartes sont effacées à chaque nouvelle main ; les résultats restent dans l’historique de la soirée.</li>\n<li><b>Joueurs ajoutés à la main :</b> si tu ajoutes le pseudo d’un ami qui n’a pas de compte, assure-toi qu’il est d’accord.</li>\n<li><b>Moyens de paiement (facultatif) :</b> ton identifiant PayPal.me, ton Revtag Revolut et/ou ton numéro pour Lydia/Wero, seulement si tu choisis de les renseigner, pour que tes amis puissent te rembourser. Tu peux les modifier ou les effacer à tout moment dans l’onglet Joueurs. Kicker ne reçoit, ne conserve et ne transfère <b>aucun argent</b> : le paiement se fait entièrement dans l’application choisie, selon ses propres conditions. Kicker garde seulement le statut « à payer / envoyé / payé ».</li>\n<li><b>Photo de profil (facultative) :</b> si tu en ajoutes une, elle est réduite sur ton téléphone puis stockée chez Supabase. Elle est visible par les membres de tes groupes, à une adresse non devinable. Tu peux la retirer à tout moment dans l’onglet Joueurs.</li>\n<li><b>Notifications (facultatives) :</b> si tu les actives, Kicker enregistre l’adresse technique d’envoi fournie par ton navigateur (Apple, Google ou Mozilla selon ton appareil) et tes choix de rappels. Le contenu des notifications est chiffré de bout en bout jusqu’à ton téléphone. Tu peux les désactiver à tout moment dans l’onglet Joueurs ; elles sont aussi supprimées à la déconnexion.</li>\n<li><b>Tes messages « Un souci ? » :</b> le texte, ton e-mail (pour te répondre) et quelques infos techniques pour reproduire un bug (écran de l’app ouvert, navigateur, taille d’écran). Rien d’autre n’est joint.</li>\n<li><b>Abonnement Kicker+ (si tu t’abonnes) :</b> ta formule, son statut, ses dates et l’identifiant client attribué par Stripe. Ta carte bancaire est saisie et conservée uniquement par Stripe : Kicker ne voit jamais ton numéro de carte.</li>\n<li><b>Données techniques :</b> adresse IP et journaux de connexion, conservés par nos hébergeurs pour la sécurité du service.</li>\n<li><b>Face ID / Touch ID :</b> ton visage ou ton empreinte <b>ne quittent jamais ton téléphone</b>. Kicker ne garde qu’un identifiant technique de la clé de déverrouillage.</li>\n</ul>\n<h3>3. Pourquoi ?</h3>\n<ul>\n<li>Faire fonctionner Kicker : ton compte, tes groupes, tes soirées, les e-mails de confirmation et de mot de passe oublié (exécution du service que tu demandes).</li>\n<li>Gérer ton abonnement Kicker+ : paiement, factures, résiliation (exécution du contrat), et conserver les factures (obligation légale comptable).</li>\n<li>Sécuriser le service et éviter les abus, répondre à tes messages et corriger les bugs (intérêt légitime de l’éditeur).</li>\n</ul>\n<p><b>Pas de publicité, pas de revente, pas de pistage, pas d’outil de mesure d’audience.</b></p>\n<h3>4. Qui voit tes données ?</h3>\n<ul>\n<li><b>Les membres de tes groupes :</b> ton pseudo, tes réponses, tes comptes et scores dans ce groupe, et tes moyens de paiement si tu en as renseigné. Ton e-mail ne leur est pas montré.</li>\n<li><b>L’éditeur</b>, pour faire fonctionner et améliorer le service.</li>\n<li><b>Nos prestataires techniques</b>, uniquement pour ce service : Supabase (base de données, comptes et photos, stockés en Irlande), Vercel (hébergement du site), Brevo (envoi des e-mails, en France), Stripe (paiement de Kicker+, en Irlande) et, si tu actives les notifications, le service de notification de ton appareil (Apple, Google ou Mozilla), qui ne reçoit que des messages chiffrés. La police d’écriture et les bibliothèques techniques sont hébergées avec l’app : aucune donnée n’est envoyée à Google ou à un autre service pour les charger.</li>\n</ul>\n<h3>5. Transferts hors de l’Union européenne</h3>\n<p>Tes données sont stockées en Irlande. Certains prestataires (Vercel, Supabase) peuvent y accéder depuis l’étranger, notamment les États-Unis. Ces transferts sont encadrés par des garanties prévues par le RGPD (cadre de protection des données UE et États-Unis ou clauses contractuelles types de la Commission européenne).</p>\n<h3>6. Combien de temps ?</h3>\n<ul>\n<li>Compte et contenus : tant que ton compte existe. Après une demande de suppression, ils sont effacés sous 30 jours.</li>\n<li>Messages « Un souci ? » : 24 mois maximum.</li>\n<li>Factures et données de facturation Kicker+ : 10 ans, comme l’exige la loi.</li>\n<li>Journaux techniques : durée limitée fixée par nos hébergeurs.</li>\n</ul>\n<h3>7. Cookies et stockage sur ton appareil</h3>\n<p>Kicker n’utilise <b>aucun cookie publicitaire ni de mesure d’audience</b>. Il enregistre seulement sur ton appareil ce qui est indispensable au service, ce qui ne nécessite pas ton consentement. Le détail est dans la <button class=\"lg-link\" data-act=\"legal\" data-p=\"cookies\">politique de cookies</button>.</p>\n<h3>8. Tes droits</h3>\n<p>Tu peux à tout moment demander à <b>accéder</b> à tes données, les <b>corriger</b>, les <b>supprimer</b> (y compris ton compte), les <b>récupérer</b> dans un format lisible, <b>limiter</b> leur utilisation ou t’y <b>opposer</b>. Écris à <a href=\"mailto:contact@kicker-game.com\">contact@kicker-game.com</a> depuis l’adresse de ton compte : réponse sous un mois maximum. Ton pseudo se modifie aussi directement dans l’app.</p>\n<p>Si tu estimes que tes droits ne sont pas respectés, tu peux saisir la CNIL (cnil.fr).</p>\n<h3>9. Âge minimum</h3>\n<p>Kicker est réservé aux personnes d’au moins 15 ans.</p>\n<h3>10. Sécurité</h3>\n<p>Connexions chiffrées (HTTPS), mots de passe protégés (hachés), et règles d’accès qui empêchent quiconque de voir les groupes dont il n’est pas membre.</p>\n<h3>11. Modifications</h3>\n<p>Cette politique peut évoluer avec l’app. La date de mise à jour figure en haut de la page ; en cas de changement important, tu seras prévenu dans l’app.</p>\n", "date": "15 novembre 2026", "cgu": "<p>Ces conditions générales d’utilisation (CGU) fixent les règles d’utilisation de Kicker. En créant un compte, tu les acceptes.</p>\n<h3>1. Le service</h3>\n<p>Kicker est une application web pour organiser des soirées poker et jeux de société entre amis : groupes, invitations, sondage de date, liste « qui apporte quoi », minuteur, scores, caisse, classement et suivi des remboursements entre joueurs. Il est gratuit, avec une offre payante facultative, Kicker+. Il est édité par LIONEL ABBO PRODUCTIONS (voir les <button class=\"lg-link\" data-act=\"legal\" data-p=\"mentions\">mentions légales</button>).</p>\n<h3>1 bis. Version gratuite et Kicker+</h3>\n<p>La version gratuite permet de créer jusqu’à 2 groupes, d’organiser jusqu’à 4 soirées par mois dans chaque groupe et d’accueillir jusqu’à 7 membres par groupe. Kicker+ lève ces limites dans les groupes que tu organises et ajoute des statistiques avancées, un thème et un badge. Ses prix et conditions figurent dans les <button class=\"lg-link\" data-act=\"legal\" data-p=\"cgv\">conditions générales de vente</button>.</p>\n<h3>2. Ton compte</h3>\n<ul>\n<li>Il faut avoir <b>au moins 15 ans</b> pour créer un compte.</li>\n<li>Tu donnes une adresse e-mail valide et tu gardes ton mot de passe pour toi. Tu es responsable de ce qui est fait depuis ton compte.</li>\n<li>Un compte est personnel : un compte par personne.</li>\n</ul>\n<h3>3. Les groupes</h3>\n<p>Le créateur d’un groupe en est l’organisateur : il partage le code d’invitation et peut modifier ou supprimer les soirées du groupe. Les membres d’un groupe voient les pseudos, les réponses, les comptes, les scores et, s’ils sont renseignés, les moyens de remboursement des autres membres.</p>\n<h3>4. Ce que tu t’engages à faire</h3>\n<ul>\n<li>Utiliser Kicker pour organiser des soirées entre personnes qui se connaissent, dans le respect de la loi.</li>\n<li>Ne pas publier de contenu illégal, insultant, discriminatoire ou portant atteinte aux droits d’autrui (dans les noms de groupe, de soirée, les notes, les messages…).</li>\n<li>N’ajouter le pseudo d’un ami qui n’a pas de compte qu’avec son accord.</li>\n<li>Ne pas tenter d’accéder aux données d’autres groupes, de perturber le service ou de l’utiliser de façon automatisée.</li>\n</ul>\n<h3>5. Argent et jeux</h3>\n<p><b>Kicker n’organise aucun jeu d’argent et ne manipule aucune somme.</b> Les montants (buy-in, recaves, « qui paie qui ») sont de simples notes saisies par les joueurs. Les boutons « Payer » ouvrent PayPal, Revolut, Lydia ou Wero : le paiement a lieu entièrement chez ces services, selon leurs conditions, et Kicker n’y est pas partie. Chaque organisateur est seul responsable de ses soirées et du respect de la réglementation sur les jeux qui s’applique à lui. En cas de désaccord sur un montant, c’est aux joueurs de s’entendre entre eux.</p>\n<h3>5 bis. Poker en ligne</h3>\n<p>Les parties jouées sur une table en ligne se jouent <b>uniquement avec des jetons fictifs</b>, sans mise d’argent ni lot à gagner. Leurs résultats n’entrent pas dans « qui paie qui » et ne doivent pas servir de base à des paiements entre joueurs. Les cartes sont distribuées au hasard par le serveur de Kicker.</p>\n<h3>6. Disponibilité et responsabilité</h3>\n<p>Kicker est fourni « en l’état ». L’éditeur fait de son mieux pour que le service fonctionne et que les calculs soient justes, mais ne peut pas garantir qu’il sera toujours disponible ni exempt d’erreur. Vérifie les comptes avant de régler entre vous. Dans les limites prévues par la loi, l’éditeur n’est pas responsable des pertes de données, des erreurs de calcul ou des différends entre joueurs.</p>\n<h3>7. Tes contenus</h3>\n<p>Ce que tu saisis reste à toi. Tu autorises seulement Kicker à l’enregistrer et à l’afficher aux membres de tes groupes, pour faire fonctionner le service.</p>\n<h3>8. Suspension et suppression</h3>\n<p>Tu peux demander la suppression de ton compte à tout moment en écrivant à <a href=\"mailto:contact@kicker-game.com\">contact@kicker-game.com</a>. L’éditeur peut suspendre ou supprimer un compte qui ne respecte pas ces CGU, après t’avoir prévenu sauf en cas d’abus grave.</p>\n<h3>9. Données personnelles et cookies</h3>\n<p>Voir la <button class=\"lg-link\" data-act=\"legal\" data-p=\"privacy\">politique de confidentialité</button> et la <button class=\"lg-link\" data-act=\"legal\" data-p=\"cookies\">politique de cookies</button>.</p>\n<h3>10. Modifications</h3>\n<p>Ces CGU peuvent évoluer avec l’app. En cas de changement important, tu seras prévenu dans l’app ; si tu n’es pas d’accord, tu peux supprimer ton compte.</p>\n<h3>11. Droit applicable et litiges</h3>\n<p>Ces CGU sont soumises au droit français. En cas de problème, écris d’abord à <a href=\"mailto:contact@kicker-game.com\">contact@kicker-game.com</a> pour trouver une solution à l’amiable. À défaut, les tribunaux français sont compétents, sans que cela te prive des protections dont tu bénéficies dans ton pays de résidence.</p>", "cookies": "<p>Kicker n’utilise <b>aucun cookie publicitaire, aucun outil de mesure d’audience et aucun traceur de réseau social</b>. Les polices et bibliothèques sont hébergées avec l’app : aucun service tiers n’est contacté pour les charger.</p>\n<h3>Ce qui est enregistré sur ton appareil</h3>\n<p>Kicker utilise le stockage local de ton navigateur (et non des cookies au sens strict) uniquement pour ce qui est indispensable au fonctionnement de l’app :</p>\n<div class=\"lg-table\"><table><thead><tr><th>Élément</th><th>À quoi il sert</th><th>Durée</th></tr></thead><tbody><tr><td><code>sb-…-auth-token</code></td><td>Garder ta session de connexion ouverte</td><td>Jusqu’à la déconnexion</td></tr><tr><td><code>tapisvert-group</code></td><td>Rouvrir le dernier groupe consulté</td><td>Jusqu’à ce que tu changes de groupe</td></tr><tr><td><code>tapisvert-timer</code></td><td>Réglages du minuteur de blindes</td><td>Jusqu’à suppression</td></tr><tr><td><code>kicker-faceid-v3, kicker-pk-hint, kicker-fid-…</code></td><td>Savoir si Face ID / Touch ID est activé sur cet appareil (aucune donnée biométrique)</td><td>Jusqu’à désactivation</td></tr><tr><td><code>kicker-installed, kicker-install-later</code></td><td>Ne pas reproposer l’installation de l’app</td><td>Jusqu’à suppression</td></tr><tr><td><code>kicker-plus-theme</code></td><td>Retenir si tu as activé le thème Kicker+</td><td>Jusqu’à suppression</td></tr><tr><td><code>kicker-tour-v1</code></td><td>Ne pas relancer le guide de démarrage</td><td>Jusqu’à suppression</td></tr><tr><td><code>Abonnement aux notifications</code></td><td>Recevoir les rappels, uniquement si tu les as activés</td><td>Jusqu’à désactivation ou déconnexion</td></tr><tr><td><code>kicker-push-later</code></td><td>Ne pas reproposer les notifications trop souvent</td><td>14 jours</td></tr><tr><td><code>Cache de l’app (service worker)</code></td><td>Ouvrir l’app plus vite et avec un réseau faible</td><td>Remplacé à chaque mise à jour</td></tr></tbody></table></div>\n<h3>Pourquoi il n’y a pas de bandeau cookies</h3>\n<p>Selon les règles de la CNIL, les traceurs strictement nécessaires au service que tu demandes (connexion, préférences d’affichage, sécurité) sont dispensés de consentement. Kicker n’utilisant que ce type de traceurs, aucun bandeau n’est nécessaire. Si un outil soumis à consentement était ajouté un jour, un bandeau te demanderait ton accord avant tout dépôt.</p>\n<h3>Comment les supprimer</h3>\n<p>Te déconnecter supprime ta session. Tu peux tout effacer depuis les réglages de ton navigateur (sur iPhone : Réglages → Apps → Safari → Avancé → Données de sites web), ou en supprimant l’app de ton écran d’accueil. Tu devras alors te reconnecter.</p>", "refund": "<h3>Kicker+ : ton droit de rétractation</h3>\n<p>Tu disposes de 14 jours après ta souscription à Kicker+ pour changer d’avis, sans avoir à te justifier. Écris-nous à <a href=\"mailto:contact@kicker-game.com\">contact@kicker-game.com</a> depuis l’adresse de ton compte. Comme tu as demandé que l’accès commence immédiatement, la part correspondant aux jours déjà utilisés reste due ; le reste t’est remboursé sous 14 jours, sur le moyen de paiement utilisé.</p>\n<h3>Résiliation</h3>\n<p>Tu peux résilier à tout moment dans l’onglet Joueurs, « Gérer mon abonnement ». L’accès reste actif jusqu’à la fin de la période déjà payée ; aucun montant n’est remboursé pour une période entamée, en dehors du droit de rétractation.</p>\n<h3>Problème de paiement</h3>\n<p>Si tu as été débité par erreur ou deux fois, écris-nous : nous te remboursons la somme concernée.</p>\n<h3>Les remboursements entre joueurs</h3>\n<p>« Qui paie qui » et les boutons « Payer » servent uniquement à vous aider à vous rembourser entre amis. L’argent passe directement par PayPal, Revolut, Lydia ou Wero, sans jamais transiter par Kicker. Pour annuler ou contester un paiement, adresse-toi à la personne concernée ou au service de paiement utilisé, selon ses conditions. Le statut « payé » dans Kicker n’est qu’une indication saisie par les joueurs.</p>\n<h3>Une question ?</h3>\n<p>Écris à <a href=\"mailto:contact@kicker-game.com\">contact@kicker-game.com</a>.</p>"};
 const IS_STANDALONE=(()=>{try{return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}catch(e){return false}})();
 const IS_IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 const IS_MOBILE=IS_IOS||/Android/i.test(navigator.userAgent);
@@ -2522,7 +2566,7 @@ function viewInstall(){const share=`<span class="ins-ic"><svg viewBox="0 0 24 24
   const steps=IS_IOS?`<li><span>Appuie sur ${share} <b>Partager</b> en bas de Safari (ou en haut à droite dans Chrome)</span></li><li><span>Fais défiler et choisis ${plus} <b>Sur l’écran d’accueil</b></span></li><li><span>Appuie sur <b>Ajouter</b> : l’icône Kicker apparaît sur ton écran</span></li>`
     :`<li><span>Appuie sur le menu <b>⋮</b> en haut à droite de Chrome</span></li><li><span>Choisis <b>Installer l’application</b> (ou « Ajouter à l’écran d’accueil »)</span></li><li><span>Confirme : l’icône Kicker apparaît sur ton écran</span></li>`;
   return `<div class="inv-layer legal-layer" role="dialog" aria-modal="true" aria-label="Installer Kicker"><div class="inv-sheet"><div class="row between" style="margin-bottom:6px"><h2 style="margin:0">Installer Kicker</h2><button class="btn small" data-act="install-close">Fermer</button></div>
-    <p style="margin:6px 0 0;font-size:14px;color:#3A4A66">Kicker s’ouvrira comme une vraie app : plein écran, sans barre d’adresse, depuis son icône.</p>
+    <p style="margin:6px 0 0;font-size:14px;color:#3A4A66">Kicker s’ouvrira en plein écran, depuis son icône.</p>
     <ol class="ins-steps">${steps}</ol>${IS_IOS?`<p style="font-size:12.5px;color:#5B6B86;margin:0 0 12px">Face ID et les notifications fonctionnent mieux depuis l’app installée.</p>`:""}
     <button class="btn primary" data-act="install-close" style="width:100%">J’ai compris</button></div></div>`}
 const LEGAL_PAGES=[["mentions","Mentions légales","mentions-legales"],["privacy","Confidentialité","confidentialite"],["cgu","CGU","cgu"],["cgv","CGV","cgv"],["cookies","Cookies","cookies"],["refund","Remboursement","remboursement"]];
@@ -2530,9 +2574,9 @@ const LEGAL_TITLES={mentions:"Mentions légales",privacy:"Politique de confident
 LEGAL.cgv="<h3>1. Vendeur</h3><p>Kicker+ est vendu par <b>LIONEL ABBO PRODUCTIONS</b>, société par actions simplifiée au capital de 1 000 €, immatriculée au RCS de Nanterre sous le numéro 852 352 558.<br>Siège social : 52 rue des Peupliers, 92100 Boulogne-Billancourt.<br>N° de TVA intracommunautaire : FR43852352558.<br>E-mail : <a href=\"mailto:contact@kicker-game.com\">contact@kicker-game.com</a><br>Directeur de la publication : Lionel Abbo, président.</p><h3>2. Offre</h3><p>Kicker+ est un abonnement qui donne accès, tant qu’il est actif : aux groupes, soirées et membres illimités dans les groupes que tu organises (la version gratuite est limitée à 2 groupes créés, 4 soirées par mois et par groupe, et 7 membres par groupe) ; aux statistiques avancées ; au thème Kicker+ ; au badge Kicker+, visible par les membres de tes groupes.</p><h3>3. Qui peut s’abonner</h3><p>L’abonnement est réservé aux personnes majeures, ou aux mineurs d’au moins 15 ans avec l’accord de leurs parents.</p><h3>4. Prix</h3><p>2,99 € par mois ou 24,99 € par an, TVA française de 20 % incluse. Le prix affiché au moment du paiement est celui qui s’applique pour la période payée. En cas de changement de prix, tu es prévenu au moins 30 jours avant ton prochain renouvellement et tu peux résilier avant.</p><h3>5. Paiement, facture et renouvellement</h3><p>Le paiement se fait par carte bancaire et est traité par Stripe ; Kicker ne voit ni ne conserve tes données bancaires. Une facture t’est envoyée par e-mail à chaque paiement. L’abonnement se renouvelle automatiquement à la fin de chaque période, au même prix, jusqu’à ce que tu le résilies. Si un paiement échoue, l’accès peut être suspendu jusqu’à régularisation.</p><h3>6. Résiliation</h3><p>Tu peux résilier à tout moment dans l’onglet Joueurs, « Gérer mon abonnement ». L’accès reste actif jusqu’à la fin de la période déjà payée, puis ton compte repasse en version gratuite. Tes groupes, soirées et résultats sont conservés.</p><h3>7. Droit de rétractation</h3><p>Tu disposes de 14 jours après la souscription pour te rétracter, sans justification, en écrivant à <a href=\"mailto:contact@kicker-game.com\">contact@kicker-game.com</a>. Comme tu demandes au moment du paiement que l’accès commence tout de suite, la part correspondant à la période déjà utilisée reste due ; le reste t’est remboursé sous 14 jours sur le moyen de paiement utilisé.</p><h3>8. Disponibilité</h3><p>Nous faisons de notre mieux pour que Kicker+ soit disponible en permanence. En cas d’interruption prolongée de notre fait, écris-nous : nous trouverons une compensation, par exemple une prolongation de ton abonnement.</p><h3>9. Réclamations et médiation</h3><p>Pour toute réclamation, écris d’abord à <a href=\"mailto:contact@kicker-game.com\">contact@kicker-game.com</a>. Si le désaccord persiste, tu peux recourir gratuitement au médiateur de la consommation : <mark class=\"lg-todo\">[à compléter : nom, adresse et site du médiateur]</mark>. Tu peux aussi utiliser la plateforme européenne de règlement en ligne des litiges.</p><h3>10. Droit applicable</h3><p>Ces conditions sont soumises au droit français, sans te priver des protections dont tu bénéficies dans ton pays de résidence.</p>";
 function legalLinks(){return `<nav class="legal-links" aria-label="Informations légales">${LEGAL_PAGES.map(([k,l])=>`<button data-act="legal" data-p="${k}">${l}</button>`).join("")}</nav>`}
 function viewLegal(){const k=LEGAL_TITLES[S.legal]?S.legal:"mentions";return `<div class="inv-layer legal-layer" role="dialog" aria-modal="true" aria-labelledby="legal-title"><div class="inv-sheet legal-sheet"><div class="legal-head"><h2 id="legal-title">${LEGAL_TITLES[k]}</h2><button class="btn small" data-act="legal-close">Fermer</button></div><nav class="lg-tabs" aria-label="Pages légales">${LEGAL_PAGES.map(([p,l])=>`<button class="${k===p?"on":""}" data-act="legal" data-p="${p}" ${k===p?'aria-current="page"':""}>${l}</button>`).join("")}</nav><div class="legal-body"><p class="lg-date">Dernière mise à jour : ${LEGAL.date}</p>${LEGAL[k]}</div></div></div>`}
-function viewFbLayer(){const k=S.fbKind||"bug";const kinds=[["bug","🐞 Bug"],["reclamation","✋ Réclamation"],["idee","💡 Idée"]];
+function viewFbLayer(){const k=S.fbKind||"bug";const kinds=[["bug","bug Bug"],["reclamation","hand Réclamation"],["idee","bulb Idée"]];
   return `<div class="inv-layer" role="dialog" aria-modal="true" aria-label="Signaler un problème"><div class="inv-sheet"><div class="row between" style="margin-bottom:10px"><h2 style="margin:0">Un souci ?</h2><button class="btn small" data-act="fb-close">Fermer</button></div>
-    <div class="fb-kinds" role="radiogroup" aria-label="Type de message">${kinds.map(([v,l])=>{const [ic,...t]=l.split(" ");return `<button class="fb-kind ${k===v?"on":""}" data-act="fb-kind" data-k="${v}" role="radio" aria-checked="${k===v}"><span class="fb-ic" aria-hidden="true">${ic}</span>${t.join(" ")}</button>`}).join("")}</div>
+    <div class="fb-kinds" role="radiogroup" aria-label="Type de message">${kinds.map(([v,l])=>{const [icn,...t]=l.split(" ");return `<button class="fb-kind ${k===v?"on":""}" data-act="fb-kind" data-k="${v}" role="radio" aria-checked="${k===v}"><span class="fb-ic" aria-hidden="true">${ic(icn)}</span>${t.join(" ")}</button>`}).join("")}</div>
     <textarea id="fb-text" class="fb-text" maxlength="2000" aria-label="Ton message" aria-describedby="fb-note" placeholder="${k==="bug"?"Qu’est-ce qui ne marche pas ? Sur quel écran ? Que faisais-tu juste avant ?":k==="idee"?"Ton idée pour améliorer Kicker…":"Explique-nous ce qui ne va pas…"}">${esc(S.fbText||"")}</textarea>
     <p class="fb-note" id="fb-note">Ton message est envoyé avec ton e-mail (pour te répondre) et l’écran ouvert, ton navigateur et la taille d’écran (pour reproduire le bug). Rien d’autre. <button type="button" class="lg-link" data-act="legal" data-p="privacy">Confidentialité</button></p>
     <button class="btn primary" data-act="fb-send" style="width:100%" ${S.fbBusy?"disabled":""}>${S.fbBusy?"Envoi…":"Envoyer"}</button></div></div>`}
@@ -2547,7 +2591,7 @@ function viewInviteLayer(){
   return `<div class="inv-layer" role="dialog" aria-modal="true" aria-label="Nouvelle partie"><div class="inv-pop"><span class="inv-badge">Nouvelle partie</span>${inviteCard(fresh,true)}<button class="btn small inv-later" data-act="inv-later" data-gid="${fresh.id}">Plus tard</button></div></div>`;
 }
 function sysNotify(g){try{if(!("Notification" in window)||Notification.permission!=="granted")return;
-  const n=new Notification("Nouvelle partie sur Kicker",{body:`${pname(g.createdBy)} organise « ${g.title||"une partie"} » — ${longDate(g)}. Tu viens ?`,tag:"kicker-"+g.id});
+  const n=new Notification("Nouvelle partie sur Kicker",{body:`${pname(g.createdBy)} organise « ${g.title||"une partie"} » : ${longDate(g)}. Tu viens ?`,tag:"kicker-"+g.id});
   n.onclick=()=>{window.focus();n.close()}}catch(e){}}
 /* ---------- groupes ---------- */
 function curGroup(){const g=S.data.groups[S.groupId];return g&&S.me.id&&g.members&&g.members[S.me.id]?g:null}
@@ -2561,8 +2605,7 @@ function clearJoinCode(){try{sessionStorage.removeItem("kicker-join")}catch(e){}
 async function autoJoin(){const code=pendingJoinCode();if(!code||code.length!==6)return;clearJoinCode();
   const already=myGroups().find(g=>g.code===code);if(already){enterGroup(already.id);return}
   const {data:gid,error}=await sb.rpc("join_group",{p_code:code});
-  if(error&&/KICKER_PLUS_MEMBERS/.test(error.message||"")){toast(`Ce groupe est complet (${KP_LIM.members} membres maximum en version gratuite). Son organisateur peut passer à Kicker+ pour accueillir plus de joueurs.`);return}
-  if(error||!gid){toast(error?"Impossible de rejoindre le groupe : "+(error.message||""):"Ce lien d’invitation n’est plus valide.");return}
+  if(error||!gid){toast(error?(plusErrMsg(error)||"Impossible de rejoindre le groupe : "+(error.message||"")):"Ce lien d’invitation n’est plus valide.");return}
   await loadAll();const g=S.data.groups[gid];
   Object.entries(S.data.games).filter(([,x])=>x.groupId===gid&&x.status!=="done"&&!(x.seats||{})[S.me.id]).forEach(([xid,x])=>{const cc=clone(x);cc.seats=cc.seats||{};cc.seats[S.me.id]={rsvp:"invited"};write("games",xid,cc,true)});
   enterGroup(gid);toast("Bienvenue dans « "+(g?g.name:"ton groupe")+" » !")}
@@ -2593,7 +2636,7 @@ function viewHub(){
     <button class="hub-card create" data-act="hub-mode" data-v="create"><span class="hub-suit" aria-hidden="true">♠&#xFE0E;</span><span class="ic">♠&#xFE0E;</span><span class="txt"><b>Créer un groupe</b><small>Donne-lui un nom et invite tes amis avec un code à 6 caractères.</small></span><span class="go" aria-hidden="true">›</span></button>
     <button class="hub-card rejoin" data-act="hub-mode" data-v="join"><span class="hub-suit" aria-hidden="true">♥&#xFE0E;</span><span class="ic">♥&#xFE0E;</span><span class="txt"><b>Rejoindre un groupe</b><small>Un ami t’a envoyé un code ? Tape-le pour entrer à sa table.</small></span><span class="go" aria-hidden="true">›</span></button></div>`;
   h+=`<section class="block hub-groups rise d3"><div class="sec-title"><h2>Mes groupes</h2>${mine.length?`<span class="hub-count">${mine.length}</span>`:""}</div>${mine.length?`<div class="list">${mine.map(g=>{const nb=Object.keys(g.members||{}).length;const ng=Object.values(S.data.games).filter(x=>x.groupId===g.id&&x.status!=="done").length;
-    return `<button class="item hub-item" data-act="hub-enter" data-id="${g.id}"><span class="grp-ic">${esc((g.name||"?").trim().charAt(0).toUpperCase())}</span><div class="grow" style="min-width:0"><div class="ellipsis" style="font-weight:700">${esc(g.name)}</div><div class="muted" style="font-size:12.5px">${nb} membre${nb>1?"s":""} · ${ng} soirée${ng>1?"s":""} à venir</div></div><span class="go" aria-hidden="true">›</span></button>`}).join("")}</div>`:`<div class="card hub-empty"><div class="hub-empty-cards" aria-hidden="true"><i>♣&#xFE0E;</i><i>♦&#xFE0E;</i></div><b>Aucun groupe pour l’instant</b><span>Crée le tien ou rejoins celui d’un ami pour commencer.</span></div>`}</section>`;
+    return `<button class="item hub-item" data-act="hub-enter" data-id="${g.id}"><span class="grp-ic">${esc(initial(g.name))}</span><div class="grow" style="min-width:0"><div class="ellipsis" style="font-weight:700">${esc(g.name)}</div><div class="muted" style="font-size:12.5px">${nb} membre${nb>1?"s":""} · ${ng} soirée${ng>1?"s":""} à venir</div></div><span class="go" aria-hidden="true">›</span></button>`}).join("")}</div>`:`<div class="card hub-empty"><div class="hub-empty-cards" aria-hidden="true"><i>♣&#xFE0E;</i><i>♦&#xFE0E;</i></div><b>Aucun groupe pour l’instant</b><span>Crée le tien ou rejoins celui d’un ami pour commencer.</span></div>`}</section>`;
   return h;
 }
 function viewPlayers(){
@@ -2605,27 +2648,27 @@ function viewPlayers(){
   // Mon profil
   if(mine){const r=lb[S.me.id],b=bs[S.me.id];
     h+=`<div class="card me-card rise"><div class="row">${avatar(S.me.id)}<div class="grow" style="min-width:0"><span class="eyebrow">Mon profil</span>
-      <input id="pn-me" data-pname="${S.me.id}" value="${esc(mine.name)}" maxlength="24" ${dis} class="pseudo" aria-label="Mon pseudo"><div class="muted ellipsis" style="font-size:12px">${esc(S.account?.email||"")}</div>${photoTools()}${S.fidAvail?`<button class="fid-toggle ${fidMine()?"on":""}" data-act="${fidMine()?"fid-off":"fid-on"}"><span class="fid-dot"></span>${fidLabel()} ${fidMine()?"activé":"désactivé"}</button>`:""}</div><button class="btn small" data-act="logout">Déconnexion</button></div>
-      <div class="stats" style="margin-top:12px"><div class="stat"><span class="eyebrow">Poker</span><b class="${r&&r.net>0?"win":r&&r.net<0?"loss":""}">${r?money(r.net,true):"—"}</b></div><div class="stat"><span class="eyebrow">Victoires jeux</span><b>${b?b.wins:0}</b></div><div class="stat"><span class="eyebrow">Soirées</span><b>${(r?r.games:0)+(b?b.games:0)}</b></div></div></div>`;
+      <input id="pn-me" data-pname="${S.me.id}" value="${esc(mine.name)}" maxlength="24" ${dis} class="pseudo" aria-label="Mon pseudo"><div class="muted ellipsis" style="font-size:12px" title="${esc(S.account?.email||"")}">${esc(S.account?.email||"")}</div>${photoTools()}${S.fidAvail?`<button class="fid-toggle ${fidMine()?"on":""}" data-act="${fidMine()?"fid-off":"fid-on"}"><span class="fid-dot"></span>${fidLabel()} ${fidMine()?"activé":"désactivé"}</button>`:""}</div><button class="btn small" data-act="logout">Déconnexion</button></div>
+      <div class="stats" style="margin-top:12px"><div class="stat"><span class="eyebrow">Poker</span><b class="${r&&r.net>0?"win":r&&r.net<0?"loss":""}">${r?money(r.net,true):"0"}</b></div><div class="stat"><span class="eyebrow">Victoires jeux</span><b>${b?b.wins:0}</b></div><div class="stat"><span class="eyebrow">Soirées</span><b>${(r?r.games:0)+(b?b.games:0)}</b></div></div></div>`;
     h+=plusCard();h+=notifCard();
     const pm=payOf(S.me.id)||{};
-    h+=`<div class="card pay-me rise"><span class="eyebrow">Me faire rembourser</span><p class="muted" style="margin:4px 0 10px;font-size:13px">Facultatif. Tes amis pourront te payer en un clic. Visible uniquement par les membres de tes groupes.</p>
+    h+=`<div class="card pay-me rise"><span class="eyebrow">Me faire rembourser</span><p class="muted" style="margin:4px 0 10px;font-size:13px">Facultatif. Visible par les membres de tes groupes.</p>
       <label class="pm-field"><span>PayPal.me</span><span class="pm-in"><i>paypal.me/</i><input id="pm-paypal" value="${esc(pm.paypal||"")}" maxlength="40" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="tonpseudo"></span></label>
       <label class="pm-field"><span>Revolut</span><span class="pm-in"><i>revolut.me/</i><input id="pm-revolut" value="${esc(pm.revolut||"")}" maxlength="40" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="revtag"></span></label>
-      <label class="pm-field"><span>Lydia / Wero</span><span class="pm-in"><i>📱</i><input id="pm-phone" type="tel" inputmode="tel" value="${esc(pm.phone||"")}" maxlength="20" placeholder="06 12 34 56 78"></span></label>
+      <label class="pm-field"><span>Lydia / Wero</span><span class="pm-in"><i>${ic("phone")}</i><input id="pm-phone" type="tel" inputmode="tel" value="${esc(pm.phone||"")}" maxlength="20" placeholder="06 12 34 56 78"></span></label>
       <div class="auth-err" id="pm-err" role="alert"></div>
       <button class="btn small primary" data-act="pay-save" style="margin-top:4px">Enregistrer</button></div>`}
 
   // Membres
   h+=`<section class="block"><div class="sec-title"><h2>Membres</h2><span class="muted" style="font-size:13px">${S.mode==="shared"&&S.groupId&&!groupPlus(S.groupId)?`${kpMemberCount(S.groupId)} / ${KP_LIM.members}`:ps.length}</span></div>${ps.length?`<div class="list">${ps.map(([pid,p])=>{const r=lb[pid],b=bs[pid];
     if(S.confirm==="del-"+pid)return `<div class="item"><div class="confirm grow"><span>Retirer ${esc(p.name)} du groupe ? Ses résultats passés restent comptés.</span><button class="btn small danger" data-act="del-player-yes" data-pid="${pid}">Retirer</button><button class="btn small" data-act="cancel">Annuler</button></div></div>`;
-    return `<div class="item">${avatar(pid)}<div class="grow" style="min-width:0"><div class="row" style="gap:6px"><span class="ellipsis" style="font-weight:700">${esc(p.name)}</span>${plusPill(pid)}${isMe(pid)?`<span class="pill planned">Toi</span>`:""}${p.userId||S.mode!=="shared"?"":`<span class="pill">Sans compte</span>`}</div>
-      <div class="muted" style="font-size:12px">${b?`${b.wins} victoire${b.wins>1?"s":""} aux jeux · `:""}${r?`${r.games} soirée${r.games>1?"s":""} poker`:"Pas encore de résultats"}</div></div>
+    return `<div class="item">${avatar(pid)}<div class="grow" style="min-width:0"><div class="row" style="gap:6px"><span class="pl-name">${esc(p.name)}</span>${plusPill(pid)}${isMe(pid)?`<span class="pill planned" style="flex:none">Toi</span>`:""}${p.userId||S.mode!=="shared"?"":`<span class="pill" style="flex:none">Sans compte</span>`}</div>
+      <div class="muted" style="font-size:12px">${[b&&(b.wins?`${b.wins} victoire${b.wins>1?"s":""} aux jeux`:`${b.games} partie${b.games>1?"s":""} de jeux`),r&&`${r.games} soirée${r.games>1?"s":""} poker`].filter(Boolean).join(" · ")||"Pas encore de résultats"}</div></div>
       <span class="num ${r&&r.net>0?"win":r&&r.net<0?"loss":"muted"}" style="white-space:nowrap;font-size:13px">${r?money(r.net,true):""}</span>${w&&(curGroup()?.createdBy===S.me.id||S.mode!=="shared")&&!isMe(pid)?`<button class="btn icon" data-act="del-player" data-pid="${pid}" aria-label="Retirer ${esc(p.name)}" style="font-size:16px;flex:none;width:32px;height:32px;min-height:32px">×</button>`:""}</div>`}).join("")}</div>`:`<div class="card empty">Personne n’a encore rejoint la table.</div>`}</section>`;
   // Code du groupe
   const G=curGroup();const isCreator=G&&(G.createdBy===S.me.id||S.mode!=="shared");
   h+=`<section class="block"><div class="sec-title"><h2>Inviter des amis</h2></div><div class="card invite">
-      ${kpGroupFull(S.groupId)?`<p style="margin:0 0 12px;padding:10px 12px;border-radius:12px;background:rgba(224,71,94,.1);color:var(--ink,#1b1b1f);font-size:13px;font-weight:600;line-height:1.4">🔒 Le groupe est complet : ${KP_LIM.members} membres maximum en version gratuite. ${G&&G.createdBy===S.me.id?`<button class="lg-link" data-act="kp-open" data-r="members">Passe à Kicker+</button> pour inviter plus d’amis.`:`Son organisateur peut passer à Kicker+ pour accueillir plus de joueurs.`}</p>`:`<p class="muted" style="font-size:13px;margin:0 0 12px">Envoie le lien à tes amis : en l’ouvrant, ils rejoignent le groupe automatiquement.</p>`}
+      ${kpGroupFull(S.groupId)?`<p style="margin:0 0 12px;padding:10px 12px;border-radius:12px;background:rgba(224,71,94,.1);color:var(--ink,#1b1b1f);font-size:13px;font-weight:600;line-height:1.4">Le groupe est complet : ${KP_LIM.members} membres maximum en version gratuite. ${G&&G.createdBy===S.me.id?`<button class="lg-link" data-act="kp-open" data-r="members">Passe à Kicker+</button> pour inviter plus d’amis.`:`Son organisateur peut passer à Kicker+ pour accueillir plus de joueurs.`}</p>`:`<p class="muted" style="font-size:13px;margin:0 0 12px">Envoie le lien à tes amis : en l’ouvrant, ils rejoignent le groupe automatiquement.</p>`}
       <div class="row wrap"><button class="btn primary" data-act="copy-code">Partager le lien d’invitation</button></div>
       <p class="muted" style="font-size:12px;margin:12px 0 0">Code du groupe : <b class="num" style="color:var(--gold-2);letter-spacing:.15em">${esc(G?G.code:"")}</b></p></div></section>`;
   // Groupe
@@ -2687,9 +2730,9 @@ function render(force){
   document.querySelector("nav.tabs").hidden=needJoin;
   const liveG=S.liveId&&S.data.games[S.liveId];if(S.liveId&&(!liveG||liveG.status!=="live"))S.liveId=null;
   const layer=(S.fidOffer&&S.auth==="ok"?`<div class="inv-layer" role="dialog" aria-modal="true" aria-label="${fidLabel()}"><div class="inv-pop fid-pop"><div class="lock-ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 16V10a4 4 0 0 1 4-4h6M32 6h6a4 4 0 0 1 4 4v6M42 32v6a4 4 0 0 1-4 4h-6M16 42h-6a4 4 0 0 1-4-4v-6"/><path d="M17 18v3M31 18v3M24 19v8h-2M18 33c3.5 3 8.5 3 12 0"/></svg></div><div class="inv-title" style="text-align:center">Ouvrir Kicker avec ${fidLabel()} ?</div><p class="muted" style="text-align:center;font-size:13.5px;margin:6px 0 0">Plus besoin de mot de passe sur cet appareil : un regard suffit.</p><div class="del-actions"><button class="btn" data-act="fid-later">Plus tard</button><button class="btn primary" data-act="fid-yes">Activer</button></div></div></div>`:"")||viewCelebrate()||viewStopLayer()||viewDelLayer()||(S.liveId?"":viewInviteLayer());if(layer||S.liveId)document.querySelector("nav.tabs").hidden=true;
-  const vkey=S.auth!=="ok"?"auth":S.pokerId?"poker:"+S.pokerId:S.liveId?"live:"+S.liveId:noGroup?"hub":S.tab+":"+(S.gameId||"")+(S.lib&&S.tab==="games"&&!S.gameId?":lib":"");const changed=vkey!==S.lastView;S.lastView=vkey;const lsig=(layer?"L":"")+(S.plusSheet?"K":"")+(S.kpWelcome?"W":"")+(S.legal||"")+(S.showInstall?"I":"")+(S.paySheet?"P":"")+(S.pkQuick?"Q":"")+(S.showFb?"F":"")+(S.showInbox?"B":"")+(S.confirm||"");const layerSame=lsig===S.lastLayer;S.lastLayer=lsig;
+  const vkey=S.auth!=="ok"?"auth":S.pokerId?"poker:"+S.pokerId:S.liveId?"live:"+S.liveId:noGroup?"hub":S.tab+":"+(S.gameId||"")+(S.lib&&S.tab==="games"&&!S.gameId?":lib":"");const changed=vkey!==S.lastView;S.lastView=vkey;const lsig=(layer?"L":"")+(S.legal||"")+(S.showInstall?"I":"")+(S.paySheet?"P":"")+(S.pkQuick?"Q":"")+(S.plusSheet?"K":"")+(S.kpWelcome?"W":"")+(S.showFb?"F":"")+(S.showInbox?"B":"")+(S.confirm||"");const layerSame=lsig===S.lastLayer;S.lastLayer=lsig;
   if(!changed){app.classList.remove("view-in","view-up","view-left","view-right");app.classList.add("still")}else app.classList.remove("still");app.classList.toggle("layer-still",layerSame&&!changed);
-  const tmp=document.createElement("div");tmp.innerHTML=(S.auth!=="ok"?viewAuth():(S.pokerId&&!noGroup)?viewPoker():(S.liveId&&!noGroup)?viewLive():noGroup?viewHub()+legalLinks():S.tab==="games"?(S.gameId?viewGame():viewGames()):S.tab==="board"?viewBoard():viewPlayers()+tourReplayHtml()+legalLinks())+layer+viewPlus()+kpWelcome()+(S.legal?viewLegal():"")+(S.showInstall?viewInstall():"")+(S.paySheet&&S.auth==="ok"?viewPaySheet():"")+(S.pkQuick&&S.auth==="ok"?viewPkQuick():"");
+  const tmp=document.createElement("div");tmp.innerHTML=(S.auth!=="ok"?viewAuth():(S.pokerId&&!noGroup)?viewPoker():(S.liveId&&!noGroup)?viewLive():noGroup?viewHub()+legalLinks():S.tab==="games"?(S.gameId?viewGame():viewGames()):S.tab==="board"?viewBoard():viewPlayers()+tourReplayHtml()+legalLinks())+layer+(S.legal?viewLegal():"")+(S.showInstall?viewInstall():"")+(S.paySheet&&S.auth==="ok"?viewPaySheet():"")+(S.pkQuick&&S.auth==="ok"?viewPkQuick():"")+(S.auth==="ok"?viewPlus()+kpWelcome():"");
   if(!S.liveId&&!S.showInstall){const ib=installBar();if(ib){const anchor=tmp.querySelector(".join-card")||tmp.querySelector(".hub-hero")||tmp.querySelector(".brand");if(anchor)anchor.insertAdjacentHTML(anchor.classList.contains("join-card")?"beforebegin":"afterend",ib);else tmp.insertAdjacentHTML("afterbegin",ib)}}
   if(!TR&&!S.tourTimer)setTimeout(tourMaybeAuto,60);schedDebtSync();applyTheme();
   if(changed||!window.morphdom||!app.firstChild){app.replaceChildren(...tmp.childNodes)}
@@ -2717,8 +2760,8 @@ function updGame(fn){const g=clone(S.data.games[S.gameId]);g.seats=g.seats||{};f
 function inviteText(g){const c=rsvpCounts(g);const yes=Object.entries(seatsOf(g)).filter(([p,s])=>s.rsvp==="yes").map(([p])=>pname(p));
   return `${g.title||"Soirée jeux"}\n${longDate(g)}${g.location?"\n"+g.location:""}\n${kindLabel(g)}${g.type==="board"?"":", buy-in "+money(n(g.buyIn))}${g.notes?"\n"+g.notes:""}\n\nConfirmés (${c.yes}) : ${yes.join(", ")||"personne pour l’instant"}\nTu viens ?`}
 function resultsText(g){if(g.type==="board"){const sc=scoresOf(g).sort((a,b)=>g.lowWins?a.score-b.score:b.score-a.score);const w=winners(g);
-  return `${g.title||"Soirée jeux"} · ${g.gameName||"Jeu"} — ${longDate(g)}\n\n${sc.map((r,i)=>`${i+1}. ${pname(r.pid)} : ${r.score}`).join("\n")}\n\nVictoire : ${w.map(pname).join(", ")}${(()=>{const bm=boardMoney(g);if(!bm||!bm.rs)return"";const t=settle(bm.rs);return `\n\nMise ${money(bm.stake)} · pot ${money(bm.pot)}\nÀ régler :\n${t.map(x=>`${pname(x.from)} → ${pname(x.to)} : ${money(x.v)}`).join("\n")||"rien"}`})()}`}const rs=results(g).sort((a,b)=>b.net-a.net);const t=settle(rs);
-  return `${g.title||"Soirée jeux"} — ${longDate(g)}\n\nRésultats :\n${rs.map((r,i)=>`${i+1}. ${pname(r.pid)} : ${money(r.net,true)}`).join("\n")}\n\nÀ régler :\n${t.map(x=>`${pname(x.from)} → ${pname(x.to)} : ${money(x.v)}`).join("\n")||"rien"}`}
+  return `${g.title||"Soirée jeux"} · ${g.gameName||"Jeu"}, ${longDate(g)}\n\n${sc.map((r,i)=>`${i+1}. ${pname(r.pid)} : ${r.score}`).join("\n")}\n\nVictoire : ${w.map(pname).join(", ")}${(()=>{const bm=boardMoney(g);if(!bm||!bm.rs)return"";const t=settle(bm.rs);return `\n\nMise ${money(bm.stake)} · pot ${money(bm.pot)}\nÀ régler :\n${t.map(x=>`${pname(x.from)} → ${pname(x.to)} : ${money(x.v)}`).join("\n")||"rien"}`})()}`}const rs=results(g).sort((a,b)=>b.net-a.net);const t=settle(rs);
+  return `${g.title||"Soirée jeux"}, ${longDate(g)}\n\nRésultats :\n${rs.map((r,i)=>`${i+1}. ${pname(r.pid)} : ${money(r.net,true)}`).join("\n")}\n\nÀ régler :\n${t.map(x=>`${pname(x.from)} → ${pname(x.to)} : ${money(x.v)}`).join("\n")||"rien"}`}
 
 app.addEventListener("click",e=>{const tb=e.target.closest("[data-act]");if(tb&&/^(rsvp|rsvp-home|inv-answer|set-type|set-buy|seat-move|live-pause|start|start-home)$/.test(tb.dataset.act))buzz(8);
   const b=e.target.closest("[data-act]");if(!b||b.disabled)return;const act=b.dataset.act;if(plusClick(act,b))return;
@@ -2761,14 +2804,15 @@ app.addEventListener("click",e=>{const tb=e.target.closest("[data-act]");if(tb&&
   if(act==="install-later"){try{localStorage.setItem("kicker-install-later",String(Date.now()))}catch(e){}render(true);return}
   if(act==="tour-start"){tourStart();return}
   if(act==="push-on"){pushEnable();return}
+  if(act==="plus-online"){S.plusSheet=null;S.pkQuick=true;render(true);return}
   if(act==="pk-quick"){S.pkQuick=true;render(true);return}
   if(act==="pk-quick-close"){S.pkQuick=false;render(true);return}
   if(act==="pk-quick-go"){if(PK.busy)return;const mode=b.dataset.mode;PK.busy=true;render();(async()=>{
     const today=new Date();const ymd=today.getFullYear()+"-"+String(today.getMonth()+1).padStart(2,"0")+"-"+String(today.getDate()).padStart(2,"0");const hm=String(today.getHours()).padStart(2,"0")+":"+String(today.getMinutes()).padStart(2,"0");
-    let gid=Object.entries(S.data.games).filter(([,g])=>g.groupId===S.groupId&&g.type!=="board"&&g.status!=="done"&&g.date===ymd).map(([k])=>k)[0];
+    let gid=Object.entries(S.data.games).filter(([,g])=>g.groupId===S.groupId&&g.type!=="board"&&g.status!=="done"&&g.date===ymd).sort((a,b)=>(b[1].onlineOnly?1:0)-(a[1].onlineOnly?1:0)).map(([k])=>k)[0];
     if(!gid){gid=uid();const seats={};groupPlayers().forEach(([p])=>seats[p]={rsvp:p===S.me.id?"yes":"invited"});
-      const data={title:"Poker en ligne",date:ymd,time:hm,location:"En ligne",type:mode==="tourney"?"tournoi":"cash",buyIn:0,gameName:"",lowWins:false,rebuys:true,status:"planned",notes:"",seats,createdAt:Date.now(),groupId:S.groupId,createdBy:S.me.id,tz:(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){return "Europe/Paris"}})()};
-      const {error}=await sb.from("games").insert(sbRow("games",gid,data));if(error){PK.busy=false;toast("Impossible de créer la partie, réessaie");render();return}S.data.games[gid]=data}
+      const data={onlineOnly:true,title:"Poker en ligne",date:ymd,time:hm,location:"En ligne",type:mode==="tourney"?"tournoi":"cash",buyIn:0,gameName:"",lowWins:false,rebuys:true,status:"planned",notes:"",seats,createdAt:Date.now(),groupId:S.groupId,createdBy:S.me.id,tz:(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){return "Europe/Paris"}})()};
+      const {error}=await sb.from("games").insert(sbRow("games",gid,data));if(error){PK.busy=false;toast(plusErrMsg(error)||"Impossible de créer la partie, réessaie");render();return}S.data.games[gid]=data}
     const d=await pkCall("create",{gameId:gid,mode});PK.busy=false;S.pkQuick=false;if(d&&d.tableId){S.pokerId=d.tableId;pkLoadTable(d.tableId);window.scrollTo(0,0)}render(true)})();return}
   if(act==="pk-mode"){S.pkMode=b.dataset.mode;render();return}
   if(act==="pk-create"){if(PK.busy)return;PK.busy=true;render();pkCall("create",{gameId:b.dataset.gid,mode:S.pkMode||"cash"}).then(d=>{PK.busy=false;if(d&&d.tableId){S.pokerId=d.tableId;pkLoadTable(d.tableId);window.scrollTo(0,0)}render(true)});return}
@@ -2810,12 +2854,12 @@ app.addEventListener("click",e=>{const tb=e.target.closest("[data-act]");if(tb&&
   if(act==="ics"){const g=S.data.games[b.dataset.gid];const ics=g&&icsFor(g,b.dataset.gid);if(!ics){toast("Fixe d’abord une date");return}
     const name=(g.title||"soiree").normalize("NFD").replace(/[^\w]+/g,"-").toLowerCase()+".ics";
     try{const f=new File([ics],name,{type:"text/calendar"});if(navigator.canShare&&navigator.canShare({files:[f]})&&IS_IOS){navigator.share({files:[f],title:g.title||"Soirée"}).catch(()=>{});return}}catch(e){}
-    const url=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));const a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);toast("Rappel ajouté : la veille et 2 h avant ⏰");return}
+    const url=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));const a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);toast("Rappel ajouté : la veille et 2 h avant");return}
   if(act==="rsvp-home"){const gid=b.dataset.id;updG(gid,g=>{g.seats=g.seats||{};g.seats[S.me.id]=Object.assign({},g.seats[S.me.id],{rsvp:"yes"})});toast("Super, à bientôt !");buzz(15);return}
   if(act==="host-draw"){const G=curGroup();if(!G)return;let pool=groupPlayers().map(([p])=>p);const avoid=[G.lastHost,G.nextHost&&G.nextHost.pid].filter(Boolean);const f=pool.filter(p=>!avoid.includes(p));if(f.length)pool=f;if(!pool.length)return;
     const pick=pool[Math.floor(Math.random()*pool.length)];const el=document.getElementById("host-name");b.disabled=true;let i=0;const names=groupPlayers().map(([,p])=>p.name);
     const spin=setInterval(()=>{if(el)el.textContent=names[i++%names.length]},70);
-    setTimeout(()=>{clearInterval(spin);b.disabled=false;updGroup(G=>{G.nextHost={pid:pick,at:Date.now(),by:S.me.id}});buzz([20,40,20]);toast(`🏠 La prochaine fois, c’est chez ${pname(pick)} !`)},1300);return}
+    setTimeout(()=>{clearInterval(spin);b.disabled=false;updGroup(G=>{G.nextHost={pid:pick,at:Date.now(),by:S.me.id}});buzz([20,40,20]);toast(`La prochaine fois, c’est chez ${pname(pick)} !`)},1300);return}
   if(act==="lib-open"){S.lib=true;S.libPick=null;S.viewAnim="up";render(true);window.scrollTo(0,0);return}
   if(act==="lib-close"){S.lib=false;render(true);window.scrollTo(0,0);return}
   if(act==="lib-n"){S.libN=Math.min(30,Math.max(1,(S.libN||Math.max(2,groupPlayers().length||2))+(+b.dataset.d)));S.libPick=null;render();return}
@@ -2836,14 +2880,14 @@ app.addEventListener("click",e=>{const tb=e.target.closest("[data-act]");if(tb&&
     toast(st==="ok"?"Remboursement confirmé ✓":st==="sent"?"Noté ! On prévient "+pname(k.split(">")[1])+" pour qu’il confirme.":"Statut annulé");render(true);return}
   if(act==="pay-remind"){const gid=b.dataset.gid,from=b.dataset.from,k=gid+"|"+from;if(S.reminding)return;S.reminding=k;render();
     sb.functions.invoke("push",{body:{action:"relance",gid,from}}).then(({data})=>{S.reminding=null;
-      if(data&&data.sent>0){toast(`🔔 Relance envoyée à ${pname(from)}`);buzz(15)}
+      if(data&&data.sent>0){toast(`Relance envoyée à ${pname(from)}`);buzz(15)}
       else if(data&&data.limited){toast("Déjà relancé aujourd’hui")}
       else if(data&&data.paid){toast("C’est déjà indiqué comme payé")}
       else{S.remindShare=Object.assign({},S.remindShare,{[k]:1});toast(`${pname(from)} n’a pas activé les notifications : envoie-lui un message`)}render()})
       .catch(()=>{S.reminding=null;S.remindShare=Object.assign({},S.remindShare,{[k]:1});render()});return}
   if(act==="pay-remind-share"){const g=S.data.games[b.dataset.gid]||{};const v=+b.dataset.v;const mine=payOf(S.me.id)||{};const code=PAY_CUR[cur()]||"EUR";
     const how=mine.paypal?`\nPayPal (montant déjà rempli) : https://paypal.me/${mine.paypal}/${payAmt(v)}${code}`:mine.revolut?`\nRevolut : https://revolut.me/${mine.revolut}`:mine.phone?`\nLydia / Wero : ${mine.phone}`:"";
-    const txt=`Salut ${pname(b.dataset.from)} ! Petit rappel Kicker 🃏 : il me reste ${money(v)} à recevoir pour « ${g.title||"la soirée"} ».${how}\nTu peux aussi payer depuis l’appli : ${APP_URL}`;
+    const txt=`Salut ${pname(b.dataset.from)} ! Petit rappel Kicker : il me reste ${money(v)} à recevoir pour « ${g.title||"la soirée"} ».${how}\nTu peux aussi payer depuis l’appli : ${APP_URL}`;
     if(navigator.share){navigator.share({text:txt}).catch(()=>{})}else copy(txt);return}
   if(act==="pay-save"){const v=id=>(document.getElementById(id)||{}).value||"";
     let pp=v("pm-paypal").trim().replace(/^.*paypal\.me\//i,"").replace(/[\/\s@]/g,""),rv=v("pm-revolut").trim().replace(/^.*revolut\.me\//i,"").replace(/[\/\s@]/g,""),ph=v("pm-phone").trim();
@@ -2859,7 +2903,7 @@ app.addEventListener("click",e=>{const tb=e.target.closest("[data-act]");if(tb&&
   if(act==="fb-open"){S.showFb=true;S.showInbox=false;render(true);setTimeout(()=>{const t=document.getElementById("fb-text");if(t&&!/iPhone|iPad|Android/.test(navigator.userAgent))t.focus()},300);return}
   if(act==="fb-close"){S.showFb=false;render(true);return}
   if(act==="fb-kind"){S.fbKind=b.dataset.k;app.querySelectorAll(".fb-kind").forEach(x=>{const on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-checked",on)});const t=document.getElementById("fb-text");if(t)t.placeholder=S.fbKind==="bug"?"Qu’est-ce qui ne marche pas ? Sur quel écran ? Que faisais-tu juste avant ?":S.fbKind==="idee"?"Ton idée pour améliorer Kicker…":"Explique-nous ce qui ne va pas…";return}
-  if(act==="fb-send"){const t=document.getElementById("fb-text");const msg=((t&&t.value)||"").trim();if(msg.length<3){toast("Écris quelques mots pour qu’on comprenne 🙂");if(t)t.focus();return}
+  if(act==="fb-send"){const t=document.getElementById("fb-text");const msg=((t&&t.value)||"").trim();if(msg.length<3){toast("Écris quelques mots pour qu’on comprenne.");if(t)t.focus();return}
     S.fbBusy=true;b.disabled=true;b.textContent="Envoi…";
     sb.from("feedback").insert({kind:S.fbKind||"bug",message:msg.slice(0,2000),context:{tab:S.tab||null,group:S.groupId||null,game:S.gameId||null,live:S.liveId||null,url:location.pathname,ua:navigator.userAgent,screen:innerWidth+"x"+innerHeight,at:new Date().toISOString()}}).then(({error})=>{
       S.fbBusy=false;if(error){console.warn(error);toast("Envoi impossible. Vérifie ta connexion et réessaie.");render(true);return}
@@ -2888,7 +2932,7 @@ app.addEventListener("click",e=>{const tb=e.target.closest("[data-act]");if(tb&&
   if(act==="new-game"&&b.dataset.kind==="board"&&!b.dataset.rolled){rollIcon(b.querySelector(".dice-ic"));b.dataset.rolled="1";setTimeout(()=>{b.click();delete b.dataset.rolled},720);return}
   if(act==="new-game"){const id=uid();const kind=b.dataset.kind||"cash";const d=new Date();d.setDate(d.getDate()+((6-d.getDay()+7)%7||7));
     const seats={};groupPlayers().forEach(([p])=>seats[p]={rsvp:p===S.me.id?"yes":"invited"});
-    const sd=smartDefaults(kind);const G0=curGroup();const nh=G0&&G0.nextHost&&S.data.players[G0.nextHost.pid]?G0.nextHost.pid:null;
+    const sd=smartDefaults(kind);if(S.mode==="shared"&&!groupPlus(S.groupId)&&monthCount(S.groupId,String(sd.date||"").slice(0,7)||curYm())>=KP_LIM.gamesPerMonth){openPlus("games");return}const G0=curGroup();const nh=G0&&G0.nextHost&&S.data.players[G0.nextHost.pid]?G0.nextHost.pid:null;
     if(nh){sd.location="Chez "+pname(nh);updGroup(G=>{G.lastHost=nh;delete G.nextHost})}
     write("games",id,{title:sd.title,date:sd.date,time:sd.time,location:sd.location,type:sd.type,buyIn:sd.buyIn,gameName:sd.gameName,lowWins:sd.lowWins,rebuys:sd.rebuys,status:"planned",notes:"",seats,createdAt:Date.now(),groupId:S.groupId,createdBy:S.me.id,tz:(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||"Europe/Paris"}catch(e){return "Europe/Paris"}})()});
     S.tab="games";S.gameId=id;S.viewAnim="up";render(true);window.scrollTo(0,0);buzz(15);toast(sd.copied?"Partie préparée avec les réglages de la dernière fois ✓":"Partie créée : copie l’invitation pour prévenir le groupe");return}
@@ -2943,6 +2987,7 @@ app.addEventListener("click",e=>{const tb=e.target.closest("[data-act]");if(tb&&
   if(act==="hub-enter"){enterGroup(b.dataset.id);return}
   if(act==="hub-create"){const nm=(document.getElementById("hub-name").value||"").trim();const e=document.getElementById("hub-err");
     if(!nm){e.textContent="Donne un nom à ton groupe.";return}if(!S.me.id){e.textContent="Impossible de t’identifier. Recharge la page.";return}
+    if(!kpCanCreateGroup()){openPlus("groups");return}
     ensurePlayer(S.me.name||"Joueur");const id=uid();
     write("groups",id,{name:nm.slice(0,40),code:newCode(),currency:document.getElementById("hub-cur").value,createdBy:S.me.id,createdAt:Date.now(),members:{[S.me.id]:{joinedAt:Date.now()}}},true);
     enterGroup(id);S.tab="players";render(true);toast("Groupe créé ! Envoie le code à tes amis.");return}
@@ -2950,8 +2995,7 @@ app.addEventListener("click",e=>{const tb=e.target.closest("[data-act]");if(tb&&
     if(code.length!==6){e.textContent="Le code fait 6 caractères.";return}
     e.textContent="";b.disabled=true;b.textContent="Recherche…";
     sb.rpc("join_group",{p_code:code}).then(async({data:gid,error})=>{b.disabled=false;b.textContent="Rejoindre le groupe";
-      if(error&&/KICKER_PLUS_MEMBERS/.test(error.message||"")){e.textContent=`Ce groupe est complet (${KP_LIM.members} membres maximum en version gratuite). Son organisateur peut passer à Kicker+ pour accueillir plus de joueurs.`;return}
-      if(error){console.warn("join_group error:",error);e.textContent="Impossible de rejoindre le groupe : "+(error.message||error.code||"erreur inconnue");return}
+      if(error){console.warn("join_group error:",error);e.textContent=plusErrMsg(error)||"Impossible de rejoindre le groupe : "+(error.message||error.code||"erreur inconnue");return}
       if(!gid){e.textContent="Aucun groupe avec ce code. Vérifie auprès de l’organisateur.";return}
       await loadAll();const g=S.data.groups[gid];
       Object.entries(S.data.games).filter(([,x])=>x.groupId===gid&&x.status!=="done"&&!(x.seats||{})[S.me.id]).forEach(([xid,x])=>{const cc=clone(x);cc.seats=cc.seats||{};cc.seats[S.me.id]={rsvp:"invited"};write("games",xid,cc,true)});
@@ -2997,7 +3041,7 @@ app.addEventListener("change",e=>{const el=e.target;if(el.id==="ph-file"){const 
     const g=clone(S.data.games[S.gameId]);g.rebuys=on;write("games",S.gameId,g,true);clearTimeout(S.rbT);S.rbT=setTimeout(()=>render(true),260);return}
   if(el.dataset.g){const k=el.dataset.g;const v=k==="buyIn"?n(el.value):(k==="lowWins"||k==="rebuys")?el.checked:el.value;updGame(g=>{g[k]=v});return}
   if(el.dataset.out){const pid=el.dataset.out;updGame(g=>{g.seats[pid]=Object.assign({},g.seats[pid],{out:el.value===""?null:n(el.value)})});return}
-  if(el.dataset.pname){const nm=el.value.trim();if(!nm){render(true);return}write("players",el.dataset.pname,Object.assign({},S.data.players[el.dataset.pname],{name:nm}));return}
+  if(el.dataset.pname){const nm=el.value.trim().slice(0,24);if(!nm){render(true);return}write("players",el.dataset.pname,Object.assign({},S.data.players[el.dataset.pname],{name:nm}));return}
   if(el.dataset.meta){const G=curGroup();if(!G)return;write("groups",S.groupId,Object.assign({},G,{[el.dataset.meta]:el.value.trim()||G[el.dataset.meta]}));return}
   if(el.dataset.lv!=null){const i=+el.dataset.lv,k=+el.dataset.k;const v=Math.max(k===2?1:0,Math.round(n(el.value)));S.timer.levels[i][k]=v;
     if(i===S.timer.idx&&k===2&&!S.timer.running)S.timer.remaining=v*60;saveTimer();render(true);return}
@@ -3021,7 +3065,7 @@ async function loadPlan(){try{const {data,error}=await sb.rpc("kicker_plan");if(
 /* ---------- limites (contrôle côté app ; la base les applique aussi) ---------- */
 const kpMonth=d=>(d||new Date().toISOString().slice(0,10)).slice(0,7);
 function kpCreatedGroups(){return Object.values(S.data.groups).filter(g=>g.createdBy===S.me.id).length}
-function kpGamesInMonth(gid,ymd){const m=kpMonth(ymd);return Object.values(S.data.games).filter(g=>g.groupId===gid&&kpMonth(g.date)===m).length}
+function kpGamesInMonth(gid,ymd){return monthCount(gid,kpMonth(ymd))}
 function kpCanCreateGroup(){return S.mode!=="shared"||isPlus()||kpCreatedGroups()<KP_LIM.groups}
 function kpMemberCount(gid){const g=S.data.groups[gid];return g?Object.keys(g.members||{}).length:0}
 function kpGroupFull(gid){return S.mode==="shared"&&!!gid&&!groupPlus(gid)&&kpMemberCount(gid)>=KP_LIM.members}
@@ -3042,7 +3086,6 @@ function plusClick(act,b){
   if(act==="hub-mode"&&b.dataset.v==="create"&&!kpCanCreateGroup()){openPlus("groups");return true}
   if(act==="hub-create"&&!kpCanCreateGroup()){openPlus("groups");return true}
   if(act==="new-game"&&!kpCanCreateGame(kpNextSaturday())){openPlus("games");return true}
-  if(act==="pk-quick-go"){const t=kpToday();const has=Object.values(S.data.games).some(g=>g.groupId===S.groupId&&g.type!=="board"&&g.status!=="done"&&g.date===t);if(!has&&!kpCanCreateGame(t)){S.pkQuick=false;openPlus("games");return true}}
   if(act==="kp-open"){openPlus(b.dataset.r||"");return true}
   if(act==="kp-close"){S.plusSheet=null;render(true);return true}
   if(act==="kp-plan"){S.plusSheet.plan=b.dataset.p;render();return true}
@@ -3059,6 +3102,7 @@ async function kpCheckout(b){const ps=S.plusSheet;if(!ps||!ps.ok){const e=docume
   b.disabled=true;b.textContent="Ouverture du paiement…";
   try{const {data,error}=await sb.functions.invoke("billing",{body:{action:"checkout",plan:ps.plan,waiver:true}});
     if(data&&data.url){location.href=data.url;return}
+    if(data&&data.error==="soon"){b.disabled=false;b.textContent="Passer à Kicker+";const x=document.getElementById("kp-err");if(x)x.textContent="Kicker+ ouvre très bientôt. Les paiements ne sont pas encore activés.";return}
     if(data&&data.error==="already"){await loadPlan();S.plusSheet=null;toast("Tu es déjà membre Kicker+ ✦");render(true);return}
     throw error||new Error("billing")}
   catch(e){console.warn(e);b.disabled=false;b.textContent="Passer à Kicker+";const x=document.getElementById("kp-err");if(x)x.textContent="Le paiement n’a pas pu s’ouvrir. Réessaie dans un instant."}}
@@ -3092,7 +3136,7 @@ function viewPlus(){const ps=S.plusSheet;if(!ps)return"";const G=curGroup();cons
     <button class="kp-x" data-act="kp-close" aria-label="Fermer">×</button>
     ${kpCrest()}<h2 class="kp-title">Le salon privé de ta bande</h2>${why}
     <ul class="kp-perks">
-      ${perk("♠&#xFE0E;","Groupes, soirées et joueurs illimités",`Gratuit : ${KP_LIM.groups} groupes, ${KP_LIM.gamesPerMonth} soirées par mois et ${KP_LIM.members} membres par groupe. Tes amis en profitent dans tes groupes.`)}
+      ${perk("♠&#xFE0E;","Groupes, soirées et joueurs illimités",`Gratuit : ${KP_LIM.groups} groupes, ${KP_LIM.gamesPerMonth} soirées par mois et ${KP_LIM.members} membres par groupe (poker en ligne illimité). Tes amis en profitent dans tes groupes.`)}
       ${perk("◆","Statistiques avancées","Courbe de tes gains, ROI cash game et tournoi, classement détaillé.")}
       ${perk("♛","Un thème rien qu’à toi","Kicker en noir, or et bordeaux, réservé aux membres.")}
       ${perk("✦","Le badge Kicker+","Visible par tous les joueurs de tes groupes.")}
@@ -3103,6 +3147,7 @@ function viewPlus(){const ps=S.plusSheet;if(!ps)return"";const G=curGroup();cons
     </div>
     <div class="kp-check ${ps.ok?"on":""}"><button class="kp-box" data-act="kp-ok" role="checkbox" aria-checked="${!!ps.ok}" aria-labelledby="kp-ok-t">${ps.ok?"✓":""}</button><span id="kp-ok-t" data-act="kp-ok">Je demande que mon accès commence tout de suite et j’accepte les <button class="lg-link" data-act="legal" data-p="cgv">conditions de vente</button>. Si je me rétracte sous 14 jours, seule la période utilisée me sera facturée.</span></div>
     <div class="auth-err" id="kp-err" role="alert"></div>
+    ${ps.reason==="games"?`<p class="muted" style="font-size:13px;text-align:center;margin:10px 0 0">Les parties de poker en ligne restent illimitées. <button class="lg-link" data-act="plus-online">Jouer en ligne</button></p>`:""}
     <button class="btn primary kp-go" data-act="kp-buy">Passer à Kicker+</button>
     <p class="kp-fine">Prix TTC. Paiement sécurisé par Stripe. Résiliable à tout moment depuis l’app. Kicker ne gère toujours aucun argent entre joueurs.</p>
   </div></div>`}

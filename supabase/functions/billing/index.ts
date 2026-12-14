@@ -9,6 +9,14 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 const stripe = new Stripe(Deno.env.get("STRIPE_SECRET_KEY")!, { httpClient: Stripe.createFetchHttpClient() });
 const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 const APP_URL = (Deno.env.get("APP_URL") || "https://www.kicker-game.com").replace(/\/$/, "");
+// Sécurité : tant que la clé Stripe est une clé de test, le site public n'ouvre aucun paiement
+// (sinon n'importe qui pourrait obtenir Kicker+ avec une carte de test). Les aperçus Vercel restent testables.
+const LIVE_KEY = /^(sk|rk)_live_/.test(Deno.env.get("STRIPE_SECRET_KEY") || "");
+const PUBLIC_SITES = ["kicker-game.com", "www.kicker-game.com"];
+function salesClosed(req: Request): boolean {
+  if (LIVE_KEY) return false;
+  try { return PUBLIC_SITES.includes(new URL(req.headers.get("origin") || "").hostname); } catch { return false; }
+}
 const PRICES: Record<string, string | undefined> = {
   month: Deno.env.get("STRIPE_PRICE_MONTH"),
   year: Deno.env.get("STRIPE_PRICE_YEAR"),
@@ -81,11 +89,12 @@ Deno.serve(async (req) => {
     }
 
     if (body.action === "checkout") {
+      if (salesClosed(req)) return json({ error: "soon" });
       const price = PRICES[body.plan || ""];
       if (!price) return json({ error: "plan" }, 400);
       // Droit de rétractation : l'accès démarre tout de suite, l'utilisateur doit l'avoir accepté.
       if (body.waiver !== true) return json({ error: "waiver" }, 400);
-      if (sub && ["active", "trialing", "past_due"].includes(sub.status)) return json({ error: "already" }, 409);
+      if (sub && ["active", "trialing", "past_due"].includes(sub.status)) return json({ error: "already" });
 
       let customer = sub?.stripe_customer_id;
       if (!customer) {
