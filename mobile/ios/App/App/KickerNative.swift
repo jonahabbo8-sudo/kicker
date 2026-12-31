@@ -12,7 +12,9 @@ public class KickerNative: CAPPlugin, CAPBridgedPlugin, EKEventEditViewDelegate 
     public let pluginMethods: [CAPPluginMethod] = [
         CAPPluginMethod(name: "setNextGame", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "addToCalendar", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "takePendingGame", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "takePendingGame", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "getIcon", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "setIcon", returnType: CAPPluginReturnPromise)
     ]
 
     private let eventStore = EKEventStore()
@@ -91,6 +93,36 @@ public class KickerNative: CAPPlugin, CAPBridgedPlugin, EKEventEditViewDelegate 
         calendarCall = nil
         controller.dismiss(animated: true) {
             call?.resolve(["saved": action == .saved])
+        }
+    }
+
+    // MARK: - Icône de l'app
+
+    private static let plusIcon = "AppIconPlus"
+
+    @objc func getIcon(_ call: CAPPluginCall) {
+        DispatchQueue.main.async {
+            call.resolve(["plus": UIApplication.shared.alternateIconName == Self.plusIcon])
+        }
+    }
+
+    /// { plus: true } met l'icône noire et or, { plus: false } remet la bleue. iOS prévient le joueur.
+    @objc func setIcon(_ call: CAPPluginCall) {
+        let plus = call.getBool("plus") ?? false
+        DispatchQueue.main.async {
+            let app = UIApplication.shared
+            let name: String? = plus ? Self.plusIcon : nil
+            guard app.supportsAlternateIcons, app.alternateIconName != name else {
+                call.resolve(["plus": app.alternateIconName == Self.plusIcon])
+                return
+            }
+            app.setAlternateIconName(name) { error in
+                if let error {
+                    call.reject(error.localizedDescription)
+                } else {
+                    call.resolve(["plus": plus])
+                }
+            }
         }
     }
 
