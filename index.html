@@ -1491,11 +1491,17 @@ html.kplus .stats .stat,html.kplus .me-card .stats .stat{--chip-in:#141216;--chi
 html.kplus .stats .stat:nth-child(2){--chip-a:#1B1307}html.kplus .stats .stat:nth-child(3){--chip-a:#4A1220}
 .kp-card:not(.kp-upsell){margin-bottom:14px}
 @media (max-width:360px){.stats .stat b{font-size:12px!important}.stats .stat .eyebrow{font-size:7.5px!important}}
+.acc-del small{display:block;color:#7A8499;font-size:11.5px;margin-top:2px}html.kplus .acc-del small{color:#8F8778}
 .me-del{display:block;margin:10px auto -6px;background:none;border:0;color:rgba(255,255,255,.78);font:600 12.5px/1.3 inherit;font-family:inherit;text-decoration:underline;padding:10px 14px;min-height:40px;cursor:pointer}
 .acc-del{text-align:center;margin:14px 0 6px}.acc-del button{background:none;border:0;color:#C8102E;font:600 13px/1.4 inherit;font-family:inherit;text-decoration:underline;padding:10px 14px;min-height:44px;cursor:pointer}
 html.kplus .acc-del button{color:#F08C84}
 .acc-list{margin:12px 0 14px;padding-left:18px;font-size:13.5px;line-height:1.45}.acc-list li{margin:6px 0}
 .acc-lab{display:block;font-size:13.5px;margin-bottom:6px}#acc-word{width:100%;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+html.kplus .chipstack i:nth-child(1){--c:#201D22}html.kplus .chipstack i:nth-child(2){--c:#C99F55}html.kplus .chipstack i:nth-child(3){--c:#8E1F38}
+.kp-icon-row img{width:44px;height:44px;border-radius:11px;flex:none;box-shadow:0 4px 12px -4px rgba(0,0,0,.7)}
+.kp-icon-help{display:flex;justify-content:center;margin:10px 0 4px}.kp-icon-help img{width:84px;height:84px;border-radius:20px;box-shadow:0 10px 24px -10px rgba(0,0,0,.7)}
+html.kplus .ins-steps li,html.kplus .ins-steps li span{color:#EDE5D3!important}html.kplus .ins-steps li{border-color:rgba(226,194,133,.22)!important}html.kplus .ins-steps li::before{background:#8E1F38!important;color:#F0DBA6!important}
+html.kplus .sw,html.kplus .em{background:#1B191E!important;color:#EDE5D3!important;border-color:rgba(226,194,133,.28)!important}html.kplus .sw.on,html.kplus .em.on{border-color:#E2C285!important;box-shadow:0 0 0 2px rgba(226,194,133,.35)!important;color:#F0DBA6!important}html.kplus .perso-l{color:#CFC4AE!important}
 </style>
 </head>
 <body class="splashing">
@@ -2390,7 +2396,7 @@ async function onSignedIn(user){
   S.me={id:user.id,name:(user.user_metadata&&user.user_metadata.pseudo)||user.email.split("@")[0],avatarUrl:""};
   S.account={email:user.email};S.notif=(user.user_metadata&&user.user_metadata.notif)||{};S.firstLogin=!(user.user_metadata&&user.user_metadata.tour_done)&&!!user.created_at&&Date.parse(user.created_at)>=TOUR_SINCE;S.mode="loading-shared";S.auth="ok";render(true);
   try{await loadAll()}catch(e){console.warn(e);S.auth="error";render(true);return}
-  S.mode="shared";subscribeAll();ensurePlayer(S.me.name);render(true);autoJoin();loadPlan().then(kpReturn);pullPending();
+  S.mode="shared";subscribeAll();ensurePlayer(S.me.name);render(true);autoJoin();loadPlan().then(kpReturn).then(loadIcon);pullPending();
   if(S.pendingGame){const pg=S.pendingGame;S.pendingGame=null;openGameId(pg)}
   pushRefresh();
   fidAvailable().then(av=>{S.fidAvail=av;let asked=false;try{asked=!!localStorage.getItem("kicker-fid-asked3")}catch(e){}if(av&&!fidMine()){pkPrefetchReg();if(!asked)S.fidOffer=true}render(true)});
@@ -2594,8 +2600,9 @@ function viewDelLayer(){const g=S.delGame&&S.data.games[S.delGame];if(!g)return"
     <div class="inv-meta">${esc(longDate(g))}${g.location?" · "+esc(g.location):""}</div>
     <p class="muted" style="font-size:13.5px;margin:10px 0 0">La soirée et ses résultats seront supprimés pour tout le groupe. C’est définitif.</p>
     <div class="del-actions"><button class="btn" data-act="del-cancel">Annuler</button><button class="btn danger-solid" data-act="del-confirm">Supprimer</button></div></div></div>`}
+const APP_V="31/12 · 18 h 05";
 /* ---------- suppression du compte (par le joueur, depuis l'app) ---------- */
-function delAccLink(){return S.auth==="ok"&&S.mode==="shared"?`<div class="acc-del"><button data-act="acc-del"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg> Supprimer mon compte</button></div>`:""}
+function delAccLink(){return S.auth==="ok"&&S.mode==="shared"?`<div class="acc-del"><button data-act="acc-del"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg> Supprimer mon compte</button><small>Version ${APP_V}</small></div>`:""}
 function viewDelAcc(){if(!S.delAcc)return"";const plus=isPlus();
   const own=myGroups().filter(g=>g.createdBy===S.me.id);const shared=own.filter(g=>Object.keys(g.members||{}).length>1).length;const alone=own.length-shared;
   const li=["Ton e-mail, ton pseudo, ta photo et tes moyens de remboursement sont effacés."];
@@ -2648,7 +2655,7 @@ window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredIns
 window.addEventListener("appinstalled",()=>{deferredInstall=null;try{localStorage.setItem("kicker-installed","1")}catch(e){}toast("Kicker est installé sur ton téléphone ✓");render()});
 function installDismissed(){try{const t=+localStorage.getItem("kicker-install-later")||0;return localStorage.getItem("kicker-installed")==="1"||Date.now()-t<3*24*3600e3}catch(e){return false}}
 function installBar(){if(IS_STANDALONE||!IS_MOBILE||installDismissed())return"";
-  return `<div class="install-bar" role="region" aria-label="Installer Kicker"><img src="${plusThemeOn()?"/apple-touch-icon-plus.png":"/apple-touch-icon.png"}" alt=""><div class="ib-t"><b>Installe Kicker</b>En plein écran, comme une vraie app.</div><button class="ib-go" data-act="install">Installer</button><button class="ib-x" data-act="install-later" aria-label="Plus tard">×</button></div>`}
+  return `<div class="install-bar" role="region" aria-label="Installer Kicker"><img src="${plusThemeOn()?"/apple-touch-icon-plus.png?v=2":"/apple-touch-icon.png"}" alt=""><div class="ib-t"><b>Installe Kicker</b>En plein écran, comme une vraie app.</div><button class="ib-go" data-act="install">Installer</button><button class="ib-x" data-act="install-later" aria-label="Plus tard">×</button></div>`}
 function viewInstall(){const share=`<span class="ins-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1652D9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></span>`;
   const plus=`<span class="ins-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1652D9" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span>`;
   const steps=IS_IOS?`<li><span>Appuie sur ${share} <b>Partager</b> en bas de Safari (ou en haut à droite dans Chrome)</span></li><li><span>Fais défiler et choisis ${plus} <b>Sur l’écran d’accueil</b></span></li><li><span>Appuie sur <b>Ajouter</b> : l’icône Kicker apparaît sur ton écran</span></li>`
@@ -2819,9 +2826,9 @@ function render(force){
   document.querySelector("nav.tabs").hidden=needJoin;
   const liveG=S.liveId&&S.data.games[S.liveId];if(S.liveId&&(!liveG||liveG.status!=="live"))S.liveId=null;
   const layer=(S.fidOffer&&S.auth==="ok"?`<div class="inv-layer" role="dialog" aria-modal="true" aria-label="${fidLabel()}"><div class="inv-pop fid-pop"><div class="lock-ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 16V10a4 4 0 0 1 4-4h6M32 6h6a4 4 0 0 1 4 4v6M42 32v6a4 4 0 0 1-4 4h-6M16 42h-6a4 4 0 0 1-4-4v-6"/><path d="M17 18v3M31 18v3M24 19v8h-2M18 33c3.5 3 8.5 3 12 0"/></svg></div><div class="inv-title" style="text-align:center">Ouvrir Kicker avec ${fidLabel()} ?</div><p class="muted" style="text-align:center;font-size:13.5px;margin:6px 0 0">Plus besoin de mot de passe sur cet appareil : un regard suffit.</p><div class="del-actions"><button class="btn" data-act="fid-later">Plus tard</button><button class="btn primary" data-act="fid-yes">Activer</button></div></div></div>`:"")||viewCelebrate()||viewStopLayer()||viewDelAcc()||viewDelLayer()||(S.liveId?"":viewInviteLayer());if(layer||S.liveId)document.querySelector("nav.tabs").hidden=true;
-  const vkey=S.auth!=="ok"?"auth":S.pokerId?"poker:"+S.pokerId:S.liveId?"live:"+S.liveId:noGroup?"hub":S.tab+":"+(S.gameId||"")+(S.lib&&S.tab==="games"&&!S.gameId?":lib":"");const changed=vkey!==S.lastView;S.lastView=vkey;const lsig=(layer?"L":"")+(S.legal||"")+(S.showInstall?"I":"")+(S.paySheet?"P":"")+(S.pkQuick?"Q":"")+(S.plusSheet?"K":"")+(S.kpWelcome?"W":"")+(S.showFb?"F":"")+(S.showInbox?"B":"")+(S.confirm||"");const layerSame=lsig===S.lastLayer;S.lastLayer=lsig;
+  const vkey=S.auth!=="ok"?"auth":S.pokerId?"poker:"+S.pokerId:S.liveId?"live:"+S.liveId:noGroup?"hub":S.tab+":"+(S.gameId||"")+(S.lib&&S.tab==="games"&&!S.gameId?":lib":"");const changed=vkey!==S.lastView;S.lastView=vkey;const lsig=(layer?"L":"")+(S.legal||"")+(S.showInstall?"I":"")+(S.paySheet?"P":"")+(S.pkQuick?"Q":"")+(S.plusSheet?"K":"")+(S.kpWelcome?"W":"")+(S.iconHelp?"O":"")+(S.showFb?"F":"")+(S.showInbox?"B":"")+(S.confirm||"");const layerSame=lsig===S.lastLayer;S.lastLayer=lsig;
   if(!changed){app.classList.remove("view-in","view-up","view-left","view-right");app.classList.add("still")}else app.classList.remove("still");app.classList.toggle("layer-still",layerSame&&!changed);
-  const tmp=document.createElement("div");tmp.innerHTML=(S.auth!=="ok"?viewAuth():(S.pokerId&&!noGroup)?viewPoker():(S.liveId&&!noGroup)?viewLive():noGroup?viewHub()+legalLinks()+delAccLink():S.tab==="games"?(S.gameId?viewGame():viewGames()):S.tab==="board"?viewBoard():viewPlayers()+tourReplayHtml()+legalLinks())+layer+(S.legal?viewLegal():"")+(S.showInstall?viewInstall():"")+(S.paySheet&&S.auth==="ok"?viewPaySheet():"")+(S.pkQuick&&S.auth==="ok"?viewPkQuick():"")+(S.auth==="ok"?viewPlus()+kpWelcome():"");
+  const tmp=document.createElement("div");tmp.innerHTML=(S.auth!=="ok"?viewAuth():(S.pokerId&&!noGroup)?viewPoker():(S.liveId&&!noGroup)?viewLive():noGroup?viewHub()+legalLinks()+delAccLink():S.tab==="games"?(S.gameId?viewGame():viewGames()):S.tab==="board"?viewBoard():viewPlayers()+tourReplayHtml()+legalLinks()+delAccLink())+layer+(S.legal?viewLegal():"")+(S.showInstall?viewInstall():"")+(S.paySheet&&S.auth==="ok"?viewPaySheet():"")+(S.pkQuick&&S.auth==="ok"?viewPkQuick():"")+(S.auth==="ok"?viewPlus()+kpWelcome()+viewIconHelp():"");
   if(!S.liveId&&!S.showInstall){const ib=installBar();if(ib){const anchor=tmp.querySelector(".join-card")||tmp.querySelector(".hub-hero")||tmp.querySelector(".brand");if(anchor)anchor.insertAdjacentHTML(anchor.classList.contains("join-card")?"beforebegin":"afterend",ib);else tmp.insertAdjacentHTML("afterbegin",ib)}}
   if(!TR&&!S.tourTimer)setTimeout(tourMaybeAuto,60);schedDebtSync();applyTheme();syncWidget();
   if(changed||!window.morphdom||!app.firstChild){app.replaceChildren(...tmp.childNodes)}
@@ -2829,7 +2836,7 @@ function render(force){
       onBeforeElUpdated:(a,b)=>{if(a===document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return false;return !a.isEqualNode(b)},
       onBeforeNodeDiscarded:n=>!(n.classList&&(n.classList.contains("rip-wrap")||n.classList.contains("ripple")))})}
     catch(e){console.warn("morph",e);app.replaceChildren(...tmp.childNodes)}}
-  if(S.legal||S.showInstall||S.paySheet||S.plusSheet||S.kpWelcome)document.querySelector("nav.tabs").hidden=true;
+  if(S.legal||S.showInstall||S.paySheet||S.plusSheet||S.kpWelcome||S.iconHelp)document.querySelector("nav.tabs").hidden=true;
 
   document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===S.tab));
   window.scrollTo(0,y);
@@ -3189,6 +3196,9 @@ function plusClick(act,b){
   if(act==="kp-buy"){kpCheckout(b);return true}
   if(act==="kp-portal"){kpPortal(b);return true}
   if(act==="kp-theme"){try{localStorage.setItem("kicker-plus-theme",plusThemeOn()?"off":"on")}catch(e){}render(true);return true}
+  if(act==="kp-icon"){setAppIcon(!S.iconPlus);return true}
+  if(act==="kp-icon-help"){S.iconHelp=true;render(true);return true}
+  if(act==="kp-icon-close"){S.iconHelp=false;render(true);return true}
   if(act==="kp-welcome-ok"){S.kpWelcome=false;render(true);return true}
   if(act==="kp-who"){S.kpWho=b.dataset.pid;render();return true}
   if(act==="kp-span"){S.kpSpan=b.dataset.s;render();return true}
@@ -3215,9 +3225,9 @@ function plusThemeOn(){if(!isPlus())return false;try{return localStorage.getItem
 function plusTheme(){const on=plusThemeOn();document.documentElement.classList.toggle("kplus",on);const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=on?"#0B0B0D":"#0A2A78";
   /* logo Kicker+ (fond noir) : onglet, écran d'accueil et installation */
   const set=(sel,url)=>{const l=document.querySelector(sel);if(l&&l.getAttribute("href")!==url)l.setAttribute("href",url)};
-  set('link[rel="icon"]',on?"/favicon-plus-32.png?v=1":"/favicon-32.png?v=3");
-  set('link[rel="apple-touch-icon"]',on?"/apple-touch-icon-plus.png?v=1":"/apple-touch-icon.png?v=3");
-  set('link[rel="manifest"]',on?"/manifest-plus.json?v=1":"/manifest.json?v=3")}
+  set('link[rel="icon"]',on?"/favicon-plus-32.png?v=2":"/favicon-32.png?v=3");
+  set('link[rel="apple-touch-icon"]',on?"/apple-touch-icon-plus.png?v=2":"/apple-touch-icon.png?v=3");
+  set('link[rel="manifest"]',on?"/manifest-plus.json?v=2":"/manifest.json?v=3")}
 
 /* ---------- écran Kicker+ ---------- */
 function viewPlus(){const ps=S.plusSheet;if(!ps)return"";const G=curGroup();const owner=G&&G.createdBy===S.me.id;
@@ -3250,14 +3260,26 @@ function viewPlus(){const ps=S.plusSheet;if(!ps)return"";const G=curGroup();cons
 /* Jeton K+ dans les en-têtes : accès à Kicker+ depuis l’accueil et la page des groupes */
 function kpChip(){return !isNative()&&S.mode==="shared"&&S.plan&&!isPlus()?`<button class="kp-chip" data-act="kp-open" aria-label="Découvrir Kicker+"><span>K<i>+</i></span></button>`:""}
 function kpCrest(){return `<div class="kp-crest" aria-hidden="true"><span>K</span><i>+</i></div>`}
-function kpWelcome(){if(!S.kpWelcome)return"";return `<div class="inv-layer" role="dialog" aria-modal="true" aria-label="Bienvenue dans Kicker+"><div class="inv-sheet kp-sheet kp-welcome">${kpCrest()}<h2 class="kp-title">Bienvenue dans Kicker+</h2><p class="kp-lead">Ton thème noir, or et bordeaux est activé, ton badge est visible par tes amis et tes groupes n’ont plus de limite.</p><div class="kp-actions"><button class="btn primary" data-act="kp-welcome-ok" style="width:100%">C’est parti</button></div></div></div>`}
+function kpWelcome(){if(!S.kpWelcome)return"";return `<div class="inv-layer" role="dialog" aria-modal="true" aria-label="Bienvenue dans Kicker+"><div class="inv-sheet kp-sheet kp-welcome">${kpCrest()}<h2 class="kp-title">Bienvenue dans Kicker+</h2><p class="kp-lead">Ton thème noir, or et bordeaux est activé, ton badge est visible par tes amis et tes groupes n’ont plus de limite.</p><div class="kp-icon-help"><img src="/apple-touch-icon-plus.png?v=2" alt=""></div><div class="kp-actions">${isNative()?(S.iconPlus?"":`<button class="btn" data-act="kp-icon" style="width:100%;margin-bottom:8px">Mettre l’icône Kicker+</button>`):""}<button class="btn primary" data-act="kp-welcome-ok" style="width:100%">C’est parti</button></div></div></div>`}
 
+/* Icône Kicker+ sur l'écran d'accueil.
+   App iPhone : elle change d'un geste. App web : iOS fige l'icône à l'ajout, il faut donc la remettre une fois. */
+function setAppIcon(plus){natCall("setIcon",{plus}).then(x=>{S.iconPlus=!!(x&&x.plus);render(true)}).catch(e=>{console.warn("icône",e);toast("Impossible de changer l’icône.")})}
+function loadIcon(){if(isNative())natCall("getIcon").then(x=>{S.iconPlus=!!(x&&x.plus);if(S.iconPlus&&S.plan&&!isPlus())setAppIcon(false);else render()}).catch(()=>{})}
+function viewIconHelp(){if(!S.iconHelp)return"";
+  const steps=IS_IOS?["Sur l’écran d’accueil, garde le doigt sur l’icône Kicker, puis <b>Supprimer</b> l’app. Ton compte et tes soirées restent en ligne.","Dans <b>Safari</b>, ouvre <b>www.kicker-game.com</b> et connecte-toi. Attends le thème noir et or.","Touche <b>Partager</b>, puis <b>Sur l’écran d’accueil</b>, puis <b>Ajouter</b>."]
+    :["Supprime l’app Kicker de ton écran d’accueil. Ton compte et tes soirées restent en ligne.","Dans <b>Chrome</b>, ouvre <b>www.kicker-game.com</b> et connecte-toi. Attends le thème noir et or.","Menu <b>⋮</b>, puis <b>Installer l’application</b>."];
+  return `<div class="inv-layer legal-layer" role="dialog" aria-modal="true" aria-label="Icône Kicker+"><div class="inv-sheet"><div class="row between" style="margin-bottom:6px"><h2 style="margin:0">Icône Kicker+</h2><button class="btn small" data-act="kp-icon-close">Fermer</button></div>
+    <div class="kp-icon-help"><img src="/apple-touch-icon-plus.png?v=2" alt="Icône Kicker+ : jetons bordeaux, or et noir"></div>
+    <ol class="ins-steps">${steps.map(x=>`<li><span>${x}</span></li>`).join("")}</ol>
+    <button class="btn primary" data-act="kp-icon-close" style="width:100%">J’ai compris</button></div></div>`}
 /* Carte dans l'onglet Joueurs */
 function plusCard(){if(S.mode!=="shared"||(isNative()&&!isPlus()))return"";const p=kpPlan();
   if(!p.plus)return `<button class="card kp-card kp-upsell rise" data-act="kp-open"><div class="kp-card-crest">${kpCrest()}</div><div class="grow"><b>${KP_SALES?"Passe à Kicker+":"Kicker+ arrive bientôt"}</b><small>Soirées illimitées, stats avancées, thème exclusif et badge. Dès 2,08 € par mois.</small></div><span class="go" aria-hidden="true">›</span></button>`;
   const until=p.until?new Date(p.until).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"}):"";
   return `<div class="card kp-card rise"><div class="row" style="gap:12px">${kpCrest()}<div class="grow"><b>Membre Kicker+</b><small>${p.plan==="year"?"Formule annuelle":"Formule mensuelle"}${until?(p.cancel?` · se termine le ${until}`:` · renouvellement le ${until}`):""}${p.status==="past_due"?" · paiement à régulariser":""}</small></div></div>
     <div class="kp-row"><span>Thème Kicker+</span><button class="kp-switch ${plusThemeOn()?"on":""}" data-act="kp-theme" role="switch" aria-checked="${plusThemeOn()}" aria-label="Thème Kicker+"><i></i></button></div>
+    <div class="kp-row kp-icon-row"><span class="row" style="gap:10px"><img src="/apple-touch-icon-plus.png?v=2" alt="">Icône Kicker+</span>${isNative()?`<button class="kp-switch ${S.iconPlus?"on":""}" data-act="kp-icon" role="switch" aria-checked="${!!S.iconPlus}" aria-label="Icône Kicker+"><i></i></button>`:`<button class="btn small" data-act="kp-icon-help">Installer</button>`}</div>
     ${isNative()?"":`<button class="btn small" data-act="kp-portal" style="width:100%;margin-top:10px">Gérer mon abonnement</button>`}</div>`}
 
 /* ---------- statistiques avancées ---------- */
