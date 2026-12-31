@@ -1453,6 +1453,44 @@ html.kplus .hub-item .grp-ic,html.kplus .grp-ic{background:linear-gradient(160de
 html.kplus .table-wrap::before{background:linear-gradient(90deg,#6E1628,#9A2A40)!important;color:#F4E2B3!important}
 html.kplus .pill.live{background:#8E2236;color:#F7EBCB}
 html.kplus nav.tabs{background:linear-gradient(180deg,rgba(40,12,19,.94),rgba(17,17,20,.94))!important}
+/* ---------- Formes variées : chaque type d'élément a sa silhouette ----------
+   Boutons et rappels : gélules. Chiffres : jetons ronds. Nouvelle soirée : arches.
+   Hôte, ludothèque et Kicker+ : tickets à encoches. Grandes cartes : feuilles (deux coins très ronds). */
+.btn:not(.icon),.btn.primary,.chip-sug button,.seg button,.fid-toggle,.auth-tabs button,.lg-tabs button,.pk-home-go,.install-bar .ib-go,.seg,.auth-tabs{border-radius:999px!important;clip-path:none!important}
+.btn.icon{border-radius:50%!important;clip-path:none!important}
+.pr-item,.pay-opt,.pkq-opt,.install-bar{border-radius:999px!important;clip-path:none!important;padding-left:12px!important;padding-right:12px!important}
+.stats{align-items:start}
+.stats .stat{clip-path:none!important;border-radius:50%!important;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px 8px!important;max-width:124px;width:100%;margin:0 auto;border:0!important;position:relative;
+  background:radial-gradient(circle,var(--chip-in,#fff) 0 60%,transparent 60.5%),repeating-conic-gradient(var(--chip-a,#1652D9) 0 18deg,var(--chip-b,#fff) 18deg 36deg)!important;box-shadow:0 6px 14px -8px rgba(10,42,120,.55)!important}
+.stats .stat:nth-child(2){--chip-a:#C8102E}.stats .stat:nth-child(3){--chip-a:#127A4B}
+.stats .stat .eyebrow{font-size:8.5px!important;letter-spacing:.03em!important;line-height:1.15;max-width:66px}
+.stats .stat b{font-size:14px!important;margin-top:2px;white-space:nowrap}.stats .stat .muted,.stats .stat small{font-size:9.5px!important;line-height:1.1;max-width:62px;overflow:hidden;text-overflow:ellipsis}
+.me-card .stats{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.me-card .stats .stat{--chip-in:#3A1019;--chip-b:#F3E6C8;--chip-a:#A3203B}
+.me-card .stats .stat:nth-child(2){--chip-a:#1652D9}.me-card .stats .stat:nth-child(3){--chip-a:#178054}
+.qa{clip-path:none!important;border-radius:999px 999px 26px 26px!important;padding-top:26px!important}
+.qa::after{display:none}
+.host-card,.lib-card,.orga-cards>*,button.kp-upsell{clip-path:none!important;border-radius:16px!important;-webkit-mask:radial-gradient(circle 11px at 0 50%,transparent 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 50%,transparent 97%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 11px at 0 50%,transparent 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 50%,transparent 97%,#000) right/51% 100% no-repeat}
+button.kp-upsell{padding-left:24px!important;padding-right:22px!important;margin:16px 0!important}
+.pk-home{clip-path:none!important;border-radius:46px 10px 46px 10px!important}
+.me-card{border-radius:10px 52px 10px 52px!important}
+.hub-card.create{border-radius:60px 12px 60px 12px!important}.hub-card.rejoin{border-radius:12px 60px 12px 60px!important}
+.hub-card .ic{border-radius:50%!important}
+.card,.ticket,.notes{border-radius:22px 6px 22px 6px!important}
+.me-card.card{border-radius:10px 52px 10px 52px!important}button.kp-upsell.card{border-radius:16px!important}
+.list{border-radius:4px 20px 20px 4px!important}
+.inv-sheet{border-radius:30px 30px 0 0!important}.inv-pop,.kp-sheet{border-radius:30px!important}
+nav.tabs{border-radius:999px!important}nav.tabs button{border-radius:999px!important}
+input,select,.pm-in{border-radius:999px!important;padding-left:16px}textarea,.fb-text{border-radius:18px!important}input[type=checkbox],input[type=radio],input[type=range]{padding-left:0}.pm-in input{border-radius:0!important;padding-left:0}
+.kp-crest,.kp-card .kp-crest,.kp-card-crest .kp-crest,.kp-teaser-cta .kp-crest{border-radius:50%!important}
+.kp-perks .kp-ic{border-radius:50%!important}
+.kp-plan:first-child{border-radius:30px 10px 30px 10px!important}.kp-plan:last-child{border-radius:10px 30px 10px 30px!important}
+.kp-chip{position:relative;flex:none;width:42px;height:42px;border-radius:50%;border:2px dashed #E9CF94;background:radial-gradient(circle at 35% 25%,#3A1019,#0B0B0D 75%);color:#F1D79E;font:italic 900 17px/1 "Montserrat",sans-serif;display:grid;place-items:center;padding:0;cursor:pointer;box-shadow:0 0 0 2px #0B0B0D,0 4px 12px -4px rgba(0,0,0,.6)}
+.kp-chip i{font-style:normal;font-size:12px;vertical-align:5px;margin-left:1px}.kp-chip:focus-visible{outline:2px solid #fff;outline-offset:3px}
+html.kplus .stats .stat,html.kplus .me-card .stats .stat{--chip-in:#141216;--chip-a:#7A1B30;--chip-b:#E2C285;background:radial-gradient(circle,var(--chip-in) 0 60%,transparent 60.5%),repeating-conic-gradient(var(--chip-a) 0 18deg,var(--chip-b) 18deg 36deg)!important}
+html.kplus .stats .stat:nth-child(2){--chip-a:#1B1307}html.kplus .stats .stat:nth-child(3){--chip-a:#4A1220}
+.kp-card:not(.kp-upsell){margin-bottom:14px}
+@media (max-width:360px){.stats .stat b{font-size:12px!important}.stats .stat .eyebrow{font-size:7.5px!important}}
 </style>
 </head>
 <body class="splashing">
@@ -2106,7 +2144,7 @@ function tableHero(next){S.seatSel=null;
 function viewGames(){
   if(S.lib&&S.mode!=="loading"&&S.mode!=="loading-shared")return viewLibrary();
   const m=meta();const {up,past}=gamesSorted();const next=up[0];
-  let h=`<div class="brand rise"><div class="mark">${logo("")}<div style="min-width:0"><div class="name" role="heading" aria-level="1">KICKER</div><button class="grp grp-switch ellipsis" data-act="switch-group" aria-label="Changer de groupe">${groupEmblem(curGroup())?`<span class="grp-em" aria-hidden="true">${emIc(groupEmblem(curGroup()))}</span> `:""}${esc(m.name)} <span aria-hidden="true">▾</span></button></div></div><div class="row" style="gap:10px">${fbBtn()}${bell()}</div></div>${banner()}`;
+  let h=`<div class="brand rise"><div class="mark">${logo("")}<div style="min-width:0"><div class="name" role="heading" aria-level="1">KICKER</div><button class="grp grp-switch ellipsis" data-act="switch-group" aria-label="Changer de groupe">${groupEmblem(curGroup())?`<span class="grp-em" aria-hidden="true">${emIc(groupEmblem(curGroup()))}</span> `:""}${esc(m.name)} <span aria-hidden="true">▾</span></button></div></div><div class="row" style="gap:8px">${kpChip()}${fbBtn()}${bell()}</div></div>${banner()}`;
   if(S.mode==="loading"||S.mode==="loading-shared")return h+`<div class="empty">Ouverture du salon…</div>`;
   const eve=eveReminderHtml()+pushNudgeHtml();if(eve)h+=`<div class="pay-rem rise">${eve}</div>`;
   h+=payRemindersHtml();
@@ -2116,6 +2154,7 @@ function viewGames(){
   if(S.canWrite)h+=`<div class="quick two rise d2">
     <button class="qa p" data-act="new-game" data-kind="cash"><span class="ic" data-s="♠"><i>♠&#xFE0E;</i></span><b>Soirée poker</b><small>Cash game ou tournoi</small></button>
     <button class="qa j" data-act="new-game" data-kind="board"><span class="ic dice-ic">${miniDice()}</span><b>Soirée jeux</b><small>Catan, Skyjo, Uno…</small></button></div>${quotaLine()}`;
+  if(!isPlus()&&S.plan)h+=plusCard();
   if(up.length>1){h+=`<section class="block"><div class="sec-title"><h2>À venir</h2></div><div class="list">${up.slice(1).map(gameRow).join("")}</div></section>`}
   h+=`<section class="block"><div class="sec-title"><h2>Historique</h2></div>${past.length?`<div class="list">${(S.showAllPast?past:past.slice(0,4)).map(gameRow).join("")}</div>${past.length>4&&!S.showAllPast?`<button class="btn small" data-act="all-past" style="align-self:flex-start">Voir les ${past.length} soirées</button>`:""}`:`<div class="card empty">Les soirées terminées apparaîtront ici avec leurs résultats.</div>`}</section>`;
   return h;
@@ -2635,6 +2674,7 @@ function viewHub(){
   h+=`<div class="hub-actions rise d2">
     <button class="hub-card create" data-act="hub-mode" data-v="create"><span class="hub-suit" aria-hidden="true">♠&#xFE0E;</span><span class="ic">♠&#xFE0E;</span><span class="txt"><b>Créer un groupe</b><small>Donne-lui un nom et invite tes amis avec un code à 6 caractères.</small></span><span class="go" aria-hidden="true">›</span></button>
     <button class="hub-card rejoin" data-act="hub-mode" data-v="join"><span class="hub-suit" aria-hidden="true">♥&#xFE0E;</span><span class="ic">♥&#xFE0E;</span><span class="txt"><b>Rejoindre un groupe</b><small>Un ami t’a envoyé un code ? Tape-le pour entrer à sa table.</small></span><span class="go" aria-hidden="true">›</span></button></div>`;
+  if(!isPlus()&&S.plan)h+=plusCard();
   h+=`<section class="block hub-groups rise d3"><div class="sec-title"><h2>Mes groupes</h2>${mine.length?`<span class="hub-count">${mine.length}</span>`:""}</div>${mine.length?`<div class="list">${mine.map(g=>{const nb=Object.keys(g.members||{}).length;const ng=Object.values(S.data.games).filter(x=>x.groupId===g.id&&x.status!=="done").length;
     return `<button class="item hub-item" data-act="hub-enter" data-id="${g.id}"><span class="grp-ic">${esc(initial(g.name))}</span><div class="grow" style="min-width:0"><div class="ellipsis" style="font-weight:700">${esc(g.name)}</div><div class="muted" style="font-size:12.5px">${nb} membre${nb>1?"s":""} · ${ng} soirée${ng>1?"s":""} à venir</div></div><span class="go" aria-hidden="true">›</span></button>`}).join("")}</div>`:`<div class="card hub-empty"><div class="hub-empty-cards" aria-hidden="true"><i>♣&#xFE0E;</i><i>♦&#xFE0E;</i></div><b>Aucun groupe pour l’instant</b><span>Crée le tien ou rejoins celui d’un ami pour commencer.</span></div>`}</section>`;
   return h;
@@ -3153,6 +3193,8 @@ function viewPlus(){const ps=S.plusSheet;if(!ps)return"";const G=curGroup();cons
     ${KP_SALES?`<button class="btn primary kp-go" data-act="kp-buy">Passer à Kicker+</button>`:`<button class="btn primary kp-go" disabled>Kicker+ ouvre très bientôt</button>`}
     <p class="kp-fine">Prix TTC. Paiement sécurisé par Stripe. Résiliable à tout moment depuis l’app. Kicker ne gère toujours aucun argent entre joueurs.</p>
   </div></div>`}
+/* Jeton K+ dans les en-têtes : accès à Kicker+ depuis l’accueil et la page des groupes */
+function kpChip(){return S.mode==="shared"&&S.plan&&!isPlus()?`<button class="kp-chip" data-act="kp-open" aria-label="Découvrir Kicker+"><span>K<i>+</i></span></button>`:""}
 function kpCrest(){return `<div class="kp-crest" aria-hidden="true"><span>K</span><i>+</i></div>`}
 function kpWelcome(){if(!S.kpWelcome)return"";return `<div class="inv-layer" role="dialog" aria-modal="true" aria-label="Bienvenue dans Kicker+"><div class="inv-sheet kp-sheet kp-welcome">${kpCrest()}<h2 class="kp-title">Bienvenue dans Kicker+</h2><p class="kp-lead">Ton thème noir, or et bordeaux est activé, ton badge est visible par tes amis et tes groupes n’ont plus de limite.</p><div class="kp-actions"><button class="btn primary" data-act="kp-welcome-ok" style="width:100%">C’est parti</button></div></div></div>`}
 
