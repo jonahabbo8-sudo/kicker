@@ -32,6 +32,8 @@ async function save(s: Stripe.Subscription) {
     cancel_at_period_end: s.cancel_at_period_end,
     updated_at: new Date().toISOString(),
   }, { onConflict: "user_id" });
+  // 23503 : le joueur a supprimé son compte entre-temps, il n'y a plus rien à mettre à jour.
+  if (error?.code === "23503") { console.warn("compte supprimé", s.id); return; }
   if (error) throw error;
 }
 
@@ -70,3 +72,4 @@ Deno.serve(async (req) => {
   }
   return new Response(JSON.stringify({ received: true }), { headers: { "Content-Type": "application/json" } });
 });
+

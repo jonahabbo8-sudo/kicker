@@ -10,5 +10,5 @@ App iPhone de Kicker (Capacitor), avec le widget « Prochaine soirée » et l'aj
 Il faut Node 24 ou plus : `npm install`, puis `npm run sync`.
 
 ## Reste à faire avant l'App Store
-Suppression du compte dans l'app, achat Kicker+ par Apple, notifications iPhone, fiche et captures.
+Achat Kicker+ par Apple, notifications iPhone, fiche et captures.
 Tant que l'achat Apple n'est pas branché, l'app iPhone ne propose pas Kicker+ à la vente.
