@@ -1543,7 +1543,7 @@ async function copy(text){try{await navigator.clipboard.writeText(text);toast("C
   S.copyFallback=text;render(true);}}
 
 /* ---------- stockage : Supabase ---------- */
-const APP_URL=/\.vercel\.app$/.test(location.hostname)||location.hostname==="kicker-game.com"||location.protocol==="file:"?"https://www.kicker-game.com":location.origin;
+const APP_URL=/\.vercel\.app$/.test(location.hostname)||location.hostname==="kicker-game.com"||location.protocol==="file:"||location.protocol==="capacitor:"?"https://www.kicker-game.com":location.origin;
 const SB_URL="https://qswhsawqhesobdyqcnvq.supabase.co";
 const SB_KEY="sb_publishable_PELSbEu3ZWpMG_VZ5GdCiw_KE2KhzPv";
 const sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,experimental:{passkey:true}}});
@@ -1992,6 +1992,25 @@ function bringSection(g,gid){const B=g.bring||{};const items=Object.entries(B).s
   const sug=BRING_SUG.filter(x=>!used.has(x.toLowerCase())).slice(0,6);
   if(sug.length)h+=`<div class="chip-sug">${sug.map(x=>`<button data-act="bring-sug" data-gid="${gid}" data-l="${esc(x)}">+ ${esc(x)}</button>`).join("")}</div>`;
   return h+`</section>`}
+/* ---------- App iPhone (dossier mobile/) : widget « Prochaine soirée », agenda natif, ouverture depuis le widget ----------
+   Sur le site, rien de tout ça ne s'exécute : isNative() renvoie faux. */
+function isNative(){const c=window.Capacitor;return !!(c&&c.isNativePlatform&&c.isNativePlatform())}
+function natCall(method,opts){return window.Capacitor.nativePromise("KickerNative",method,opts||{})}
+function gameStart(g){return new Date((g.date||"")+"T"+(g.time||"20:00")+":00").getTime()}
+function nextGameAll(){const mine=new Set(myGroups().map(g=>g.id));const min=Date.now()-4*3600e3;
+  return Object.entries(S.data.games).filter(([,g])=>mine.has(g.groupId)&&g.status!=="done"&&g.date&&gameStart(g)>min).sort((a,b)=>gameStart(a[1])-gameStart(b[1]))[0]||null}
+let widgetSig="";
+function syncWidget(){if(!isNative())return;let game=null;
+  if(S.auth==="ok"){if(S.mode!=="shared")return;const n=nextGameAll();
+    if(n){const [id,g]=n;game={id,title:g.title||"Soirée",kind:kindLabel(g),group:(S.data.groups[g.groupId]||{}).name||"",location:g.location||"",start:gameStart(g),yes:rsvpCounts(g).yes,rsvp:(seatsOf(g)[S.me.id]||{}).rsvp||"",plus:isPlus()}}}
+  else if(S.auth==="checking"||S.auth==="locked"||!S.auth)return;
+  const sig=JSON.stringify(game);if(sig===widgetSig)return;widgetSig=sig;natCall("setNextGame",{game}).catch(e=>{widgetSig="";console.warn("widget",e)})}
+let pendingGame="";
+function openPending(){if(!pendingGame||S.auth!=="ok"||S.mode!=="shared")return;const id=pendingGame,g=S.data.games[id];pendingGame="";if(!g||!myGroups().some(x=>x.id===g.groupId))return;
+  S.groupId=g.groupId;S.hubForced=false;try{localStorage.setItem("tapisvert-group",g.groupId)}catch(e){}
+  S.pokerId=null;S.liveId=null;S.lib=false;S.tab="games";S.gameId=id;render(true);window.scrollTo(0,0)}
+function pullPending(){if(isNative())natCall("takePendingGame").then(r=>{if(r&&r.id){pendingGame=r.id;openPending()}}).catch(()=>{})}
+window.addEventListener("kickerOpenGame",pullPending);
 /* 3. Rappel : agenda (.ics avec alerte la veille et 2 h avant) + bandeau la veille */
 function icsFor(g,gid){const pad=n=>String(n).padStart(2,"0");const d=new Date((g.date||"")+"T"+(g.time||"20:00")+":00");if(isNaN(d))return null;
   const f=x=>x.getUTCFullYear()+pad(x.getUTCMonth()+1)+pad(x.getUTCDate())+"T"+pad(x.getUTCHours())+pad(x.getUTCMinutes())+"00Z";const end=new Date(d.getTime()+4*3600e3);
@@ -2138,7 +2157,7 @@ function tableHero(next){S.seatSel=null;
     <div class="table-meta"><div class="chips"><span class="chip"><i style="background:var(--gold)"></i><b id="cnt-yes" style="font-weight:inherit">${c.yes}</b>&nbsp;à table</span><span class="chip"><i style="background:var(--muted)"></i><b id="cnt-maybe" style="font-weight:inherit">${c.maybe}</b>&nbsp;peut-être</span></div>
     <div class="chips">${next.location?`<span class="chip">${esc(next.location)}</span>`:""}${next.type!=="board"?`<span class="chip num">${money(n(next.buyIn))}</span>`:""}</div></div>
     ${S.me.id&&S.data.players[S.me.id]&&next.status!=="live"?`<div class="my-rsvp"><span class="eyebrow" style="color:var(--gold-2)">Tu viens ?</span><div class="seg">${[["yes","Oui"],["maybe","Peut-être"],["no","Non"]].map(([v,l])=>`<button data-act="rsvp-home" data-id="${next.id}" data-v="${v}" class="${seats[S.me.id]?.rsvp===v?"on":""}">${l}</button>`).join("")}</div></div>`:""}
-    <div style="position:relative;margin-top:14px;display:flex;justify-content:center">${next.status==="planned"&&next.date&&next.date<=today()&&canDelete(next)?`<button class="btn primary" data-act="start-home" data-id="${next.id}">♠&#xFE0E; Lancer la partie</button><button class="btn small" data-act="open-game" data-id="${next.id}" style="margin-left:8px">Détails</button>`:`<button class="btn primary" data-act="${next.status==="live"&&!next.stoppedAt?"open-live":"open-game"}" data-id="${next.id}">${next.status==="live"?(next.stoppedAt?"Ouvrir la caisse":"Rejoindre la table"):"Voir la soirée"}</button>`}</div></div>`;
+    <div style="position:relative;margin-top:14px;display:flex;justify-content:center">${next.status==="planned"&&next.date&&next.date<=today()&&canDelete(next)?`<button class="btn primary" data-act="start-home" data-id="${next.id}">♠&#xFE0E; Lancer la partie</button><button class="btn small" data-act="open-game" data-id="${next.id}" style="margin-left:8px">Détails</button>`:`<button class="btn primary" data-act="${next.status==="live"&&!next.stoppedAt?"open-live":"open-game"}" data-id="${next.id}">${next.status==="live"?(next.stoppedAt?"Ouvrir la caisse":"Rejoindre la table"):"Voir la soirée"}</button>${next.status==="planned"&&next.date?`<button class="btn small" data-act="ics" data-gid="${next.id}" style="margin-left:8px">${ic("calendarPlus")} Agenda</button>`:""}`}</div></div>`;
   return h;
 }
 function viewGames(){
@@ -2290,7 +2309,7 @@ function fidSet(v){try{if(v)localStorage.setItem(FID_KEY,JSON.stringify(v));else
 function fidMine(){const f=fidGet();return f&&S.me&&f.user===S.me.id?f:null}
 const b64u=buf=>{const a=new Uint8Array(buf);let s="";for(let i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")};
 const unb64u=s=>Uint8Array.from(atob(String(s).replace(/-/g,"+").replace(/_/g,"/")+"==".slice(0,(4-String(s).length%4)%4)),c=>c.charCodeAt(0));
-async function fidAvailable(){try{return !!(window.PublicKeyCredential&&await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable())}catch(e){return false}}
+async function fidAvailable(){if(isNative())return false;try{return !!(window.PublicKeyCredential&&await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable())}catch(e){return false}}
 function fidLabel(){return /iPhone|iPad|iPod/.test(navigator.userAgent)?"Face ID":/Macintosh/.test(navigator.userAgent)?"Touch ID":"empreinte / visage"}
 function pkReqOpts(o){if(PublicKeyCredential.parseRequestOptionsFromJSON)return PublicKeyCredential.parseRequestOptionsFromJSON(o);
   const r=Object.assign({},o,{challenge:unb64u(o.challenge).buffer});if(o.allowCredentials&&o.allowCredentials.length)r.allowCredentials=o.allowCredentials.map(c=>Object.assign({},c,{id:unb64u(c.id).buffer,type:c.type||"public-key"}));else delete r.allowCredentials;return r}
@@ -2366,7 +2385,7 @@ async function onSignedIn(user){
   S.me={id:user.id,name:(user.user_metadata&&user.user_metadata.pseudo)||user.email.split("@")[0],avatarUrl:""};
   S.account={email:user.email};S.notif=(user.user_metadata&&user.user_metadata.notif)||{};S.firstLogin=!(user.user_metadata&&user.user_metadata.tour_done)&&!!user.created_at&&Date.parse(user.created_at)>=TOUR_SINCE;S.mode="loading-shared";S.auth="ok";render(true);
   try{await loadAll()}catch(e){console.warn(e);S.auth="error";render(true);return}
-  S.mode="shared";subscribeAll();ensurePlayer(S.me.name);render(true);autoJoin();loadPlan().then(kpReturn);
+  S.mode="shared";subscribeAll();ensurePlayer(S.me.name);render(true);autoJoin();loadPlan().then(kpReturn);pullPending();
   if(S.pendingGame){const pg=S.pendingGame;S.pendingGame=null;openGameId(pg)}
   pushRefresh();
   fidAvailable().then(av=>{S.fidAvail=av;let asked=false;try{asked=!!localStorage.getItem("kicker-fid-asked3")}catch(e){}if(av&&!fidMine()){pkPrefetchReg();if(!asked)S.fidOffer=true}render(true)});
@@ -2774,7 +2793,7 @@ function render(force){
   if(!changed){app.classList.remove("view-in","view-up","view-left","view-right");app.classList.add("still")}else app.classList.remove("still");app.classList.toggle("layer-still",layerSame&&!changed);
   const tmp=document.createElement("div");tmp.innerHTML=(S.auth!=="ok"?viewAuth():(S.pokerId&&!noGroup)?viewPoker():(S.liveId&&!noGroup)?viewLive():noGroup?viewHub()+legalLinks():S.tab==="games"?(S.gameId?viewGame():viewGames()):S.tab==="board"?viewBoard():viewPlayers()+tourReplayHtml()+legalLinks())+layer+(S.legal?viewLegal():"")+(S.showInstall?viewInstall():"")+(S.paySheet&&S.auth==="ok"?viewPaySheet():"")+(S.pkQuick&&S.auth==="ok"?viewPkQuick():"")+(S.auth==="ok"?viewPlus()+kpWelcome():"");
   if(!S.liveId&&!S.showInstall){const ib=installBar();if(ib){const anchor=tmp.querySelector(".join-card")||tmp.querySelector(".hub-hero")||tmp.querySelector(".brand");if(anchor)anchor.insertAdjacentHTML(anchor.classList.contains("join-card")?"beforebegin":"afterend",ib);else tmp.insertAdjacentHTML("afterbegin",ib)}}
-  if(!TR&&!S.tourTimer)setTimeout(tourMaybeAuto,60);schedDebtSync();applyTheme();
+  if(!TR&&!S.tourTimer)setTimeout(tourMaybeAuto,60);schedDebtSync();applyTheme();syncWidget();
   if(changed||!window.morphdom||!app.firstChild){app.replaceChildren(...tmp.childNodes)}
   else{try{morphdom(app,tmp,{childrenOnly:true,
       onBeforeElUpdated:(a,b)=>{if(a===document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return false;return !a.isEqualNode(b)},
@@ -2891,6 +2910,8 @@ app.addEventListener("click",e=>{const tb=e.target.closest("[data-act]");if(tb&&
   if(act==="bring-claim"){updG(b.dataset.gid,g=>{const x=(g.bring||{})[b.dataset.id];if(x&&!x.by)x.by=S.me.id});buzz(12);return}
   if(act==="bring-unclaim"){updG(b.dataset.gid,g=>{const x=(g.bring||{})[b.dataset.id];if(x&&x.by===S.me.id)x.by=null});return}
   if(act==="bring-del"){updG(b.dataset.gid,g=>{if(g.bring)delete g.bring[b.dataset.id]});return}
+  if(act==="ics"&&isNative()){const g=S.data.games[b.dataset.gid];const t=g?gameStart(g):NaN;if(isNaN(t)){toast("Fixe d’abord une date");return}
+    natCall("addToCalendar",{title:(g.title||"Soirée")+" · Kicker",start:t,hours:4,location:g.location||"",notes:"Organisé avec Kicker : "+APP_URL}).then(x=>{if(x&&x.saved)toast("Ajoutée à ton agenda ✓")}).catch(e=>{console.warn("agenda",e);toast("Impossible d’ouvrir l’agenda.")});return}
   if(act==="ics"){const g=S.data.games[b.dataset.gid];const ics=g&&icsFor(g,b.dataset.gid);if(!ics){toast("Fixe d’abord une date");return}
     const name=(g.title||"soiree").normalize("NFD").replace(/[^\w]+/g,"-").toLowerCase()+".ics";
     try{const f=new File([ics],name,{type:"text/calendar"});if(navigator.canShare&&navigator.canShare({files:[f]})&&IS_IOS){navigator.share({files:[f],title:g.title||"Soirée"}).catch(()=>{});return}}catch(e){}
@@ -3114,7 +3135,7 @@ function kpGroupFull(gid){return KP_SALES&&S.mode==="shared"&&!!gid&&!groupPlus(
 function kpCanCreateGame(ymd){const gid=S.groupId;return !KP_SALES||S.mode!=="shared"||!gid||groupPlus(gid)||kpGamesInMonth(gid,ymd)<KP_LIM.gamesPerMonth}
 function kpNextSaturday(){const d=new Date();d.setDate(d.getDate()+((6-d.getDay()+7)%7||7));return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function kpToday(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
-function openPlus(reason){S.plusSheet={reason:reason||"",plan:(S.plusSheet&&S.plusSheet.plan)||"year",ok:false};render(true)}
+function openPlus(reason){if(isNative()){toast("Limite de la version gratuite atteinte");return}S.plusSheet={reason:reason||"",plan:(S.plusSheet&&S.plusSheet.plan)||"year",ok:false};render(true)}
 /* Refus envoyé par la base (limite atteinte) : on annule la création locale et on montre Kicker+ */
 function plusDenied(e,path){const msg=String(e&&(e.message||e.details)||"");
   if(/KICKER_PLUS_(GROUPS|GAMES)/.test(msg)){const [coll,id]=path.split("/");delete S.data[coll][id];if(coll==="groups"&&S.groupId===id){S.groupId=null;try{localStorage.removeItem("tapisvert-group")}catch(_){}}
@@ -3194,17 +3215,17 @@ function viewPlus(){const ps=S.plusSheet;if(!ps)return"";const G=curGroup();cons
     <p class="kp-fine">Prix TTC. Paiement sécurisé par Stripe. Résiliable à tout moment depuis l’app. Kicker ne gère toujours aucun argent entre joueurs.</p>
   </div></div>`}
 /* Jeton K+ dans les en-têtes : accès à Kicker+ depuis l’accueil et la page des groupes */
-function kpChip(){return S.mode==="shared"&&S.plan&&!isPlus()?`<button class="kp-chip" data-act="kp-open" aria-label="Découvrir Kicker+"><span>K<i>+</i></span></button>`:""}
+function kpChip(){return !isNative()&&S.mode==="shared"&&S.plan&&!isPlus()?`<button class="kp-chip" data-act="kp-open" aria-label="Découvrir Kicker+"><span>K<i>+</i></span></button>`:""}
 function kpCrest(){return `<div class="kp-crest" aria-hidden="true"><span>K</span><i>+</i></div>`}
 function kpWelcome(){if(!S.kpWelcome)return"";return `<div class="inv-layer" role="dialog" aria-modal="true" aria-label="Bienvenue dans Kicker+"><div class="inv-sheet kp-sheet kp-welcome">${kpCrest()}<h2 class="kp-title">Bienvenue dans Kicker+</h2><p class="kp-lead">Ton thème noir, or et bordeaux est activé, ton badge est visible par tes amis et tes groupes n’ont plus de limite.</p><div class="kp-actions"><button class="btn primary" data-act="kp-welcome-ok" style="width:100%">C’est parti</button></div></div></div>`}
 
 /* Carte dans l'onglet Joueurs */
-function plusCard(){if(S.mode!=="shared")return"";const p=kpPlan();
+function plusCard(){if(S.mode!=="shared"||(isNative()&&!isPlus()))return"";const p=kpPlan();
   if(!p.plus)return `<button class="card kp-card kp-upsell rise" data-act="kp-open"><div class="kp-card-crest">${kpCrest()}</div><div class="grow"><b>${KP_SALES?"Passe à Kicker+":"Kicker+ arrive bientôt"}</b><small>Soirées illimitées, stats avancées, thème exclusif et badge. Dès 2,08 € par mois.</small></div><span class="go" aria-hidden="true">›</span></button>`;
   const until=p.until?new Date(p.until).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"}):"";
   return `<div class="card kp-card rise"><div class="row" style="gap:12px">${kpCrest()}<div class="grow"><b>Membre Kicker+</b><small>${p.plan==="year"?"Formule annuelle":"Formule mensuelle"}${until?(p.cancel?` · se termine le ${until}`:` · renouvellement le ${until}`):""}${p.status==="past_due"?" · paiement à régulariser":""}</small></div></div>
     <div class="kp-row"><span>Thème Kicker+</span><button class="kp-switch ${plusThemeOn()?"on":""}" data-act="kp-theme" role="switch" aria-checked="${plusThemeOn()}" aria-label="Thème Kicker+"><i></i></button></div>
-    <button class="btn small" data-act="kp-portal" style="width:100%;margin-top:10px">Gérer mon abonnement</button></div>`}
+    ${isNative()?"":`<button class="btn small" data-act="kp-portal" style="width:100%;margin-top:10px">Gérer mon abonnement</button>`}</div>`}
 
 /* ---------- statistiques avancées ---------- */
 function kpSeries(span){const cut=span==="3m"?90:span==="12m"?365:0;const lim=cut?new Date(Date.now()-cut*864e5).toISOString().slice(0,10):"";

@@ -1,0 +1,7 @@
+{
+  "appId": "com.kickergame.app",
+  "appName": "Kicker",
+  "webDir": "www",
+  "backgroundColor": "#0A2A78",
+  "ios": { "contentInset": "never" }
+}
