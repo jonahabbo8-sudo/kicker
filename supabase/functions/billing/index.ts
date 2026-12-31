@@ -13,7 +13,10 @@ const APP_URL = (Deno.env.get("APP_URL") || "https://www.kicker-game.com").repla
 // (sinon n'importe qui pourrait obtenir Kicker+ avec une carte de test). Les aperçus Vercel restent testables.
 const LIVE_KEY = /^(sk|rk)_live_/.test(Deno.env.get("STRIPE_SECRET_KEY") || "");
 const PUBLIC_SITES = ["kicker-game.com", "www.kicker-game.com"];
+// Ouverture des ventes : passer à true (et KP_SALES dans index.html).
+const SALES_OPEN = false;
 function salesClosed(req: Request): boolean {
+  if (!SALES_OPEN) return true;
   if (LIVE_KEY) return false;
   try { return PUBLIC_SITES.includes(new URL(req.headers.get("origin") || "").hostname); } catch { return false; }
 }
