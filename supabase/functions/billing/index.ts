@@ -14,7 +14,7 @@ const APP_URL = (Deno.env.get("APP_URL") || "https://www.kicker-game.com").repla
 const LIVE_KEY = /^(sk|rk)_live_/.test(Deno.env.get("STRIPE_SECRET_KEY") || "");
 const PUBLIC_SITES = ["kicker-game.com", "www.kicker-game.com"];
 // Ouverture des ventes : passer à true (et KP_SALES dans index.html).
-const SALES_OPEN = false;
+const SALES_OPEN = true;
 function salesClosed(req: Request): boolean {
   if (!SALES_OPEN) return true;
   if (LIVE_KEY) return false;
