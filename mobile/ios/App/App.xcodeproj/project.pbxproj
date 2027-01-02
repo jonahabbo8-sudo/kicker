@@ -24,6 +24,7 @@
 		4B1C4E520000000000000015 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4B1C4E520000000000000004 /* Assets.xcassets */; };
 		4B1C4E520000000000000017 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 4B1C4E520000000000000009 /* PrivacyInfo.xcprivacy */; };
 		4B1C4E520000000000000016 /* KickerWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 4B1C4E520000000000000008 /* KickerWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		4B1C4E520000000000000042 /* KickerStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B1C4E520000000000000041 /* KickerStore.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -71,6 +72,7 @@
 		4B1C4E520000000000000007 /* App.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = App.entitlements; sourceTree = "<group>"; };
 		4B1C4E520000000000000009 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		4B1C4E520000000000000008 /* KickerWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = KickerWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		4B1C4E520000000000000041 /* KickerStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KickerStore.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -116,6 +118,7 @@
 			children = (
 				9575E846302683BC004C1ED7 /* CapacitorView.swift */,
 				4B1C4E520000000000000001 /* KickerNative.swift */,
+				4B1C4E520000000000000041 /* KickerStore.swift */,
 				4B1C4E520000000000000007 /* App.entitlements */,
 				4B1C4E520000000000000009 /* PrivacyInfo.xcprivacy */,
 				9575E844302683A6004C1ED7 /* App.swift */,
@@ -266,6 +269,7 @@
 			files = (
 				9575E845302683A8004C1ED7 /* App.swift in Sources */,
 				4B1C4E520000000000000011 /* KickerNative.swift in Sources */,
+				4B1C4E520000000000000042 /* KickerStore.swift in Sources */,
 				4B1C4E520000000000000012 /* NextGame.swift in Sources */,
 				504EC3081FED79650016851F /* AppDelegate.swift in Sources */,
 				9575E847302683C1004C1ED7 /* CapacitorView.swift in Sources */,
