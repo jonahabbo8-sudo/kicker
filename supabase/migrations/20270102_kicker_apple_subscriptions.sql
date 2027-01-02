@@ -1,0 +1,3 @@
+-- Abonnements Kicker+ de l'App Store. Déjà appliquée en base le 02/01/2027 (migration « kicker_apple_subscriptions ») :
+-- table apple_subscriptions (lecture par son propriétaire), is_plus et kicker_plan qui tiennent compte d'Apple et de Stripe,
+-- fonction kicker_apple_save réservée au serveur. Le SQL complet est dans l'historique des migrations Supabase.

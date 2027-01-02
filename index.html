@@ -1498,6 +1498,7 @@ html.kplus .acc-del button{color:#F08C84}
 .acc-list{margin:12px 0 14px;padding-left:18px;font-size:13.5px;line-height:1.45}.acc-list li{margin:6px 0}
 .acc-lab{display:block;font-size:13.5px;margin-bottom:6px}#acc-word{width:100%;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
 html.kplus .chipstack i:nth-child(1){--c:#201D22}html.kplus .chipstack i:nth-child(2){--c:#C99F55}html.kplus .chipstack i:nth-child(3){--c:#8E1F38}
+.kp-sheet .btn[data-act="kp-restore"]{background:transparent!important;color:#E2C285!important;border:1px solid rgba(226,194,133,.35)!important}.kp-sheet .kp-fine .lg-link{color:#E2C285!important}
 .kp-icon-row img{width:44px;height:44px;border-radius:11px;flex:none;box-shadow:0 4px 12px -4px rgba(0,0,0,.7)}
 .kp-icon-help{display:flex;justify-content:center;margin:10px 0 4px}.kp-icon-help img{width:84px;height:84px;border-radius:20px;box-shadow:0 10px 24px -10px rgba(0,0,0,.7)}
 html.kplus .ins-steps li,html.kplus .ins-steps li span{color:#EDE5D3!important}html.kplus .ins-steps li{border-color:rgba(226,194,133,.22)!important}html.kplus .ins-steps li::before{background:#8E1F38!important;color:#F0DBA6!important}
@@ -2396,7 +2397,7 @@ async function onSignedIn(user){
   S.me={id:user.id,name:(user.user_metadata&&user.user_metadata.pseudo)||user.email.split("@")[0],avatarUrl:""};
   S.account={email:user.email};S.notif=(user.user_metadata&&user.user_metadata.notif)||{};S.firstLogin=!(user.user_metadata&&user.user_metadata.tour_done)&&!!user.created_at&&Date.parse(user.created_at)>=TOUR_SINCE;S.mode="loading-shared";S.auth="ok";render(true);
   try{await loadAll()}catch(e){console.warn(e);S.auth="error";render(true);return}
-  S.mode="shared";subscribeAll();ensurePlayer(S.me.name);render(true);autoJoin();loadPlan().then(kpReturn).then(loadIcon);pullPending();
+  S.mode="shared";subscribeAll();ensurePlayer(S.me.name);render(true);autoJoin();loadPlan().then(kpReturn).then(loadIcon).then(syncStore);pullPending();
   if(S.pendingGame){const pg=S.pendingGame;S.pendingGame=null;openGameId(pg)}
   pushRefresh();
   fidAvailable().then(av=>{S.fidAvail=av;let asked=false;try{asked=!!localStorage.getItem("kicker-fid-asked3")}catch(e){}if(av&&!fidMine()){pkPrefetchReg();if(!asked)S.fidOffer=true}render(true)});
@@ -2600,7 +2601,7 @@ function viewDelLayer(){const g=S.delGame&&S.data.games[S.delGame];if(!g)return"
     <div class="inv-meta">${esc(longDate(g))}${g.location?" · "+esc(g.location):""}</div>
     <p class="muted" style="font-size:13.5px;margin:10px 0 0">La soirée et ses résultats seront supprimés pour tout le groupe. C’est définitif.</p>
     <div class="del-actions"><button class="btn" data-act="del-cancel">Annuler</button><button class="btn danger-solid" data-act="del-confirm">Supprimer</button></div></div></div>`}
-const APP_V="31/12 · 18 h 05";
+const APP_V="02/01 · 17 h 50";
 /* ---------- suppression du compte (par le joueur, depuis l'app) ---------- */
 function delAccLink(){return S.auth==="ok"&&S.mode==="shared"?`<div class="acc-del"><button data-act="acc-del"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg> Supprimer mon compte</button><small>Version ${APP_V}</small></div>`:""}
 function viewDelAcc(){if(!S.delAcc)return"";const plus=isPlus();
@@ -2609,7 +2610,7 @@ function viewDelAcc(){if(!S.delAcc)return"";const plus=isPlus();
   if(shared)li.push(`${shared>1?`Tes ${shared} groupes partagés sont confiés`:"Ton groupe partagé est confié"} à un autre membre.`);
   if(alone)li.push(`${alone>1?`Tes ${alone} groupes où tu es seul sont supprimés`:"Ton groupe où tu es seul est supprimé"}, avec ${alone>1?"leurs":"ses"} soirées.`);
   li.push("Dans les soirées déjà jouées avec d’autres, tu deviens « Ancien joueur » : leurs comptes restent justes.");
-  if(plus)li.push("Ton abonnement Kicker+ s’arrête tout de suite, sans nouveau prélèvement.");
+  if(plus)li.push(kpPlan().source==="apple"?"<b>Ton abonnement est géré par Apple et continue d’être débité :</b> arrête-le d’abord dans Réglages, ton nom, Abonnements.":"Ton abonnement Kicker+ s’arrête tout de suite, sans nouveau prélèvement.");
   return `<div class="inv-layer" role="dialog" aria-modal="true" aria-label="Supprimer mon compte"><div class="inv-pop del-pop">
     <span class="inv-badge del-badge">Définitif</span><div class="inv-title">Supprimer mon compte</div>
     <ul class="acc-list">${li.map(x=>`<li>${x}</li>`).join("")}</ul>
@@ -2666,7 +2667,7 @@ function viewInstall(){const share=`<span class="ins-ic"><svg viewBox="0 0 24 24
     <button class="btn primary" data-act="install-close" style="width:100%">J’ai compris</button></div></div>`}
 const LEGAL_PAGES=[["mentions","Mentions légales","mentions-legales"],["privacy","Confidentialité","confidentialite"],["cgu","CGU","cgu"],["cgv","CGV","cgv"],["cookies","Cookies","cookies"],["refund","Remboursement","remboursement"]];
 const LEGAL_TITLES={mentions:"Mentions légales",privacy:"Politique de confidentialité",cgu:"Conditions générales d’utilisation",cookies:"Politique de cookies",refund:"Politique de remboursement",cgv:"Conditions générales de vente Kicker+"};
-LEGAL.cgv="<h3>1. Vendeur</h3><p>Kicker+ est vendu par <b>LIONEL ABBO PRODUCTIONS</b>, société par actions simplifiée au capital de 1 000 €, immatriculée au RCS de Nanterre sous le numéro 852 352 558.<br>Siège social : 52 rue des Peupliers, 92100 Boulogne-Billancourt.<br>N° de TVA intracommunautaire : FR43852352558.<br>E-mail : <a href=\"mailto:contact@kicker-game.com\">contact@kicker-game.com</a><br>Directeur de la publication : Lionel Abbo, président.</p><h3>2. Offre</h3><p>Kicker+ est un abonnement qui donne accès, tant qu’il est actif : aux groupes, soirées et membres illimités dans les groupes que tu organises (la version gratuite est limitée à 2 groupes créés, 4 soirées par mois et par groupe, et 7 membres par groupe) ; aux statistiques avancées ; au thème Kicker+ ; au badge Kicker+, visible par les membres de tes groupes.</p><h3>3. Qui peut s’abonner</h3><p>L’abonnement est réservé aux personnes majeures, ou aux mineurs d’au moins 15 ans avec l’accord de leurs parents.</p><h3>4. Prix</h3><p>2,99 € par mois ou 24,99 € par an, TVA française de 20 % incluse. Le prix affiché au moment du paiement est celui qui s’applique pour la période payée. En cas de changement de prix, tu es prévenu au moins 30 jours avant ton prochain renouvellement et tu peux résilier avant.</p><h3>5. Paiement, facture et renouvellement</h3><p>Le paiement se fait par carte bancaire et est traité par Stripe ; Kicker ne voit ni ne conserve tes données bancaires. Une facture t’est envoyée par e-mail à chaque paiement. L’abonnement se renouvelle automatiquement à la fin de chaque période, au même prix, jusqu’à ce que tu le résilies. Si un paiement échoue, l’accès peut être suspendu jusqu’à régularisation.</p><h3>6. Résiliation</h3><p>Tu peux résilier à tout moment dans l’onglet Joueurs, « Gérer mon abonnement ». L’accès reste actif jusqu’à la fin de la période déjà payée, puis ton compte repasse en version gratuite. Tes groupes, soirées et résultats sont conservés.</p><h3>7. Droit de rétractation</h3><p>Tu disposes de 14 jours après la souscription pour te rétracter, sans justification, en écrivant à <a href=\"mailto:contact@kicker-game.com\">contact@kicker-game.com</a>. Comme tu demandes au moment du paiement que l’accès commence tout de suite, la part correspondant à la période déjà utilisée reste due ; le reste t’est remboursé sous 14 jours sur le moyen de paiement utilisé.</p><h3>8. Disponibilité</h3><p>Nous faisons de notre mieux pour que Kicker+ soit disponible en permanence. En cas d’interruption prolongée de notre fait, écris-nous : nous trouverons une compensation, par exemple une prolongation de ton abonnement.</p><h3>9. Réclamations et médiation</h3><p>Pour toute réclamation, écris d’abord à <a href=\"mailto:contact@kicker-game.com\">contact@kicker-game.com</a>. Si le désaccord persiste, tu peux recourir gratuitement à notre médiateur de la consommation : <b>CM2C</b> (Centre de la Médiation de la Consommation de Conciliateurs de Justice), 49 rue de Ponthieu, 75008 Paris, <a href=\"https://www.cm2c.net\" target=\"_blank\" rel=\"noopener\">www.cm2c.net</a>.</p><h3>10. Droit applicable</h3><p>Ces conditions sont soumises au droit français, sans te priver des protections dont tu bénéficies dans ton pays de résidence.</p>";
+LEGAL.cgv="<h3>1. Vendeur</h3><p>Kicker+ est vendu par <b>LIONEL ABBO PRODUCTIONS</b>, société par actions simplifiée au capital de 1 000 €, immatriculée au RCS de Nanterre sous le numéro 852 352 558.<br>Siège social : 52 rue des Peupliers, 92100 Boulogne-Billancourt.<br>N° de TVA intracommunautaire : FR43852352558.<br>E-mail : <a href=\"mailto:contact@kicker-game.com\">contact@kicker-game.com</a><br>Directeur de la publication : Lionel Abbo, président.</p><h3>2. Offre</h3><p>Kicker+ est un abonnement qui donne accès, tant qu’il est actif : aux groupes, soirées et membres illimités dans les groupes que tu organises (la version gratuite est limitée à 2 groupes créés, 4 soirées par mois et par groupe, et 7 membres par groupe) ; aux statistiques avancées ; au thème Kicker+ ; au badge Kicker+, visible par les membres de tes groupes.</p><h3>3. Qui peut s’abonner</h3><p>L’abonnement est réservé aux personnes majeures, ou aux mineurs d’au moins 15 ans avec l’accord de leurs parents.</p><h3>4. Prix</h3><p>2,99 € par mois ou 24,99 € par an, TVA française de 20 % incluse. Le prix affiché au moment du paiement est celui qui s’applique pour la période payée. En cas de changement de prix, tu es prévenu au moins 30 jours avant ton prochain renouvellement et tu peux résilier avant.</p><h3>5. Paiement, facture et renouvellement</h3><p>Le paiement se fait par carte bancaire et est traité par Stripe ; Kicker ne voit ni ne conserve tes données bancaires. Une facture t’est envoyée par e-mail à chaque paiement. L’abonnement se renouvelle automatiquement à la fin de chaque période, au même prix, jusqu’à ce que tu le résilies. Si un paiement échoue, l’accès peut être suspendu jusqu’à régularisation.</p><h3>6. Résiliation</h3><p>Tu peux résilier à tout moment dans l’onglet Joueurs, « Gérer mon abonnement ». L’accès reste actif jusqu’à la fin de la période déjà payée, puis ton compte repasse en version gratuite. Tes groupes, soirées et résultats sont conservés.</p><h3>7. Droit de rétractation</h3><p>Tu disposes de 14 jours après la souscription pour te rétracter, sans justification, en écrivant à <a href=\"mailto:contact@kicker-game.com\">contact@kicker-game.com</a>. Comme tu demandes au moment du paiement que l’accès commence tout de suite, la part correspondant à la période déjà utilisée reste due ; le reste t’est remboursé sous 14 jours sur le moyen de paiement utilisé.</p><h3>7 bis. Abonnement pris dans l’app iPhone</h3><p>Si tu t’abonnes dans l’app iPhone, le prix affiché est celui de l’App Store. Le paiement, la facture, le renouvellement et les remboursements sont alors gérés par Apple, selon ses propres conditions. Tu résilies dans Réglages, ton nom, Abonnements, et tu demandes un remboursement sur reportaproblem.apple.com. Supprimer ton compte Kicker n’arrête pas un abonnement Apple.</p><h3>8. Disponibilité</h3><p>Nous faisons de notre mieux pour que Kicker+ soit disponible en permanence. En cas d’interruption prolongée de notre fait, écris-nous : nous trouverons une compensation, par exemple une prolongation de ton abonnement.</p><h3>9. Réclamations et médiation</h3><p>Pour toute réclamation, écris d’abord à <a href=\"mailto:contact@kicker-game.com\">contact@kicker-game.com</a>. Si le désaccord persiste, tu peux recourir gratuitement à notre médiateur de la consommation : <b>CM2C</b> (Centre de la Médiation de la Consommation de Conciliateurs de Justice), 49 rue de Ponthieu, 75008 Paris, <a href=\"https://www.cm2c.net\" target=\"_blank\" rel=\"noopener\">www.cm2c.net</a>.</p><h3>10. Droit applicable</h3><p>Ces conditions sont soumises au droit français, sans te priver des protections dont tu bénéficies dans ton pays de résidence.</p>";
 function legalLinks(){return `<nav class="legal-links" aria-label="Informations légales">${LEGAL_PAGES.map(([k,l])=>`<button data-act="legal" data-p="${k}">${l}</button>`).join("")}</nav>`}
 function viewLegal(){const k=LEGAL_TITLES[S.legal]?S.legal:"mentions";return `<div class="inv-layer legal-layer" role="dialog" aria-modal="true" aria-labelledby="legal-title"><div class="inv-sheet legal-sheet"><div class="legal-head"><h2 id="legal-title">${LEGAL_TITLES[k]}</h2><button class="btn small" data-act="legal-close">Fermer</button></div><nav class="lg-tabs" aria-label="Pages légales">${LEGAL_PAGES.map(([p,l])=>`<button class="${k===p?"on":""}" data-act="legal" data-p="${p}" ${k===p?'aria-current="page"':""}>${l}</button>`).join("")}</nav><div class="legal-body"><p class="lg-date">Dernière mise à jour : ${LEGAL.date}</p>${LEGAL[k]}</div></div></div>`}
 function viewFbLayer(){const k=S.fbKind||"bug";const kinds=[["bug","bug Bug"],["reclamation","hand Réclamation"],["idee","bulb Idée"]];
@@ -3175,7 +3176,7 @@ function kpGroupFull(gid){return KP_SALES&&S.mode==="shared"&&!!gid&&!groupPlus(
 function kpCanCreateGame(ymd){const gid=S.groupId;return !KP_SALES||S.mode!=="shared"||!gid||groupPlus(gid)||kpGamesInMonth(gid,ymd)<KP_LIM.gamesPerMonth}
 function kpNextSaturday(){const d=new Date();d.setDate(d.getDate()+((6-d.getDay()+7)%7||7));return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function kpToday(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
-function openPlus(reason){if(isNative()){toast("Limite de la version gratuite atteinte");return}S.plusSheet={reason:reason||"",plan:(S.plusSheet&&S.plusSheet.plan)||"year",ok:false};render(true)}
+function openPlus(reason){if(isNative())loadStore();S.plusSheet={reason:reason||"",plan:(S.plusSheet&&S.plusSheet.plan)||"year",ok:false};render(true)}
 /* Refus envoyé par la base (limite atteinte) : on annule la création locale et on montre Kicker+ */
 function plusDenied(e,path){const msg=String(e&&(e.message||e.details)||"");
   if(/KICKER_PLUS_(GROUPS|GAMES)/.test(msg)){const [coll,id]=path.split("/");delete S.data[coll][id];if(coll==="groups"&&S.groupId===id){S.groupId=null;try{localStorage.removeItem("tapisvert-group")}catch(_){}}
@@ -3194,6 +3195,8 @@ function plusClick(act,b){
   if(act==="kp-plan"){S.plusSheet.plan=b.dataset.p;render();return true}
   if(act==="kp-ok"){S.plusSheet.ok=!S.plusSheet.ok;render();return true}
   if(act==="kp-buy"){kpCheckout(b);return true}
+  if(act==="kp-restore"){storeRestore(b);return true}
+  if(act==="kp-store-retry"){loadStore();render();return true}
   if(act==="kp-portal"){kpPortal(b);return true}
   if(act==="kp-theme"){try{localStorage.setItem("kicker-plus-theme",plusThemeOn()?"off":"on")}catch(e){}render(true);return true}
   if(act==="kp-icon"){setAppIcon(!S.iconPlus);return true}
@@ -3204,7 +3207,42 @@ function plusClick(act,b){
   if(act==="kp-span"){S.kpSpan=b.dataset.s;render();return true}
   if(act==="kp-sort"){S.kpSort=b.dataset.s;render();return true}
   return false}
-async function kpCheckout(b){const ps=S.plusSheet;if(!ps||!ps.ok){const e=document.getElementById("kp-err");if(e)e.textContent="Coche la case pour continuer.";return}
+/* ---------- achat par l'App Store (app iPhone seulement) ---------- */
+function storeErr(t){const e=document.getElementById("kp-err");if(e)e.textContent=t;else if(t)toast(t)}
+async function loadStore(){if(S.store)return;S.storeErr=false;
+  try{const x=await natCall("storeProducts");const o={};(x.products||[]).forEach(q=>o[q.plan]=q);if(!o.month&&!o.year)throw new Error("aucun produit");S.store=o}catch(e){console.warn("App Store",e);S.storeErr=true}
+  if(S.plusSheet){if(S.store&&!S.store[S.plusSheet.plan])S.plusSheet.plan=S.store.year?"year":"month";render()}}
+function storePlans(ps){const o=S.store;
+  if(!o)return S.storeErr?`<div class="kp-why">L’App Store ne répond pas. <button class="lg-link" data-act="kp-store-retry">Réessayer</button></div>`:`<div class="kp-why">Chargement des prix…</div>`;
+  const card=(k,t,u,s)=>o[k]?`<button class="kp-plan ${ps.plan===k?"on":""}" role="radio" aria-checked="${ps.plan===k}" data-act="kp-plan" data-p="${k}"><b>${t}</b><span class="kp-price">${esc(o[k].price)}<small>/${u}</small></span><small>${s}</small></button>`:"";
+  return `<div class="kp-plans" role="radiogroup" aria-label="Formule">${card("year","Annuel","an",o.year?`soit ${esc(o.year.perMonth)} par mois`:"")}${card("month","Mensuel","mois","sans engagement")}</div>`}
+/* Envoie au serveur les achats signés par Apple ; il les vérifie avant d'activer Kicker+. */
+async function sendStore(list){if(!list||!list.length)return"none";
+  const {data,error}=await sb.functions.invoke("apple",{body:{transactions:list}});if(error||!data||!data.results)throw error||new Error("apple");
+  const q=data.results;if(q.includes("error"))throw new Error("apple");
+  if(q.includes("ok")){if(!q.includes("other_account"))await natCall("storeFinish").catch(()=>{});await loadPlan();return isPlus()?"ok":"expired"}
+  return q.includes("other_account")?"other":"none"}
+let storeSig="",storeBusy=false;
+async function syncStore(){if(!isNative()||S.auth!=="ok"||S.mode!=="shared"||storeBusy)return;
+  try{const x=await natCall("storeTransactions");const l=x.transactions||[];const sig=S.me.id+l.map(t=>t.slice(-24)).join();if(!l.length||sig===storeSig)return;
+    const was=isPlus();const res=await sendStore(l);storeSig=sig;if(res==="ok"&&!was){S.plusSheet=null;S.kpWelcome=true;render(true)}}catch(e){console.warn("App Store",e)}}
+window.addEventListener("kickerStore",()=>{storeSig="";syncStore()});
+async function storeBuy(b){const q=S.store&&S.store[S.plusSheet.plan];if(!q)return;storeErr("");storeBusy=true;b.disabled=true;b.textContent="Ouverture de l’App Store…";
+  let paid=false;
+  try{const x=await natCall("storePurchase",{id:q.id,account:S.me.id});
+    if(x.state==="purchased"){paid=true;b.textContent="Activation…";const res=await sendStore([x.transaction]);
+      if(res==="ok"){storeBusy=false;S.plusSheet=null;S.kpWelcome=true;render(true);buzz(30);return}
+      storeErr(res==="other"?"Cet abonnement Apple est déjà relié à un autre compte Kicker.":"Achat reçu, mais pas encore activé. Touche « Restaurer mes achats ».")}
+    else if(x.state==="pending")storeErr("Achat en attente de validation. Kicker+ s’activera dès qu’il sera accepté.");
+    else if(x.state==="unavailable")storeErr("Cette formule n’est pas disponible pour le moment.")}
+  catch(e){console.warn(e);storeErr(paid?"Achat reçu, mais l’activation n’a pas abouti. Touche « Restaurer mes achats », tu ne seras pas débité deux fois.":"L’achat n’a pas pu se faire. Réessaie dans un instant.")}
+  storeBusy=false;const g=document.querySelector(".kp-go");if(g){g.disabled=false;g.textContent="Passer à Kicker+"}}
+async function storeRestore(b){storeErr("");b.disabled=true;
+  try{const x=await natCall("storeRestore");const res=await sendStore(x.transactions||[]);
+    if(res==="ok"){S.plusSheet=null;S.kpWelcome=true;render(true);return}
+    storeErr(res==="other"?"Cet abonnement Apple est déjà relié à un autre compte Kicker.":"Aucun abonnement en cours sur ce compte Apple.")}
+  catch(e){console.warn(e);storeErr("La restauration n’a pas abouti. Réessaie dans un instant.")}b.disabled=false}
+async function kpCheckout(b){if(isNative())return storeBuy(b);const ps=S.plusSheet;if(!ps||!ps.ok){const e=document.getElementById("kp-err");if(e)e.textContent="Coche la case pour continuer.";return}
   b.disabled=true;b.textContent="Ouverture du paiement…";
   try{const {data,error}=await sb.functions.invoke("billing",{body:{action:"checkout",plan:ps.plan,waiver:true}});
     if(data&&data.url){location.href=data.url;return}
@@ -3212,7 +3250,7 @@ async function kpCheckout(b){const ps=S.plusSheet;if(!ps||!ps.ok){const e=docume
     if(data&&data.error==="already"){await loadPlan();S.plusSheet=null;toast("Tu es déjà membre Kicker+ ✦");render(true);return}
     throw error||new Error("billing")}
   catch(e){console.warn(e);b.disabled=false;b.textContent="Passer à Kicker+";const x=document.getElementById("kp-err");if(x)x.textContent="Le paiement n’a pas pu s’ouvrir. Réessaie dans un instant."}}
-async function kpPortal(b){b.disabled=true;try{const {data}=await sb.functions.invoke("billing",{body:{action:"portal"}});if(data&&data.url){location.href=data.url;return}}catch(e){console.warn(e)}b.disabled=false;toast("Impossible d’ouvrir la gestion de l’abonnement.")}
+async function kpPortal(b){if(isNative()){try{await natCall("storeManage");storeSig="";setTimeout(()=>{loadPlan();syncStore()},1500)}catch(e){console.warn(e);toast("Impossible d’ouvrir la page d’Apple.")}return}b.disabled=true;try{const {data}=await sb.functions.invoke("billing",{body:{action:"portal"}});if(data&&data.url){location.href=data.url;return}}catch(e){console.warn(e)}b.disabled=false;toast("Impossible d’ouvrir la gestion de l’abonnement.")}
 /* Retour de Stripe : on attend que le webhook ait enregistré l'abonnement */
 function kpReturn(){let q;try{q=new URLSearchParams(location.search).get("plus")}catch(e){return}if(!q)return;
   try{history.replaceState(null,"",location.pathname+location.hash)}catch(e){}
@@ -3247,18 +3285,19 @@ function viewPlus(){const ps=S.plusSheet;if(!ps)return"";const G=curGroup();cons
       ${perk("♛","Un thème rien qu’à toi","Kicker en noir, or et bordeaux, réservé aux membres.")}
       ${perk("✦","Le badge Kicker+","Visible par tous les joueurs de tes groupes.")}
     </ul>
-    <div class="kp-plans" role="radiogroup" aria-label="Formule">
+${isNative()?storePlans(ps):`<div class="kp-plans" role="radiogroup" aria-label="Formule">
       <button class="kp-plan ${ps.plan==="year"?"on":""}" role="radio" aria-checked="${ps.plan==="year"}" data-act="kp-plan" data-p="year"><span class="kp-save">−30 %</span><b>Annuel</b><span class="kp-price">${KP_PRICE.year}<small>/an</small></span><small>soit 2,08 € par mois</small></button>
       <button class="kp-plan ${ps.plan==="month"?"on":""}" role="radio" aria-checked="${ps.plan==="month"}" data-act="kp-plan" data-p="month"><b>Mensuel</b><span class="kp-price">${KP_PRICE.month}<small>/mois</small></span><small>sans engagement</small></button>
-    </div>
-    ${KP_SALES?`<div class="kp-check ${ps.ok?"on":""}"><button class="kp-box" data-act="kp-ok" role="checkbox" aria-checked="${!!ps.ok}" aria-labelledby="kp-ok-t">${ps.ok?"✓":""}</button><span id="kp-ok-t" data-act="kp-ok">Je demande que mon accès commence tout de suite et j’accepte les <button class="lg-link" data-act="legal" data-p="cgv">conditions de vente</button>. Si je me rétracte sous 14 jours, seule la période utilisée me sera facturée.</span></div>`:""}
+    </div>`}
+    ${KP_SALES&&!isNative()?`<div class="kp-check ${ps.ok?"on":""}"><button class="kp-box" data-act="kp-ok" role="checkbox" aria-checked="${!!ps.ok}" aria-labelledby="kp-ok-t">${ps.ok?"✓":""}</button><span id="kp-ok-t" data-act="kp-ok">Je demande que mon accès commence tout de suite et j’accepte les <button class="lg-link" data-act="legal" data-p="cgv">conditions de vente</button>. Si je me rétracte sous 14 jours, seule la période utilisée me sera facturée.</span></div>`:""}
     <div class="auth-err" id="kp-err" role="alert"></div>
     ${ps.reason==="games"?`<p class="muted" style="font-size:13px;text-align:center;margin:10px 0 0">Les parties de poker en ligne restent illimitées. <button class="lg-link" data-act="plus-online">Jouer en ligne</button></p>`:""}
-    ${KP_SALES?`<button class="btn primary kp-go" data-act="kp-buy">Passer à Kicker+</button>`:`<button class="btn primary kp-go" disabled>Kicker+ ouvre très bientôt</button>`}
-    <p class="kp-fine">Prix TTC. Paiement sécurisé par Stripe. Résiliable à tout moment depuis l’app. Kicker ne gère toujours aucun argent entre joueurs.</p>
+    ${KP_SALES?`<button class="btn primary kp-go" data-act="kp-buy" ${isNative()&&!S.store?"disabled":""}>Passer à Kicker+</button>`:`<button class="btn primary kp-go" disabled>Kicker+ ouvre très bientôt</button>`}
+    ${isNative()?`<button class="btn small" data-act="kp-restore" style="width:100%;margin-top:8px">Restaurer mes achats</button>
+    <p class="kp-fine">Paiement débité sur ton compte Apple. L’abonnement se renouvelle automatiquement, sauf si tu l’arrêtes au moins 24 heures avant la fin de la période, dans Réglages. <button class="lg-link" data-act="legal" data-p="cgv">Conditions</button> · <button class="lg-link" data-act="legal" data-p="privacy">Confidentialité</button></p>`:`<p class="kp-fine">Prix TTC. Paiement sécurisé par Stripe. Résiliable à tout moment depuis l’app. Kicker ne gère toujours aucun argent entre joueurs.</p>`}
   </div></div>`}
 /* Jeton K+ dans les en-têtes : accès à Kicker+ depuis l’accueil et la page des groupes */
-function kpChip(){return !isNative()&&S.mode==="shared"&&S.plan&&!isPlus()?`<button class="kp-chip" data-act="kp-open" aria-label="Découvrir Kicker+"><span>K<i>+</i></span></button>`:""}
+function kpChip(){return S.mode==="shared"&&S.plan&&!isPlus()?`<button class="kp-chip" data-act="kp-open" aria-label="Découvrir Kicker+"><span>K<i>+</i></span></button>`:""}
 function kpCrest(){return `<div class="kp-crest" aria-hidden="true"><span>K</span><i>+</i></div>`}
 function kpWelcome(){if(!S.kpWelcome)return"";return `<div class="inv-layer" role="dialog" aria-modal="true" aria-label="Bienvenue dans Kicker+"><div class="inv-sheet kp-sheet kp-welcome">${kpCrest()}<h2 class="kp-title">Bienvenue dans Kicker+</h2><p class="kp-lead">Ton thème noir, or et bordeaux est activé, ton badge est visible par tes amis et tes groupes n’ont plus de limite.</p><div class="kp-icon-help"><img src="/apple-touch-icon-plus.png?v=2" alt=""></div><div class="kp-actions">${isNative()?(S.iconPlus?"":`<button class="btn" data-act="kp-icon" style="width:100%;margin-bottom:8px">Mettre l’icône Kicker+</button>`):""}<button class="btn primary" data-act="kp-welcome-ok" style="width:100%">C’est parti</button></div></div></div>`}
 
@@ -3274,13 +3313,13 @@ function viewIconHelp(){if(!S.iconHelp)return"";
     <ol class="ins-steps">${steps.map(x=>`<li><span>${x}</span></li>`).join("")}</ol>
     <button class="btn primary" data-act="kp-icon-close" style="width:100%">J’ai compris</button></div></div>`}
 /* Carte dans l'onglet Joueurs */
-function plusCard(){if(S.mode!=="shared"||(isNative()&&!isPlus()))return"";const p=kpPlan();
-  if(!p.plus)return `<button class="card kp-card kp-upsell rise" data-act="kp-open"><div class="kp-card-crest">${kpCrest()}</div><div class="grow"><b>${KP_SALES?"Passe à Kicker+":"Kicker+ arrive bientôt"}</b><small>Soirées illimitées, stats avancées, thème exclusif et badge. Dès 2,08 € par mois.</small></div><span class="go" aria-hidden="true">›</span></button>`;
+function plusCard(){if(S.mode!=="shared")return"";const p=kpPlan();
+  if(!p.plus)return `<button class="card kp-card kp-upsell rise" data-act="kp-open"><div class="kp-card-crest">${kpCrest()}</div><div class="grow"><b>${KP_SALES?"Passe à Kicker+":"Kicker+ arrive bientôt"}</b><small>Soirées illimitées, stats avancées, thème exclusif et badge.${isNative()?"":" Dès 2,08 € par mois."}</small></div><span class="go" aria-hidden="true">›</span></button>`;
   const until=p.until?new Date(p.until).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"}):"";
   return `<div class="card kp-card rise"><div class="row" style="gap:12px">${kpCrest()}<div class="grow"><b>Membre Kicker+</b><small>${p.plan==="year"?"Formule annuelle":"Formule mensuelle"}${until?(p.cancel?` · se termine le ${until}`:` · renouvellement le ${until}`):""}${p.status==="past_due"?" · paiement à régulariser":""}</small></div></div>
     <div class="kp-row"><span>Thème Kicker+</span><button class="kp-switch ${plusThemeOn()?"on":""}" data-act="kp-theme" role="switch" aria-checked="${plusThemeOn()}" aria-label="Thème Kicker+"><i></i></button></div>
     <div class="kp-row kp-icon-row"><span class="row" style="gap:10px"><img src="/apple-touch-icon-plus.png?v=2" alt="">Icône Kicker+</span>${isNative()?`<button class="kp-switch ${S.iconPlus?"on":""}" data-act="kp-icon" role="switch" aria-checked="${!!S.iconPlus}" aria-label="Icône Kicker+"><i></i></button>`:`<button class="btn small" data-act="kp-icon-help">Installer</button>`}</div>
-    ${isNative()?"":`<button class="btn small" data-act="kp-portal" style="width:100%;margin-top:10px">Gérer mon abonnement</button>`}</div>`}
+    ${p.source==="apple"&&!isNative()?`<p class="kp-fine">Abonnement pris dans l’app iPhone : il se gère dans Réglages, ton nom, Abonnements.</p>`:p.source!=="apple"&&isNative()?`<p class="kp-fine">Abonnement pris en dehors de l’app iPhone.</p>`:`<button class="btn small" data-act="kp-portal" style="width:100%;margin-top:10px">Gérer mon abonnement</button>`}</div>`}
 
 /* ---------- statistiques avancées ---------- */
 function kpSeries(span){const cut=span==="3m"?90:span==="12m"?365:0;const lim=cut?new Date(Date.now()-cut*864e5).toISOString().slice(0,10):"";

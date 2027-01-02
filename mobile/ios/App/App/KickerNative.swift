@@ -1,6 +1,7 @@
 import Capacitor
 import EventKit
 import EventKitUI
+import StoreKit
 import UIKit
 import WidgetKit
 
@@ -14,16 +15,31 @@ public class KickerNative: CAPPlugin, CAPBridgedPlugin, EKEventEditViewDelegate 
         CAPPluginMethod(name: "addToCalendar", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "takePendingGame", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "getIcon", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "setIcon", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "setIcon", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "storeProducts", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "storePurchase", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "storeTransactions", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "storeFinish", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "storeRestore", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "storeManage", returnType: CAPPluginReturnPromise)
     ]
 
     private let eventStore = EKEventStore()
     private var calendarCall: CAPPluginCall?
     private var pendingGame: String?
+    private var storeUpdates: Task<Void, Never>?
 
     override public func load() {
         NotificationCenter.default.addObserver(self, selector: #selector(handleOpenURL(_:)), name: .capacitorOpenURL, object: nil)
+        // Renouvellement, achat validé plus tard (contrôle parental) : on prévient l'app.
+        storeUpdates = Task { [weak self] in
+            for await _ in Transaction.updates {
+                await MainActor.run { self?.bridge?.triggerWindowJSEvent(eventName: "kickerStore") }
+            }
+        }
     }
+
+    deinit { storeUpdates?.cancel() }
 
     // MARK: - Widget
 
@@ -123,6 +139,60 @@ public class KickerNative: CAPPlugin, CAPBridgedPlugin, EKEventEditViewDelegate 
                     call.resolve(["plus": plus])
                 }
             }
+        }
+    }
+
+    // MARK: - Kicker+ par l'App Store
+
+    @objc func storeProducts(_ call: CAPPluginCall) {
+        Task {
+            do { call.resolve(["products": try await KickerStore.products()]) } catch { call.reject(error.localizedDescription) }
+        }
+    }
+
+    /// { id, account } : identifiant du produit et identifiant du compte Kicker.
+    @objc func storePurchase(_ call: CAPPluginCall) {
+        guard let id = call.getString("id"), let account = UUID(uuidString: call.getString("account") ?? "") else {
+            call.reject("Achat incomplet")
+            return
+        }
+        Task {
+            do { call.resolve(try await KickerStore.purchase(productID: id, account: account)) } catch { call.reject(error.localizedDescription) }
+        }
+    }
+
+    @objc func storeTransactions(_ call: CAPPluginCall) {
+        Task { call.resolve(["transactions": await KickerStore.transactions()]) }
+    }
+
+    @objc func storeFinish(_ call: CAPPluginCall) {
+        Task {
+            await KickerStore.finishAll()
+            call.resolve()
+        }
+    }
+
+    /// « Restaurer mes achats » : redemande à l'App Store les abonnements de ce compte Apple.
+    @objc func storeRestore(_ call: CAPPluginCall) {
+        Task {
+            do {
+                try await AppStore.sync()
+                call.resolve(["transactions": await KickerStore.transactions()])
+            } catch { call.reject(error.localizedDescription) }
+        }
+    }
+
+    /// Page d'Apple pour changer de formule ou résilier.
+    @objc func storeManage(_ call: CAPPluginCall) {
+        Task { @MainActor [weak self] in
+            guard let scene = self?.bridge?.viewController?.view.window?.windowScene else {
+                call.reject("Fenêtre introuvable")
+                return
+            }
+            do {
+                try await AppStore.showManageSubscriptions(in: scene)
+                call.resolve()
+            } catch { call.reject(error.localizedDescription) }
         }
     }
 

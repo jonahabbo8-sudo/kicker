@@ -9,6 +9,11 @@ App iPhone de Kicker (Capacitor), avec le widget « Prochaine soirée » et l'aj
 ## Mettre à jour l'app après un changement du site
 Il faut Node 24 ou plus : `npm install`, puis `npm run sync`.
 
+## Kicker+ par l'App Store
+- Produits : `com.kickergame.app.plus.month` et `com.kickergame.app.plus.year`
+- `ios/App/App/KickerStore.swift` : achat, restauration, gestion (StoreKit 2)
+- `supabase/functions/apple` : vérifie les achats et reçoit les notifications d'Apple (V2)
+- Adresse des notifications (production et sandbox) : `https://qswhsawqhesobdyqcnvq.supabase.co/functions/v1/apple`
+
 ## Reste à faire avant l'App Store
-Achat Kicker+ par Apple, notifications iPhone, fiche et captures.
-Tant que l'achat Apple n'est pas branché, l'app iPhone ne propose pas Kicker+ à la vente.
+Essai sur un vrai iPhone, achat de test en sandbox, notifications iPhone, fiche et captures.
